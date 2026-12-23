@@ -2,7 +2,7 @@ const copy = {
   it: {
     title: "Tenuta Don Lucio | Olio extravergine, Cisternino",
     description:
-      "Monocultivar Coratina della Tenuta Don Lucio, C.da Pozzo Palombo 1/B, Cisternino. Calcare, carciofo amaro, amaro e piccante. Raccolta gennaio 2026. Atmosfere del passato.",
+      "Monocultivar Coratina della Tenuta Don Lucio, C.da Pozzo Palombo 1/B, Cisternino. Calcare, carciofo amaro, amaro e piccante. Raccolta a novembre. Lotto gennaio 2026. Atmosfere del passato.",
     skip: "Vai al contenuto",
     navLand: "La terra",
     navHarvest: "Il raccolto",
@@ -15,7 +15,7 @@ const copy = {
     heroTitle: "L'olio nasce dove la pietra tiene la luce.",
     heroLead:
       "A Contrada Pozzo Palombo la famiglia Argentieri spreme una sola oliva: la Coratina. Niente blend. Niente correzione.",
-    harvest: "Gennaio 2026",
+    harvest: "Lotto gennaio 2026",
     cultivarChip: "Monocultivar Coratina",
     origin: "Puglia, Italia",
     landKicker: "La terra",
@@ -32,13 +32,13 @@ const copy = {
     harvestKicker: "Il raccolto",
     harvestTitle: "Prima il giorno. Poi il frantoio.",
     harvestLede:
-      "Un olio di piccola tenuta si decide in poche ore. Il giorno della raccolta. La corsa fino al frantoio.",
+      "La raccolta cade di solito a novembre. Poi, a gennaio, la spremitura e l'imbottigliamento.",
     harvestP1:
       "Troppo presto, la Coratina è dura e scarsa. Troppo tardi, perde il verde. Si guarda l'albero. Si sceglie il giorno.",
     harvestP2:
-      "Poi il frutto non aspetta. L'aria della raccolta sa di foglia spezzata e di terra smossa. L'estrazione è meccanica, e si tiene al fresco. Il calore cuoce il profumo. Resta un olio stanco.",
+      "A novembre l'aria sa di foglia spezzata e di terra smossa. A gennaio si spreme. L'estrazione è meccanica, e si tiene al fresco. Il calore cuoce il profumo. Resta un olio stanco.",
     harvestP3:
-      "A Pozzo Palombo il lavoro resta di famiglia. Argentieri Lucio torna sugli stessi alberi. L'ultima raccolta è del gennaio 2026. La prossima è prevista a gennaio 2027. Un anno non ripete l'altro.",
+      "A Pozzo Palombo il lavoro resta di famiglia. Argentieri Lucio torna sugli stessi alberi. L'ultimo lotto è del gennaio 2026. Il prossimo è previsto a gennaio 2027. Un anno non ripete l'altro.",
     harvestCaption: "Ulivi in terra di Puglia. Immagine di paesaggio, non ancora lo scatto della raccolta in tenuta.",
     fact1t: "Luogo",
     fact1d: "C.da Pozzo Palombo 1/B, Cisternino",
@@ -59,15 +59,15 @@ const copy = {
     notesCultivarLabel: "Cultivar",
     notesCultivarValue: "Monocultivar Coratina",
     notesHarvestLabel: "Raccolta",
-    notesHarvestValue: "Gennaio 2026",
-    notesWhenLabel: "Periodo di raccolta",
+    notesHarvestValue: "Novembre",
+    notesWhenLabel: "Spremitura e imbottigliamento",
     notesWhenValue: "Gennaio 2026",
-    notesNextLabel: "Prossima raccolta",
+    notesNextLabel: "Prossimo lotto",
     notesNextValue: "Gennaio 2027",
     notesMillLabel: "Note di frantoio",
     notesMillValue: "Da annotare dopo la molitura",
     notesHelp:
-      "L'ultima raccolta è del gennaio 2026. La prossima è prevista a gennaio 2027. Le note di frantoio saranno scritte qui quando la famiglia le avrà confermate.",
+      "La raccolta è di solito a novembre. Spremitura e imbottigliamento dell'ultimo lotto: gennaio 2026. Il prossimo lotto è previsto a gennaio 2027. Le note di frantoio saranno scritte qui quando la famiglia le avrà confermate.",
     tasteKicker: "L'assaggio",
     tasteTitle: "Verde, amaro, poi il pizzico in gola.",
     tasteLede:
@@ -128,7 +128,7 @@ const copy = {
     mapsLink: "Apri la posizione su Google Maps",
     tradeTitle: "Trade e buyer",
     tradeP:
-      "Gourmet shop, distributor e buyer: raccolto di gennaio 2026, formati e tempi di consegna si chiedono al telefono o sulla pagina Facebook della tenuta.",
+      "Gourmet shop, distributor e buyer: lotto di gennaio 2026, formati e tempi di consegna si chiedono al telefono o sulla pagina Facebook della tenuta.",
     footerLegalName: "Azienda Agricola Tenuta Don Lucio",
     footerProducer: "Argentieri Lucio — Azienda Agricola Tenuta Don Lucio",
     footerAddress: "C.da Pozzo Palombo 1/B, 72014 Cisternino (BR), Italia",
@@ -139,7 +139,7 @@ const copy = {
   en: {
     title: "Tenuta Don Lucio | Extra virgin olive oil, Cisternino",
     description:
-      "Monocultivar Coratina from Tenuta Don Lucio, C.da Pozzo Palombo 1/B, Cisternino. Limestone, bitter artichoke, bitterness and pepper. January 2026 harvest. Atmosfere del passato.",
+      "Monocultivar Coratina from Tenuta Don Lucio, C.da Pozzo Palombo 1/B, Cisternino. Limestone, bitter artichoke, bitterness and pepper. November harvest. January 2026 batch. Atmosfere del passato.",
     skip: "Skip to content",
     navLand: "The land",
     navHarvest: "The harvest",
@@ -152,7 +152,7 @@ const copy = {
     heroTitle: "The oil begins where the stone keeps the light.",
     heroLead:
       "At Contrada Pozzo Palombo the Argentieri family presses one olive: Coratina. No blend. No correction.",
-    harvest: "January 2026",
+    harvest: "January 2026 batch",
     cultivarChip: "Monocultivar Coratina",
     origin: "Puglia, Italy",
     landKicker: "The land",
@@ -169,13 +169,13 @@ const copy = {
     harvestKicker: "The harvest",
     harvestTitle: "First the day. Then the mill.",
     harvestLede:
-      "A small estate decides its oil in a few hours. The day of the harvest. The run to the mill.",
+      "The harvest usually falls in November. Then, in January, the squeeze and the bottling.",
     harvestP1:
       "Too early, Coratina is hard and spare. Too late, it loses its green. The tree is watched. The day is chosen.",
     harvestP2:
-      "Then the fruit will not wait. Harvest air smells of broken leaf and turned earth. Extraction is mechanical, and kept cool. Heat cooks the perfume. A tired oil remains.",
+      "In November the air smells of broken leaf and turned earth. In January the fruit is pressed. Extraction is mechanical, and kept cool. Heat cooks the perfume. A tired oil remains.",
     harvestP3:
-      "At Pozzo Palombo the work stays in the family. Argentieri Lucio returns to the same trees. The latest harvest is January 2026. The next is due in January 2027. One year does not repeat the last.",
+      "At Pozzo Palombo the work stays in the family. Argentieri Lucio returns to the same trees. The latest batch is January 2026. The next is due in January 2027. One year does not repeat the last.",
     harvestCaption: "Olive trees in Puglia. Landscape photography, not yet the estate harvest.",
     fact1t: "Place",
     fact1d: "C.da Pozzo Palombo 1/B, Cisternino",
@@ -196,15 +196,15 @@ const copy = {
     notesCultivarLabel: "Cultivar",
     notesCultivarValue: "Monocultivar Coratina",
     notesHarvestLabel: "Harvest",
-    notesHarvestValue: "January 2026",
-    notesWhenLabel: "Harvest period",
+    notesHarvestValue: "November",
+    notesWhenLabel: "Squeeze and bottling",
     notesWhenValue: "January 2026",
-    notesNextLabel: "Next harvest",
+    notesNextLabel: "Next batch",
     notesNextValue: "January 2027",
     notesMillLabel: "Mill notes",
     notesMillValue: "To be noted after milling",
     notesHelp:
-      "The latest harvest is January 2026. The next is due in January 2027. Mill notes will be written here once the family confirms them.",
+      "The harvest is usually in November. The latest batch was squeezed and bottled in January 2026. The next batch is due in January 2027. Mill notes will be written here once the family confirms them.",
     tasteKicker: "The tasting",
     tasteTitle: "Green, bitter, then the catch in the throat.",
     tasteLede:
@@ -265,7 +265,7 @@ const copy = {
     mapsLink: "Open the location on Google Maps",
     tradeTitle: "Trade and buyers",
     tradeP:
-      "Gourmet shops, distributors, and international buyers can ask for the January 2026 harvest, available formats, and delivery times by telephone or on the estate Facebook page.",
+      "Gourmet shops, distributors, and international buyers can ask for the January 2026 batch, available formats, and delivery times by telephone or on the estate Facebook page.",
     footerLegalName: "Azienda Agricola Tenuta Don Lucio",
     footerProducer: "Argentieri Lucio — Azienda Agricola Tenuta Don Lucio",
     footerAddress: "C.da Pozzo Palombo 1/B, 72014 Cisternino (BR), Italy",

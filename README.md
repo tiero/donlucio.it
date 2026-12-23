@@ -66,7 +66,7 @@ No public email address was confirmed. When one exists, add it to the contact li
 
 The family has confirmed that the oil is **Monocultivar Coratina**. That name appears in the hero, the cultivar section, the tasting profile, and the harvest card.
 
-The latest harvest is **January 2026**. The next harvest is due in **January 2027**.
+The harvest is usually in **November**. Squeeze and bottling follow in **January**. The latest batch is **January 2026**. The next batch is due in **January 2027**.
 
 Still editable, in `index.html` and in both language dictionaries in `js/site.js`:
 

@@ -351,14 +351,16 @@ a {
 
 .photo-caption {
   position: absolute;
-  left: 1rem;
-  right: 1rem;
-  bottom: 1rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
   margin: 0;
+  padding: 0.45rem 0.6rem;
   color: var(--chianche);
+  background: rgba(18, 16, 13, 0.72);
   font-size: 0.78rem;
   letter-spacing: 0.04em;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+  text-shadow: none;
 }
 
 .band {

@@ -316,7 +316,7 @@ def bottle_svg(art: Art, fill: str, title: str) -> str:
         "OLIO EXTRAVERGINE DI OLIVA", "Outfit.ttf", 520, 26, tracking=0.16, x=canvas / 2, y=y + 24
     )
     cultivar_d, cultivar_w = text_paths(
-        "MONOCULTIVAR CORATINA", "Outfit.ttf", 520, 24, tracking=0.18, x=canvas / 2, y=y + 56
+        "OGLIAROLA · CELLINA · LECCINO", "Outfit.ttf", 520, 22, tracking=0.12, x=canvas / 2, y=y + 56
     )
     place_d, place_w = text_paths(
         "CISTERNINO  ·  VALLE D'ITRIA", "Outfit.ttf", 500, 22, tracking=0.14, x=canvas / 2, y=y + 86

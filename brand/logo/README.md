@@ -1,6 +1,6 @@
 # Tenuta Don Lucio — logo files for web and bottle
 
-These SVGs are an evolved, print-ready redraw of the original gold olive-tree mark. The tree still has an open canopy and visible roots; the wordmark still reads **TENUTA DON LUCIO** and **ATMOSFERE DEL PASSATO**. The bottle lockup also carries **MONOCULTIVAR CORATINA**.
+These SVGs are an evolved, print-ready redraw of the original gold olive-tree mark. The tree still has an open canopy and visible roots; the wordmark still reads **TENUTA DON LUCIO** and **ATMOSFERE DEL PASSATO**. The bottle lockup also carries **OGLIAROLA · CELLINA · LECCINO**.
 
 All lettering is converted to outlines. A printer does not need the fonts installed.
 

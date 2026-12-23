@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""Bake Italian copy into index.html and write the English page at en/index.html."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+COPY = json.loads((ROOT / "js" / "copy.json").read_text(encoding="utf-8"))
+TEMPLATE = (ROOT / "index.html").read_text(encoding="utf-8")
+
+I18N_RE = re.compile(
+    r'(<([a-zA-Z0-9]+)([^>]*\sdata-i18n="([^"]+)"[^>]*)>)(.*?)(</\2>)',
+    re.S,
+)
+ARIA_RE = re.compile(r'(data-i18n-aria="([^"]+)"[^>]*aria-label=")([^"]*)(")')
+ALT_RE = re.compile(r'(data-i18n-alt="([^"]+)"[^>]*\salt=")([^"]*)(")')
+ALT_RE_FLIPPED = re.compile(r'(\salt=")([^"]*)("[^>]*data-i18n-alt="([^"]+)")')
+
+
+def apply_copy(html: str, lang: str) -> str:
+    strings = COPY[lang]
+    missing: list[str] = []
+
+    def replace_text(match: re.Match[str]) -> str:
+        key = match.group(4)
+        if key not in strings:
+            missing.append(key)
+            return match.group(0)
+        return f"{match.group(1)}{strings[key]}{match.group(6)}"
+
+    html = I18N_RE.sub(replace_text, html)
+
+    def replace_aria(match: re.Match[str]) -> str:
+        key = match.group(2)
+        if key not in strings:
+            missing.append(key)
+            return match.group(0)
+        return f"{match.group(1)}{strings[key]}{match.group(4)}"
+
+    html = ARIA_RE.sub(replace_aria, html)
+
+    def replace_alt(match: re.Match[str]) -> str:
+        key = match.group(2)
+        if key not in strings:
+            missing.append(key)
+            return match.group(0)
+        return f"{match.group(1)}{strings[key]}{match.group(4)}"
+
+    html = ALT_RE.sub(replace_alt, html)
+
+    def replace_alt_flipped(match: re.Match[str]) -> str:
+        key = match.group(4)
+        if key not in strings:
+            missing.append(key)
+            return match.group(0)
+        return f"{match.group(1)}{strings[key]}{match.group(3)}"
+
+    html = ALT_RE_FLIPPED.sub(replace_alt_flipped, html)
+
+    html = re.sub(r"<title>.*?</title>", f"<title>{strings['title']}</title>", html, count=1, flags=re.S)
+    html = re.sub(
+        r'(<meta\s+name="description"\s+content=")(.*?)(")',
+        rf"\1{strings['description']}\3",
+        html,
+        count=1,
+        flags=re.S,
+    )
+    html = re.sub(
+        r'(<meta property="og:title" content=")(.*?)(")',
+        rf"\1{strings['ogTitle']}\3",
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'(<meta\s+property="og:description"\s+content=")(.*?)(")',
+        rf"\1{strings['ogDescription']}\3",
+        html,
+        count=1,
+        flags=re.S,
+    )
+    html = re.sub(
+        r'(<meta name="twitter:title" content=")(.*?)(")',
+        rf"\1{strings['ogTitle']}\3",
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'(<meta\s+name="twitter:description"\s+content=")(.*?)(")',
+        rf"\1{strings['ogDescription']}\3",
+        html,
+        count=1,
+        flags=re.S,
+    )
+
+    if missing:
+        raise SystemExit(f"missing copy keys for {lang}: {sorted(set(missing))}")
+    return html
+
+
+def english_page(html: str) -> str:
+    html = html.replace('<html lang="it">', '<html lang="en">', 1)
+    html = html.replace(
+        '<link rel="canonical" href="https://donlucio.it/" />',
+        '<link rel="canonical" href="https://donlucio.it/en/" />',
+        1,
+    )
+    html = html.replace(
+        '<meta property="og:url" content="https://donlucio.it/" />',
+        '<meta property="og:url" content="https://donlucio.it/en/" />',
+        1,
+    )
+    html = re.sub(r'(<meta property="og:locale" content=")[^"]+(")', r"\1en_GB\2", html, count=1)
+    html = re.sub(r'(<meta property="og:locale:alternate" content=")[^"]+(")', r"\1it_IT\2", html, count=1)
+    html = html.replace('"url": "https://donlucio.it/",\n            "name": "Riserva di Contrada"', '"url": "https://donlucio.it/en/",\n            "name": "Riserva di Contrada"')
+    html = html.replace('"url": "https://donlucio.it/",\n            "name": "Selezione Valle d\'Itria"', '"url": "https://donlucio.it/en/",\n            "name": "Selezione Valle d\'Itria"')
+    html = html.replace(
+        '"description": "Edizione limitata, 100% dal campo di famiglia a Contrada Pozzo Palombo, Cisternino. Blend di Ogliarola, Cellina e Leccino. Raccolta a novembre, molitura e imbottigliamento a gennaio. Annata gennaio 2026. Da versare a crudo, alla fine."',
+        '"description": "Limited edition, 100% from the family grove at Contrada Pozzo Palombo, Cisternino. Blend of Ogliarola, Cellina, and Leccino. Harvested in November, milled and bottled in January. January 2026 vintage. Poured raw, at the end."',
+    )
+    html = html.replace(
+        '"description": "Olio extravergine di oliva certificato, fatto e imbottigliato in collaborazione con la cooperativa agricola di Fasano. Valle d\'Itria. Per la cucina e la tavola di ogni giorno."',
+        '"description": "Certified extra virgin olive oil, made and bottled with the Fasano farmers\' cooperative. Valle d\'Itria. For everyday cooking and the daily table."',
+    )
+    html = html.replace('"category": "Olio extravergine di oliva"', '"category": "Extra virgin olive oil"')
+    html = html.replace('"name": "Linea"', '"name": "Line"')
+    html = html.replace('"name": "Uso"', '"name": "Use"')
+    html = html.replace('"value": "A crudo"', '"value": "Raw"')
+    html = html.replace('"value": "Ogni giorno"', '"value": "Every day"')
+    html = html.replace('"name": "Origine"', '"name": "Origin"')
+    html = html.replace('"name": "Raccolta"', '"name": "Harvest"')
+    html = html.replace('"value": "Novembre"', '"value": "November"')
+    html = html.replace('"name": "Molitura e imbottigliamento"', '"name": "Milling and bottling"')
+    html = html.replace('"value": "Gennaio"', '"value": "January"')
+    html = html.replace('"name": "Annata"', '"name": "Vintage"')
+    html = html.replace('"value": "Gennaio 2026"', '"value": "January 2026"')
+    html = html.replace('"name": "Prossimo lotto"', '"name": "Next batch"')
+    html = html.replace('"value": "Gennaio 2027"', '"value": "January 2027"')
+    html = html.replace('"name": "Territorio"', '"name": "Territory"')
+    html = html.replace('"name": "Produzione"', '"name": "Production"')
+    html = html.replace('"value": "Cooperativa agricola di Fasano"', '"value": "Fasano farmers\' cooperative"')
+
+    html = html.replace(
+        '''<nav class="lang" aria-label="Lingua / Language">
+            <a href="./" hreflang="it" lang="it" aria-current="page">IT</a>
+            <a href="en/" hreflang="en" lang="en">EN</a>
+          </nav>''',
+        '''<nav class="lang" aria-label="Lingua / Language">
+            <a href="../" hreflang="it" lang="it">IT</a>
+            <a href="./" hreflang="en" lang="en" aria-current="page">EN</a>
+          </nav>''',
+    )
+
+    prefixes = (
+        "brand/",
+        "assets/",
+        "css/",
+        "js/",
+        "icon-fb.png",
+        "icon-ig.png",
+        "apple-touch-icon.png",
+    )
+    for prefix in prefixes:
+        html = html.replace(f'href="{prefix}', f'href="../{prefix}')
+        html = html.replace(f'src="{prefix}', f'src="../{prefix}')
+    return html
+
+
+def assert_clean(html: str, label: str) -> None:
+    lowered = html.lower()
+    for banned in ("coratina", "monocultivar"):
+        if banned in lowered:
+            raise SystemExit(f"{label} still mentions {banned}")
+    for required in (
+        "Ogliarola",
+        "Cellina",
+        "Leccino",
+        "Riserva di Contrada",
+        "Selezione Valle d'Itria",
+        "Fasano",
+        "maps.app.goo.gl/V1RwNQotBxVMccs56",
+    ):
+        if required not in html:
+            raise SystemExit(f"{label} missing {required}")
+
+
+def main() -> None:
+    italian = apply_copy(TEMPLATE, "it")
+    english = english_page(apply_copy(TEMPLATE, "en"))
+    assert_clean(italian, "index.html")
+    assert_clean(english, "en/index.html")
+    (ROOT / "index.html").write_text(italian, encoding="utf-8")
+    out = ROOT / "en"
+    out.mkdir(exist_ok=True)
+    (out / "index.html").write_text(english, encoding="utf-8")
+    print("wrote index.html and en/index.html")
+
+
+if __name__ == "__main__":
+    main()

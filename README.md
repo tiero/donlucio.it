@@ -1,12 +1,15 @@
 # donlucio.it
 
-Sito della Tenuta Don Lucio, olio extravergine di Cisternino (Valle d'Itria).
+Sito della Tenuta Don Lucio, olio extravergine di Cisternino (Valle d'Itria). Due linee: Riserva di Contrada e Selezione Valle d'Itria.
 
-The previous teaser page has been replaced by a bilingual Italian / English brand site. It is static HTML, CSS, and JavaScript: no build step is required.
+The previous teaser page has been replaced by a bilingual Italian / English brand site. Public pages are static HTML, CSS, and JavaScript. After editing `js/copy.json`, run `python3 tools/build_pages.py` so Italian and English stay in sync.
 
 ## What is in the repo
 
-- `index.html`, `css/site.css`, `js/site.js` — the public site
+- `index.html`, `en/index.html`, `css/site.css`, `js/site.js` — the public site
+- `js/copy.json` — Italian and English copy
+- `tools/build_pages.py` — writes both language pages from that copy
+- `llms.txt` — short factual summary for AI crawlers
 - `brand/logo/` — evolved SVG logo for the website and bottle labels
 - `tenuta-don-lucio-logo.png` — original raster logo, preserved
 - `icon-fb.png`, `icon-ig.png` — original social icons
@@ -19,7 +22,13 @@ The previous teaser page has been replaced by a bilingual Italian / English bran
 python3 -m http.server 4173
 ```
 
-Then open `http://127.0.0.1:4173`.
+Then open `http://127.0.0.1:4173` for Italian and `http://127.0.0.1:4173/en/` for English.
+
+After editing `js/copy.json`, rebuild both pages:
+
+```bash
+python3 tools/build_pages.py
+```
 
 ## Deploy
 
@@ -55,24 +64,23 @@ The live contact block is in `index.html`, section `#contatti`, and in the foote
 
 - Facebook: https://www.facebook.com/tenutadonlucio
 - Instagram: https://www.instagram.com/tenutadonlucio/
-- Address: C.da Pozzo Palombo 1/B, 72014 Cisternino (BR), Italy
+- Address: Contrada Pozzo Palombo 1/B, 72014 Cisternino (BR), Puglia
 - Maps: https://maps.app.goo.gl/V1RwNQotBxVMccs56?g_st=ic
 - Phone: +39 347 620 3127
 - P.IVA: 02311260745
 
 No public email address was confirmed. When one exists, add it to the contact list and to the README.
 
-## Cultivar and harvest notes
+## Two lines
 
-The family has confirmed that the oil is a **field blend** of Ogliarola, Cellina, and Leccino from the grove in Contrada Pozzo Palombo. Those names appear in the hero, the blend section, the tasting profile, and the vintage card.
+The house presents two oils, with no public prices on the site.
 
-The harvest is usually in **November**. Squeeze and bottling follow in **January**. The latest batch is **January 2026**. The next batch is due in **January 2027**.
+- **Riserva di Contrada** — finishing oil, limited edition. 100% from the family grove at Contrada Pozzo Palombo, Cisternino: Ogliarola, Cellina, and Leccino. Small annual allocation. Poured raw, at the end of a dish. Harvest is usually **November**. Milling and bottling follow in **January**. Latest batch: **January 2026**. Next batch: **January 2027**.
+- **Selezione Valle d'Itria** — everyday line. Certified extra virgin olive oil, crafted and bottled in partnership with the Fasano farmers' cooperative. Same Valle d'Itria territory. For everyday cooking and the daily table.
 
-Still editable, in `index.html` and in both language dictionaries in `js/site.js`:
+Mill notes stay off the public Riserva vintage card until the family supplies them. When they exist, add them to `js/copy.json` and the vintage card, then rebuild both pages.
 
-- mill notes
-
-Do not add acidity percentages, polyphenol mg/kg figures, DOP, organic certification, or awards unless they are documented for this oil.
+Do not add prices, acidity percentages, polyphenol mg/kg figures, DOP, organic certification, or awards unless they are documented. Do not assign the family-grove varieties or vintage dates to Selezione unless the family confirms them.
 
 ## Logo for the bottle
 

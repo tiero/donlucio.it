@@ -6,26 +6,33 @@
     <title>Tenuta Don Lucio | Olio extravergine, Cisternino</title>
     <meta
       name="description"
-      content="Field blend di Ogliarola, Cellina e Leccino. Tenuta Don Lucio, Cisternino. Annata gennaio 2026."
+      content="Riserva di Contrada a crudo e Selezione Valle d'Itria per ogni giorno. Tenuta Don Lucio, Cisternino."
     />
     <link rel="canonical" href="https://donlucio.it/" />
+    <link rel="alternate" hreflang="it" href="https://donlucio.it/" />
+    <link rel="alternate" hreflang="en" href="https://donlucio.it/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://donlucio.it/" />
+    <link rel="alternate" type="text/plain" title="LLM summary" href="https://donlucio.it/llms.txt" />
     <meta name="theme-color" content="#1B1814" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Tenuta Don Lucio" />
     <meta property="og:title" content="Tenuta Don Lucio | Olio extravergine, Cisternino" />
     <meta
       property="og:description"
-      content="Field blend della famiglia Argentieri a Cisternino. Ogliarola, Cellina, Leccino. Annata gennaio 2026."
+      content="Due linee: Riserva di Contrada, a crudo. Selezione Valle d'Itria, ogni giorno."
     />
     <meta property="og:url" content="https://donlucio.it/" />
     <meta property="og:image" content="https://donlucio.it/assets/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tenuta Don Lucio, Cisternino" />
     <meta property="og:locale" content="it_IT" />
     <meta property="og:locale:alternate" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Tenuta Don Lucio | Olio extravergine, Cisternino" />
     <meta
       name="twitter:description"
-      content="Field blend della Tenuta Don Lucio a Cisternino. Annata gennaio 2026."
+      content="Due linee: Riserva di Contrada, a crudo. Selezione Valle d'Itria, ogni giorno."
     />
     <meta name="twitter:image" content="https://donlucio.it/assets/og.jpg" />
     <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml" />
@@ -35,30 +42,75 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Farm",
-        "name": "Tenuta Don Lucio",
-        "legalName": "Argentieri Lucio — Azienda Agricola Tenuta Don Lucio",
-        "url": "https://donlucio.it/",
-        "logo": "https://donlucio.it/brand/logo/lockup-stacked-gold.svg",
-        "image": "https://donlucio.it/assets/og.jpg",
-        "telephone": "+39 347 620 3127",
-        "vatID": "02311260745",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "C.da Pozzo Palombo 1/B",
-          "postalCode": "72014",
-          "addressLocality": "Cisternino",
-          "addressRegion": "BR",
-          "addressCountry": "IT"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 40.76468671,
-          "longitude": 17.42053
-        },
-        "sameAs": [
-          "https://www.facebook.com/tenutadonlucio",
-          "https://www.instagram.com/tenutadonlucio/"
+        "@graph": [
+          {
+            "@type": ["LocalBusiness", "Organization", "Farm"],
+            "@id": "https://donlucio.it/#tenuta",
+            "name": "Tenuta Don Lucio",
+            "legalName": "Argentieri Lucio — Azienda Agricola Tenuta Don Lucio",
+            "url": "https://donlucio.it/",
+            "logo": "https://donlucio.it/assets/icon-512.png",
+            "image": "https://donlucio.it/assets/og.jpg",
+            "telephone": "+39 347 620 3127",
+            "vatID": "02311260745",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Contrada Pozzo Palombo 1/B",
+              "postalCode": "72014",
+              "addressLocality": "Cisternino",
+              "addressRegion": "BR",
+              "addressCountry": "IT"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 40.76468671,
+              "longitude": 17.42053
+            },
+            "hasMap": "https://maps.app.goo.gl/V1RwNQotBxVMccs56?g_st=ic",
+            "sameAs": [
+              "https://www.facebook.com/tenutadonlucio",
+              "https://www.instagram.com/tenutadonlucio/",
+              "https://maps.app.goo.gl/V1RwNQotBxVMccs56?g_st=ic"
+            ]
+          },
+          {
+            "@type": "Product",
+            "@id": "https://donlucio.it/#riserva",
+            "url": "https://donlucio.it/",
+            "name": "Riserva di Contrada",
+            "description": "Edizione limitata, 100% dal campo di famiglia a Contrada Pozzo Palombo, Cisternino. Blend di Ogliarola, Cellina e Leccino. Raccolta a novembre, molitura e imbottigliamento a gennaio. Annata gennaio 2026. Da versare a crudo, alla fine.",
+            "image": "https://donlucio.it/assets/og.jpg",
+            "brand": { "@id": "https://donlucio.it/#tenuta" },
+            "category": "Olio extravergine di oliva",
+            "countryOfOrigin": "IT",
+            "additionalProperty": [
+              { "@type": "PropertyValue", "name": "Linea", "value": "Riserva di Contrada" },
+              { "@type": "PropertyValue", "name": "Uso", "value": "A crudo" },
+              { "@type": "PropertyValue", "name": "Blend", "value": "Ogliarola, Cellina, Leccino" },
+              { "@type": "PropertyValue", "name": "Origine", "value": "Contrada Pozzo Palombo, Cisternino, Puglia" },
+              { "@type": "PropertyValue", "name": "Raccolta", "value": "Novembre" },
+              { "@type": "PropertyValue", "name": "Molitura e imbottigliamento", "value": "Gennaio" },
+              { "@type": "PropertyValue", "name": "Annata", "value": "Gennaio 2026" },
+              { "@type": "PropertyValue", "name": "Prossimo lotto", "value": "Gennaio 2027" }
+            ]
+          },
+          {
+            "@type": "Product",
+            "@id": "https://donlucio.it/#selezione",
+            "url": "https://donlucio.it/",
+            "name": "Selezione Valle d'Itria",
+            "description": "Olio extravergine di oliva certificato, fatto e imbottigliato in collaborazione con la cooperativa agricola di Fasano. Valle d'Itria. Per la cucina e la tavola di ogni giorno.",
+            "image": "https://donlucio.it/assets/og.jpg",
+            "brand": { "@id": "https://donlucio.it/#tenuta" },
+            "category": "Olio extravergine di oliva",
+            "countryOfOrigin": "IT",
+            "additionalProperty": [
+              { "@type": "PropertyValue", "name": "Linea", "value": "Selezione Valle d'Itria" },
+              { "@type": "PropertyValue", "name": "Uso", "value": "Ogni giorno" },
+              { "@type": "PropertyValue", "name": "Territorio", "value": "Valle d'Itria, Puglia" },
+              { "@type": "PropertyValue", "name": "Produzione", "value": "Cooperativa agricola di Fasano" }
+            ]
+          }
         ]
       }
     </script>
@@ -73,15 +125,16 @@
           <span class="brand-name">Tenuta Don Lucio</span>
         </a>
         <div class="header-actions">
-          <div class="lang" role="group" aria-label="Lingua / Language">
-            <button type="button" data-lang="it" aria-pressed="true">IT</button>
-            <button type="button" data-lang="en" aria-pressed="false">EN</button>
-          </div>
+          <nav class="lang" aria-label="Lingua / Language">
+            <a href="./" hreflang="it" lang="it" aria-current="page">IT</a>
+            <a href="en/" hreflang="en" lang="en">EN</a>
+          </nav>
           <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n-aria="menu" aria-label="Apri il menu">
             ☰
           </button>
         </div>
         <nav class="nav" id="site-nav">
+          <a href="#linee" data-i18n="navLines">Le linee</a>
           <a href="#terra" data-i18n="navLand">La terra</a>
           <a href="#raccolto" data-i18n="navHarvest">Il raccolto</a>
           <a href="#assaggio" data-i18n="navTaste">L'assaggio</a>
@@ -98,19 +151,37 @@
           <img
             src="assets/photos/hero-cisternino.webp"
             alt="Cisternino sopra la campagna della Valle d'Itria"
+            data-i18n-alt="heroAlt"
           />
         </div>
         <div class="hero-copy">
           <img class="hero-logo" src="brand/logo/lockup-stacked-gold.svg" alt="Tenuta Don Lucio, Atmosfere del passato" width="400" height="341" />
           <p class="eyebrow" data-i18n="heroKicker">Cisternino · Valle d'Itria</p>
-          <h1 data-i18n="heroTitle">L'olio nasce dove la pietra tiene la luce.</h1>
-          <p class="hero-lead" data-i18n="heroLead">
-            A Pozzo Palombo, tre olive insieme: Ogliarola, Cellina, Leccino.
-          </p>
+          <h1 data-i18n="heroTitle">Due oli. Una tavola.</h1>
+          <p class="hero-lead" data-i18n="heroLead">Riserva di Contrada a crudo. Selezione Valle d'Itria ogni giorno.</p>
           <div class="hero-meta">
-            <span class="chip" data-i18n="harvest">Lotto gennaio 2026</span>
-            <span class="chip" data-i18n="cultivarChip">Field blend</span>
+            <span class="chip" data-i18n="harvest">A crudo</span>
+            <span class="chip" data-i18n="cultivarChip">Ogni giorno</span>
             <span class="chip" data-i18n="origin">Puglia, Italia</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="linee">
+        <div class="section-inner reveal">
+          <p class="section-kicker" data-i18n="linesKicker">Le due linee</p>
+          <h2 data-i18n="linesTitle">A crudo. Ogni giorno.</h2>
+          <div class="line-grid">
+            <article class="line-card" id="riserva">
+              <p class="line-role" data-i18n="riservaRole">A crudo · Edizione limitata</p>
+              <h3 data-i18n="riservaName">Riserva di Contrada</h3>
+              <p data-i18n="riservaBody">Tutto dal campo di famiglia a Pozzo Palombo: Ogliarola, Cellina, Leccino. Poca, ogni anno. Si versa alla fine.</p>
+            </article>
+            <article class="line-card" id="selezione">
+              <p class="line-role" data-i18n="selezioneRole">Ogni giorno</p>
+              <h3 data-i18n="selezioneName">Selezione Valle d'Itria</h3>
+              <p data-i18n="selezioneBody">Extravergine certificato, con la cooperativa di Fasano. Stessa valle. Per la cucina e la tavola di ogni giorno.</p>
+            </article>
           </div>
         </div>
       </section>
@@ -120,18 +191,12 @@
           <div>
             <p class="section-kicker" data-i18n="landKicker">La terra</p>
             <h2 data-i18n="landTitle">Calcare chiaro, muretti a secco.</h2>
-            <p class="lede" data-i18n="landLede">
-              C.da Pozzo Palombo 1/B, sulle colline della Valle d'Itria.
-            </p>
-            <p data-i18n="landP1">
-              L'ulivo cresce lento. Il calcare tiene poca acqua.
-            </p>
+            <p class="lede" data-i18n="landLede">Contrada Pozzo Palombo 1/B, sulle colline della Valle d'Itria.</p>
+            <p data-i18n="landP1">L'ulivo cresce lento. Il calcare tiene poca acqua.</p>
           </div>
           <figure class="photo-frame">
-            <img src="assets/photos/land-valle.webp" alt="Panorama della Valle d'Itria da Cisternino" />
-            <figcaption class="photo-caption" data-i18n="landCaption">
-              Valle d'Itria. Fotografia di luogo.
-            </figcaption>
+            <img src="assets/photos/land-valle.webp" alt="Panorama della Valle d'Itria da Cisternino" data-i18n-alt="landAlt" />
+            <figcaption class="photo-caption" data-i18n="landCaption">Valle d'Itria. Veduta di luogo.</figcaption>
           </figure>
         </div>
       </section>
@@ -139,24 +204,18 @@
       <section class="section band" id="raccolto">
         <div class="section-inner split reverse reveal">
           <figure class="photo-frame">
-            <img src="assets/photos/grove-puglia.webp" alt="Ulivi in terra di Puglia" />
-            <figcaption class="photo-caption" data-i18n="harvestCaption">
-              Ulivi in Puglia. Fotografia di luogo.
-            </figcaption>
+            <img src="assets/photos/grove-puglia.webp" alt="Ulivi in terra di Puglia" data-i18n-alt="harvestAlt" />
+            <figcaption class="photo-caption" data-i18n="harvestCaption">Ulivi in Puglia. Veduta di luogo.</figcaption>
           </figure>
           <div>
-            <p class="section-kicker" data-i18n="harvestKicker">Il raccolto</p>
-            <h2 data-i18n="harvestTitle">Prima il giorno. Poi il frantoio.</h2>
-            <p class="lede" data-i18n="harvestLede">
-              A novembre, insieme. A gennaio, frantoio e bottiglia.
-            </p>
-            <p data-i18n="harvestP3">
-              Ultimo lotto: gennaio 2026. Prossimo: gennaio 2027.
-            </p>
+            <p class="section-kicker" data-i18n="harvestKicker">Riserva di Contrada</p>
+            <h2 data-i18n="harvestTitle">Novembre in campo. Gennaio in bottiglia.</h2>
+            <p class="lede" data-i18n="harvestLede">Raccolte insieme. Molite e imbottigliate a gennaio.</p>
+            <p data-i18n="harvestP3">Ultimo lotto: gennaio 2026. Prossimo: gennaio 2027.</p>
             <div class="facts">
               <div>
                 <strong data-i18n="fact1t">Luogo</strong>
-                <span data-i18n="fact1d">C.da Pozzo Palombo 1/B, Cisternino</span>
+                <span data-i18n="fact1d">Contrada Pozzo Palombo 1/B, Cisternino</span>
               </div>
               <div>
                 <strong data-i18n="fact2t">Famiglia</strong>
@@ -173,22 +232,21 @@
 
       <section class="section" id="cultivar">
         <div class="section-inner reveal">
-          <p class="section-kicker" data-i18n="cultivarKicker">Field blend di contrada</p>
+          <p class="section-kicker" data-i18n="cultivarKicker">Riserva di Contrada</p>
           <h2 data-i18n="cultivarTitle">Tre olive. Un solo campo.</h2>
           <div class="cultivar-layout">
             <div>
-              <p class="lede" data-i18n="cultivarLede">
-                Crescono insieme. Si raccolgono insieme. Equilibrio da tavola.
-              </p>
+              <p class="lede" data-i18n="cultivarLede">Crescono insieme. Si raccolgono insieme. Solo a crudo.</p>
             </div>
-            <!-- EDITABLE: harvest notes.
-                 Field blend: Ogliarola, Cellina, Leccino.
-                 Harvest is usually November. Squeeze and bottling are January.
+            <!-- EDITABLE: Riserva harvest notes.
+                 Family grove blend: Ogliarola, Cellina, Leccino.
+                 Harvest is usually November. Milling and bottling are January.
                  Latest batch: January 2026. Next batch: January 2027.
-                 Update mill notes here and in js/site.js, both Italian and English.
-                 Do not add acidity %, polyphenol mg/kg, DOP, organic, or awards unless they are documented. -->
+                 Update js/copy.json, both Italian and English, then run tools/build_pages.py.
+                 Do not add acidity %, polyphenol mg/kg, DOP, organic, or awards unless they are documented.
+                 Mill notes stay off the public card until the family supplies them. -->
             <aside class="harvest-notes" id="note-raccolta" aria-labelledby="harvest-notes-title">
-              <p class="section-kicker" data-i18n="notesKicker">Scheda dell'annata</p>
+              <p class="section-kicker" data-i18n="notesKicker">Riserva · Annata</p>
               <h3 id="harvest-notes-title" data-i18n="notesTitle">Annata gennaio 2026</h3>
               <dl>
                 <div>
@@ -200,21 +258,14 @@
                   <dd data-i18n="notesHarvestValue">Novembre</dd>
                 </div>
                 <div>
-                  <dt data-i18n="notesWhenLabel">Spremitura e imbottigliamento</dt>
+                  <dt data-i18n="notesWhenLabel">Molitura e imbottigliamento</dt>
                   <dd data-i18n="notesWhenValue">Gennaio 2026</dd>
                 </div>
                 <div>
                   <dt data-i18n="notesNextLabel">Prossimo lotto</dt>
                   <dd data-i18n="notesNextValue">Gennaio 2027</dd>
                 </div>
-                <div>
-                  <dt data-i18n="notesMillLabel">Note di frantoio</dt>
-                  <dd data-i18n="notesMillValue">Da annotare dopo la molitura</dd>
-                </div>
               </dl>
-              <p class="notes-help" data-i18n="notesHelp">
-                Note di frantoio in arrivo.
-              </p>
             </aside>
           </div>
         </div>
@@ -222,7 +273,7 @@
 
       <section class="section band" id="assaggio">
         <div class="section-inner reveal">
-          <p class="section-kicker" data-i18n="tasteKicker">L'assaggio</p>
+          <p class="section-kicker" data-i18n="tasteKicker">Riserva di Contrada</p>
           <h2 data-i18n="tasteTitle">Profumo, equilibrio, finale pulito.</h2>
           <div class="sense-grid">
             <article>
@@ -250,41 +301,37 @@
             <div>
               <p class="section-kicker" data-i18n="tableKicker">Abbinamenti</p>
               <h2 data-i18n="tableTitle">Fatto per la tavola.</h2>
-              <p class="lede" data-i18n="tableLede">
-                A crudo. Il cibo resta al centro.
-              </p>
+              <p class="lede" data-i18n="tableLede">La Riserva a crudo. La Selezione ogni giorno.</p>
             </div>
             <figure class="photo-frame pairing-photo">
-              <img src="assets/photos/table-cisternino.webp" alt="Vicolo in pietra a Cisternino" />
-              <figcaption class="photo-caption" data-i18n="tableCaption">
-                Cisternino. Fotografia di luogo.
-              </figcaption>
+              <img src="assets/photos/table-cisternino.webp" alt="Vicolo in pietra a Cisternino" data-i18n-alt="tableAlt" />
+              <figcaption class="photo-caption" data-i18n="tableCaption">Cisternino. Veduta di luogo.</figcaption>
             </figure>
           </div>
           <div class="pairing-grid">
             <article>
               <h3 data-i18n="pair1t">Friselle e pane caldo</h3>
-              <p data-i18n="pair1d">Pane tiepido o frisella. Un filo a crudo.</p>
+              <p data-i18n="pair1d">Riserva, un filo a crudo.</p>
             </article>
             <article>
               <h3 data-i18n="pair2t">Fave, cicorie e legumi</h3>
-              <p data-i18n="pair2d">Fave, cicoria, legumi.</p>
+              <p data-i18n="pair2d">Riserva, condita alla fine.</p>
             </article>
             <article>
               <h3 data-i18n="pair3t">Orecchiette alle cime di rapa</h3>
-              <p data-i18n="pair3d">Orecchiette e cime di rapa.</p>
+              <p data-i18n="pair3d">Il piatto di casa. Riserva alla fine.</p>
             </article>
             <article>
               <h3 data-i18n="pair4t">Burrata, pecorino, caciocavallo</h3>
-              <p data-i18n="pair4d">Morbido, poi il blend.</p>
+              <p data-i18n="pair4d">Riserva sul morbido, senza coprirlo.</p>
             </article>
             <article>
               <h3 data-i18n="pair5t">Verdure e carni alla griglia</h3>
-              <p data-i18n="pair5d">Un filo, dopo il fuoco.</p>
+              <p data-i18n="pair5d">Riserva, dopo la griglia.</p>
             </article>
             <article>
-              <h3 data-i18n="pair6t">A crudo, ogni giorno</h3>
-              <p data-i18n="pair6d">Zuppe e paste. Solo alla fine.</p>
+              <h3 data-i18n="pair6t">Selezione, ogni giorno</h3>
+              <p data-i18n="pair6d">In cucina e a tavola.</p>
             </article>
           </div>
         </div>
@@ -293,17 +340,13 @@
       <section class="section band" id="famiglia">
         <div class="section-inner split reverse reveal">
           <figure class="photo-frame">
-            <img src="assets/photos/town-cisternino.webp" alt="Case bianche e chianche a Cisternino" />
-            <figcaption class="photo-caption" data-i18n="familyCaption">
-              Cisternino. Fotografia di luogo.
-            </figcaption>
+            <img src="assets/photos/town-cisternino.webp" alt="Case bianche e chianche a Cisternino" data-i18n-alt="familyAlt" />
+            <figcaption class="photo-caption" data-i18n="familyCaption">Cisternino. Veduta di luogo.</figcaption>
           </figure>
           <div>
             <p class="section-kicker" data-i18n="familyKicker">La famiglia</p>
             <h2 data-i18n="familyTitle">Tenuta Don Lucio, atmosfere del passato.</h2>
-            <p class="lede" data-i18n="familyP1">
-              Argentieri Lucio, a Pozzo Palombo.
-            </p>
+            <p class="lede" data-i18n="familyP1">Argentieri Lucio, azienda agricola a Cisternino.</p>
           </div>
         </div>
       </section>
@@ -312,15 +355,13 @@
         <div class="section-inner reveal">
           <p class="section-kicker" data-i18n="contactKicker">Contatti e acquisti</p>
           <h2 data-i18n="contactTitle">Bottiglie, visite, distribuzione.</h2>
-          <p class="lede" data-i18n="contactLede">
-            Bottiglie e visite: chiamate.
-          </p>
+          <p class="lede" data-i18n="contactLede">Per bottiglie e visite, chiamate.</p>
           <div class="contact-grid">
             <div class="contact-card">
               <ul class="contact-list">
                 <li>
                   <span data-i18n="labelAddress">Indirizzo</span>
-                  C.da Pozzo Palombo 1/B, 72014 Cisternino (BR), Italia
+                  <span data-i18n="footerAddress">Contrada Pozzo Palombo 1/B, 72014 Cisternino (BR), Puglia</span>
                 </li>
                 <li>
                   <span data-i18n="labelPhone">Telefono</span>
@@ -351,9 +392,7 @@
             </div>
             <div class="trade-card">
               <h3 data-i18n="tradeTitle">Trade e buyer</h3>
-              <p data-i18n="tradeP">
-                Lotto gennaio 2026. Telefono o Facebook.
-              </p>
+              <p data-i18n="tradeP">Due linee. Telefono o Facebook.</p>
               <p>
                 <a href="tel:+393476203127">+39 347 620 3127</a><br />
                 <a href="https://www.facebook.com/tenutadonlucio" target="_blank" rel="noopener noreferrer">facebook.com/tenutadonlucio</a>
@@ -370,15 +409,13 @@
         <div class="legal">
           <strong data-i18n="footerLegalName">Azienda Agricola Tenuta Don Lucio</strong>
           <span data-i18n="footerProducer">Argentieri Lucio — Azienda Agricola Tenuta Don Lucio</span>
-          <span data-i18n="footerAddress">C.da Pozzo Palombo 1/B, 72014 Cisternino (BR), Italia</span>
+          <span data-i18n="footerAddress">Contrada Pozzo Palombo 1/B, 72014 Cisternino (BR), Puglia</span>
           <span>40.7647° N, 17.4205° E · <a href="https://maps.app.goo.gl/V1RwNQotBxVMccs56?g_st=ic" target="_blank" rel="noopener noreferrer">Google Maps</a></span>
           <span><a href="tel:+393476203127">+39 347 620 3127</a></span>
           <span data-i18n="footerVat">P.IVA 02311260745</span>
           <span><a href="https://www.facebook.com/tenutadonlucio" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://www.instagram.com/tenutadonlucio/" target="_blank" rel="noopener noreferrer">Instagram</a></span>
         </div>
-        <p class="credits" data-i18n="credits">
-          Fotografie di luogo, Wikimedia Commons, CC BY-SA 4.0.
-        </p>
+        <p class="credits" data-i18n="credits">Fotografie di luogo, Wikimedia Commons, CC BY-SA 4.0.</p>
       </div>
     </footer>
 

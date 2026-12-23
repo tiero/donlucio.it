@@ -26,6 +26,7 @@ jobs:
       - name: Assemble static site
         run: |
           set -euo pipefail
+          python3 tools/build_pages.py
           python3 - << 'PY'
           import shutil
           from pathlib import Path
@@ -36,7 +37,7 @@ jobs:
               shutil.rmtree(dest)
           dest.mkdir()
 
-          skip = {".git", ".github", "_site"}
+          skip = {".git", ".github", "_site", "tools"}
           for item in root.iterdir():
               if item.name in skip:
                   continue
@@ -53,6 +54,10 @@ jobs:
 
           required = [
               "index.html",
+              "en/index.html",
+              "llms.txt",
+              "robots.txt",
+              "sitemap.xml",
               ".nojekyll",
               "CNAME",
               "css/site.css",

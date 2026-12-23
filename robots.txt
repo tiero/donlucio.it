@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://donlucio.it/sitemap.xml
+
+# Short factual summary for AI crawlers
+# https://donlucio.it/llms.txt

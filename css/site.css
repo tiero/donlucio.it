@@ -87,6 +87,7 @@ a {
   height: var(--header-h);
   display: flex;
   align-items: center;
+  background: linear-gradient(180deg, rgba(18, 16, 13, 0.62), rgba(18, 16, 13, 0));
   transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
 
@@ -165,7 +166,7 @@ a {
   overflow: hidden;
 }
 
-.lang button {
+.lang a {
   appearance: none;
   border: 0;
   background: transparent;
@@ -173,19 +174,24 @@ a {
   font: inherit;
   font-size: 0.72rem;
   letter-spacing: 0.14em;
+  text-decoration: none;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0.38rem 0.7rem;
-  cursor: pointer;
 }
 
-.lang button[aria-pressed="true"] {
+.lang a[aria-current="page"] {
   background: var(--gold);
   color: var(--ink);
 }
 
 .menu-toggle {
   display: none;
-  width: 2.6rem;
-  height: 2.6rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 1px solid rgba(243, 238, 228, 0.28);
   background: transparent;
   color: var(--chianche);
@@ -248,10 +254,15 @@ a {
   font-size: 0.74rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--olive);
+}
+
+.section .section-kicker {
+  color: var(--olive);
 }
 
 .hero .eyebrow {
+  color: var(--gold);
   text-shadow: 0 1px 10px rgba(18, 16, 13, 0.92), 0 0 18px rgba(18, 16, 13, 0.7);
 }
 
@@ -266,8 +277,8 @@ a {
 
 .hero h1 {
   margin: 0;
-  max-width: 14ch;
-  font-size: clamp(2.8rem, 8vw, 6.2rem);
+  max-width: 16ch;
+  font-size: clamp(2.6rem, 7.4vw, 5.6rem);
 }
 
 .hero-lead {
@@ -428,6 +439,40 @@ a {
   margin-bottom: 0.35rem;
 }
 
+.line-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+
+.line-card {
+  background: var(--chianche);
+  border: 1px solid var(--line);
+  padding: clamp(1.3rem, 3vw, 2rem);
+}
+
+.line-role {
+  margin: 0;
+  font-family: "Cinzel", serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.line-card h3 {
+  margin: 0.45rem 0 0.8rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  font-weight: 500;
+}
+
+.line-card p:last-child {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
 .cultivar-layout,
 .pairing-intro {
   display: grid;
@@ -544,22 +589,39 @@ a {
   gap: 0.9rem;
 }
 
-.contact-list a {
+.contact-list a,
+.trade-card a,
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   text-decoration: none;
   border-bottom: 1px solid transparent;
 }
 
 .contact-list a:hover,
-.contact-list a:focus-visible {
+.contact-list a:focus-visible,
+.trade-card a:hover,
+.trade-card a:focus-visible,
+.site-footer a:hover,
+.site-footer a:focus-visible {
   border-bottom-color: var(--gold);
 }
 
-.contact-list span {
+.contact-list span:first-child {
   display: block;
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--olive);
+}
+
+.contact-list span:last-child {
+  display: block;
+  color: var(--ink);
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 1rem;
 }
 
 .socials {
@@ -569,8 +631,8 @@ a {
 }
 
 .socials a {
-  width: 2.6rem;
-  height: 2.6rem;
+  width: 2.75rem;
+  height: 2.75rem;
   display: grid;
   place-items: center;
   background: var(--ink);
@@ -612,12 +674,6 @@ a {
 }
 
 .reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
-}
-
-.reveal.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -657,7 +713,8 @@ a {
   }
 
   .nav a {
-    padding: 0.9rem 0.2rem;
+    padding: 0.95rem 0.2rem;
+    min-height: 2.75rem;
     border-bottom: 1px solid rgba(243, 238, 228, 0.08);
   }
 
@@ -666,12 +723,21 @@ a {
   .contact-grid,
   .ritual,
   .facts,
+  .line-grid,
   .cultivar-layout,
   .pairing-intro,
   .sense-grid,
   .pairing-grid,
   .tasting-notes dl {
     grid-template-columns: 1fr;
+  }
+
+  .split.reverse figure {
+    order: 2;
+  }
+
+  .split.reverse > div {
+    order: 1;
   }
 
   .photo-frame {
@@ -725,11 +791,5 @@ a {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 }

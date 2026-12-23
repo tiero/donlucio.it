@@ -1,0 +1,79 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble static site
+        run: |
+          set -euo pipefail
+          python3 - << 'PY'
+          import shutil
+          from pathlib import Path
+
+          root = Path(".").resolve()
+          dest = root / "_site"
+          if dest.exists():
+              shutil.rmtree(dest)
+          dest.mkdir()
+
+          skip = {".git", ".github", "_site"}
+          for item in root.iterdir():
+              if item.name in skip:
+                  continue
+              target = dest / item.name
+              if item.is_dir():
+                  shutil.copytree(item, target, ignore=shutil.ignore_patterns("src") if item.name == "brand" else None)
+              else:
+                  shutil.copy2(item, target)
+
+          # Keep the printer SVGs, drop the rebuild script from the published site.
+          src = dest / "brand" / "logo" / "src"
+          if src.exists():
+              shutil.rmtree(src)
+
+          required = [
+              "index.html",
+              ".nojekyll",
+              "CNAME",
+              "css/site.css",
+              "js/site.js",
+              "brand/logo/lockup-stacked-gold.svg",
+              "brand/logo/favicon.svg",
+              "brand/logo/lockup-bottle-ink.svg",
+          ]
+          missing = [name for name in required if not (dest / name).is_file()]
+          if missing:
+              raise SystemExit(f"published site missing: {missing}")
+          cname = (dest / "CNAME").read_text(encoding="utf-8").strip()
+          if cname != "donlucio.it":
+              raise SystemExit(f"CNAME must be donlucio.it, found {cname!r}")
+          PY
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,1 @@
+The original raster logo supplied with the first donlucio.it teaser is preserved at the repository root as `tenuta-don-lucio-logo.png`. The SVG files in `brand/logo/` are an evolved, print-ready redraw of that mark: same olive tree with open roots, same name, same tagline.

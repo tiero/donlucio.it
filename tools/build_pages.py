@@ -117,30 +117,33 @@ def english_page(html: str) -> str:
     html = html.replace('"url": "https://donlucio.it/",\n            "name": "Riserva di Contrada"', '"url": "https://donlucio.it/en/",\n            "name": "Riserva di Contrada"')
     html = html.replace('"url": "https://donlucio.it/",\n            "name": "Selezione Valle d\'Itria"', '"url": "https://donlucio.it/en/",\n            "name": "Selezione Valle d\'Itria"')
     html = html.replace(
-        '"description": "Edizione limitata, 100% dal campo di famiglia a Contrada Pozzo Palombo, Cisternino. Blend di Ogliarola, Cellina e Leccino. Raccolta a novembre, molitura e imbottigliamento a gennaio. Annata gennaio 2026. Da versare a crudo, alla fine."',
-        '"description": "Limited edition, 100% from the family grove at Contrada Pozzo Palombo, Cisternino. Blend of Ogliarola, Cellina, and Leccino. Harvested in November, milled and bottled in January. January 2026 vintage. Poured raw, at the end."',
+        '"description": "Olio dell\'uliveto di famiglia a Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina e Leccino raccolte insieme a novembre, molite e imbottigliate a gennaio. Ultimo lotto gennaio 2026, prossimo gennaio 2027. Ne esce poco ogni anno; si usa per condire a crudo."',
+        '"description": "Oil from the family grove at Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina and Leccino picked together in November, milled and bottled in January. Latest batch January 2026, next January 2027. There is not much of it each year; it is used to dress food at the table."',
     )
     html = html.replace(
-        '"description": "Olio extravergine di oliva certificato, fatto e imbottigliato in collaborazione con la cooperativa agricola di Fasano. Valle d\'Itria. Per la cucina e la tavola di ogni giorno."',
-        '"description": "Certified extra virgin olive oil, made and bottled with the Fasano farmers\' cooperative. Valle d\'Itria. For everyday cooking and the daily table."',
+        '"description": "Olio extravergine di oliva certificato, prodotto e imbottigliato insieme alla cooperativa degli agricoltori di Fasano. Codice di tracciabilità del lotto in etichetta. Valle d\'Itria. Per cucinare e usare tutti i giorni."',
+        '"description": "Certified extra virgin olive oil, made and bottled with the farmers\' cooperative in Fasano. Batch traceability code on the label. Valle d\'Itria. For cooking and everyday use."',
     )
     html = html.replace('"category": "Olio extravergine di oliva"', '"category": "Extra virgin olive oil"')
     html = html.replace('"name": "Linea"', '"name": "Line"')
     html = html.replace('"name": "Uso"', '"name": "Use"')
-    html = html.replace('"value": "A crudo"', '"value": "Raw"')
-    html = html.replace('"value": "Ogni giorno"', '"value": "Every day"')
+    html = html.replace('"value": "Condimento a crudo"', '"value": "Dressing at the table"')
+    html = html.replace('"value": "Cucina di tutti i giorni"', '"value": "Everyday cooking"')
+    html = html.replace('"name": "Olive"', '"name": "Olives"')
     html = html.replace('"name": "Origine"', '"name": "Origin"')
     html = html.replace('"name": "Raccolta"', '"name": "Harvest"')
     html = html.replace('"value": "Novembre"', '"value": "November"')
     html = html.replace('"name": "Molitura e imbottigliamento"', '"name": "Milling and bottling"')
     html = html.replace('"value": "Gennaio"', '"value": "January"')
-    html = html.replace('"name": "Annata"', '"name": "Vintage"')
+    html = html.replace('"name": "Annata"', '"name": "Batch"')
     html = html.replace('"value": "Gennaio 2026"', '"value": "January 2026"')
     html = html.replace('"name": "Prossimo lotto"', '"name": "Next batch"')
     html = html.replace('"value": "Gennaio 2027"', '"value": "January 2027"')
     html = html.replace('"name": "Territorio"', '"name": "Territory"')
     html = html.replace('"name": "Produzione"', '"name": "Production"')
     html = html.replace('"value": "Cooperativa agricola di Fasano"', '"value": "Fasano farmers\' cooperative"')
+    html = html.replace('"name": "Tracciabilità"', '"name": "Traceability"')
+    html = html.replace('"value": "Codice di lotto in etichetta"', '"value": "Batch code on the label"')
 
     html = html.replace(
         '''<nav class="lang" aria-label="Lingua / Language">
@@ -170,7 +173,20 @@ def english_page(html: str) -> str:
 
 def assert_clean(html: str, label: str) -> None:
     lowered = html.lower()
-    for banned in ("coratina", "monocultivar"):
+    for banned in (
+        "coratina",
+        "monocultivar",
+        "due oli. una tavola",
+        "two oils. one table",
+        "veduta di luogo",
+        "a view of the area",
+        "a small yearly allocation",
+        "sul morbido",
+        "profumo, equilibrio",
+        "fragrance, balance",
+        "verde chiaro",
+        "erbe, mandorla",
+    ):
         if banned in lowered:
             raise SystemExit(f"{label} still mentions {banned}")
     for required in (

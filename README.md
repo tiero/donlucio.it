@@ -56,7 +56,7 @@ Replace these files, keeping the same names:
 
 Also update `assets/og.jpg` (1200×630) if the share image should change.
 
-Until then, the current photographs are licensed views of Cisternino and Puglia. They are labelled on the site as place photography, not as pictures of the estate.
+Until then, the current photographs are licensed views of Cisternino and Puglia. Captions name the place only. They are not pictures of the estate.
 
 ## Update contact details
 
@@ -75,8 +75,8 @@ No public email address was confirmed. When one exists, add it to the contact li
 
 The house presents two oils, with no public prices on the site.
 
-- **Riserva di Contrada** — finishing oil, limited edition. 100% from the family grove at Contrada Pozzo Palombo, Cisternino: Ogliarola, Cellina, and Leccino. Small annual allocation. Poured raw, at the end of a dish. Harvest is usually **November**. Milling and bottling follow in **January**. Latest batch: **January 2026**. Next batch: **January 2027**.
-- **Selezione Valle d'Itria** — everyday line. Certified extra virgin olive oil, crafted and bottled in partnership with the Fasano farmers' cooperative. Same Valle d'Itria territory. For everyday cooking and the daily table.
+- **Riserva di Contrada** — oil from the family grove at Contrada Pozzo Palombo, Cisternino: Ogliarola, Cellina, and Leccino. Picked together in **November**, milled and bottled in **January**. Latest batch: **January 2026**. Next batch: **January 2027**. There is not much of it each year. Kept to dress food at the table.
+- **Selezione Valle d'Itria** — certified extra virgin olive oil, made and bottled with the Fasano farmers' cooperative. Batch traceability code on the label. Same Valle d'Itria territory. For cooking and everyday use.
 
 Mill notes stay off the public Riserva vintage card until the family supplies them. When they exist, add them to `js/copy.json` and the vintage card, then rebuild both pages.
 

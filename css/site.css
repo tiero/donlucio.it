@@ -272,12 +272,12 @@ a {
   font-family: "Cormorant Garamond", serif;
   font-weight: 500;
   letter-spacing: -0.02em;
-  line-height: 0.95;
+  line-height: 1.08;
 }
 
 .hero h1 {
   margin: 0;
-  max-width: 16ch;
+  max-width: 18ch;
   font-size: clamp(2.6rem, 7.4vw, 5.6rem);
 }
 
@@ -783,7 +783,7 @@ a {
   }
 
   .hero h1 {
-    max-width: 16ch;
+    max-width: 18ch;
     font-size: clamp(2.8rem, 5.2vw, 4.5rem);
   }
 }

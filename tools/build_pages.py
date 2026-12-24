@@ -257,6 +257,30 @@ def main() -> None:
     ):
         if phrase not in english.lower():
             raise SystemExit(f"en/index.html missing {phrase}")
+    if "L'olio di novembre, dalla nostra collina a Cisternino." not in italian:
+        raise SystemExit("index.html missing the November hero headline")
+    if "November oil from our hillside in Cisternino." not in english:
+        raise SystemExit("en/index.html missing the November hero headline")
+    for label, html in (("index.html", italian), ("en/index.html", english)):
+        hero = re.search(r'<section class="hero".*?</section>', html, re.S)
+        if not hero:
+            raise SystemExit(f"{label} missing hero")
+        hero_html = hero.group(0)
+        for banned in ("€", "500 ml", "750 ml"):
+            if banned in hero_html:
+                raise SystemExit(f"{label} hero still mentions {banned}")
+        for attr in (
+            r'name="description"\s+content="(.*?)"',
+            r'property="og:description"\s+content="(.*?)"',
+            r'name="twitter:description"\s+content="(.*?)"',
+        ):
+            match = re.search(attr, html, re.S)
+            if not match:
+                raise SystemExit(f"{label} missing a description meta tag")
+            meta = match.group(1)
+            for banned in ("€", "500 ml", "750 ml"):
+                if banned in meta:
+                    raise SystemExit(f"{label} meta still mentions {banned}")
     (ROOT / "index.html").write_text(italian, encoding="utf-8")
     out = ROOT / "en"
     out.mkdir(exist_ok=True)

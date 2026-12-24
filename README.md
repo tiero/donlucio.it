@@ -75,12 +75,12 @@ No public email address was confirmed. When one exists, add it to the contact li
 
 The house presents two oils, with no public prices on the site.
 
-- **Riserva di Contrada** — oil from the family grove at Contrada Pozzo Palombo, Cisternino: Ogliarola, Cellina, and Leccino. Picked together in **November**, milled and bottled in **January**. Latest batch: **January 2026**. Next batch: **January 2027**. There is not much of it each year. Kept to dress food at the table.
-- **Selezione Valle d'Itria** — certified extra virgin olive oil, made and bottled with the Fasano farmers' cooperative. Batch traceability code on the label. Same Valle d'Itria territory. For cooking and everyday use.
+- **Riserva di Contrada** — oil from the family grove at Contrada Pozzo Palombo, Cisternino: Ogliarola, Cellina, and Leccino. Picked in **November**, bottled in **January**. Latest batch: **January 2026**. Next batch: **January 2027**. There is not much of it each year. Used raw on bread, vegetables, legumes, pasta, fresh cheese, and grilled dishes.
+- **Selezione Valle d'Itria** — certified extra virgin olive oil from the Valle d'Itria, with a traceable batch code on the label. For everyday cooking: frying pan, oven, roasting, and sautéing.
 
 Mill notes stay off the public Riserva vintage card until the family supplies them. When they exist, add them to `js/copy.json` and the vintage card, then rebuild both pages.
 
-Do not add prices, acidity percentages, polyphenol mg/kg figures, DOP, organic certification, or awards unless they are documented. Do not assign the family-grove varieties or vintage dates to Selezione unless the family confirms them.
+Do not add prices, acidity percentages, polyphenol mg/kg figures, DOP, organic certification, or awards unless they are documented. Do not assign the family-grove varieties or vintage dates to Selezione unless the family confirms them. Do not name a production partner or a town of origin for Selezione unless the family confirms it.
 
 ## Logo for the bottle
 

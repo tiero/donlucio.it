@@ -117,12 +117,12 @@ def english_page(html: str) -> str:
     html = html.replace('"url": "https://donlucio.it/",\n            "name": "Riserva di Contrada"', '"url": "https://donlucio.it/en/",\n            "name": "Riserva di Contrada"')
     html = html.replace('"url": "https://donlucio.it/",\n            "name": "Selezione Valle d\'Itria"', '"url": "https://donlucio.it/en/",\n            "name": "Selezione Valle d\'Itria"')
     html = html.replace(
-        '"description": "Olio dell\'uliveto di famiglia a Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina e Leccino raccolte insieme a novembre, molite e imbottigliate a gennaio. Ultimo lotto gennaio 2026, prossimo gennaio 2027. Ne esce poco ogni anno; si usa per condire a crudo."',
-        '"description": "Oil from the family grove at Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina and Leccino picked together in November, milled and bottled in January. Latest batch January 2026, next January 2027. There is not much of it each year; it is used to dress food at the table."',
+        '"description": "Olio dell\'uliveto di famiglia a Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina e Leccino raccolte a novembre e imbottigliate a gennaio. Ultimo lotto gennaio 2026, prossimo gennaio 2027. Ne esce poco ogni anno. Si usa a crudo su pane, verdure, legumi, pasta, formaggi freschi e piatti alla griglia."',
+        '"description": "Oil from the family grove at Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina and Leccino picked in November and bottled in January. Latest batch January 2026, next January 2027. There is not much of it each year. It is used raw on bread, vegetables, legumes, pasta, fresh cheese, and grilled dishes."',
     )
     html = html.replace(
-        '"description": "Olio extravergine di oliva certificato, prodotto e imbottigliato insieme alla cooperativa degli agricoltori di Fasano. Codice di tracciabilità del lotto in etichetta. Valle d\'Itria. Per cucinare e usare tutti i giorni."',
-        '"description": "Certified extra virgin olive oil, made and bottled with the farmers\' cooperative in Fasano. Batch traceability code on the label. Valle d\'Itria. For cooking and everyday use."',
+        '"description": "Olio extravergine di oliva certificato della Valle d\'Itria, con codice di tracciabilità del lotto in etichetta. Per la cucina di tutti i giorni: padella, forno, arrosti e soffritti."',
+        '"description": "Certified extra virgin olive oil from the Valle d\'Itria, with a traceable batch code on the label. For everyday cooking: the frying pan, the oven, roasting, and sautéing."',
     )
     html = html.replace('"category": "Olio extravergine di oliva"', '"category": "Extra virgin olive oil"')
     html = html.replace('"name": "Linea"', '"name": "Line"')
@@ -140,8 +140,8 @@ def english_page(html: str) -> str:
     html = html.replace('"name": "Prossimo lotto"', '"name": "Next batch"')
     html = html.replace('"value": "Gennaio 2027"', '"value": "January 2027"')
     html = html.replace('"name": "Territorio"', '"name": "Territory"')
-    html = html.replace('"name": "Produzione"', '"name": "Production"')
-    html = html.replace('"value": "Cooperativa agricola di Fasano"', '"value": "Fasano farmers\' cooperative"')
+    html = html.replace('"name": "Certificazione"', '"name": "Certification"')
+    html = html.replace('"value": "Olio extravergine di oliva certificato"', '"value": "Certified extra virgin olive oil"')
     html = html.replace('"name": "Tracciabilità"', '"name": "Traceability"')
     html = html.replace('"value": "Codice di lotto in etichetta"', '"value": "Batch code on the label"')
 
@@ -186,6 +186,9 @@ def assert_clean(html: str, label: str) -> None:
         "fragrance, balance",
         "verde chiaro",
         "erbe, mandorla",
+        "fasano",
+        "cooperativa",
+        "cooperative",
     ):
         if banned in lowered:
             raise SystemExit(f"{label} still mentions {banned}")
@@ -195,7 +198,6 @@ def assert_clean(html: str, label: str) -> None:
         "Leccino",
         "Riserva di Contrada",
         "Selezione Valle d'Itria",
-        "Fasano",
         "maps.app.goo.gl/V1RwNQotBxVMccs56",
     ):
         if required not in html:

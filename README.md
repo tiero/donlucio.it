@@ -52,10 +52,7 @@ Replace these files, keeping the same names:
 | Hero bottles | `assets/products/duo-tavola.jpg` | Both bottles on a stone table |
 | Riserva card | `assets/products/riserva-500ml.jpg` | 500 ml Riserva di Contrada |
 | Selezione card | `assets/products/selezione-750ml.jpg` | 750 ml Selezione Valle d'Itria |
-| La terra | `assets/photos/land-valle.webp` | Contrada Pozzo Palombo / the land |
-| Il raccolto | `assets/photos/grove-puglia.webp` | Harvest or olive trees of the tenuta |
-| A tavola | `assets/photos/table-cisternino.webp` | Bread, friselle, oil at the table |
-| La famiglia | `assets/photos/town-cisternino.webp` | Family, tenuta, or bottle |
+| La Riserva | `assets/photos/grove-puglia.webp` | Harvest or olive trees of the tenuta |
 
 Share previews currently use `assets/products/duo-tavola.jpg`. Update that file, or point `og:image` at a new 1200×630 crop, if the share image should change.
 
@@ -63,7 +60,7 @@ Until then, the current photographs are licensed views of Cisternino and Puglia.
 
 ## Update contact details
 
-The live contact block is in `index.html`, section `#contatti`, and in the footer. Current verified details:
+The live contact block is in `index.html`, section `#contatti`. The footer keeps the legal line, Maps, and social links. Current verified details:
 
 - Facebook: https://www.facebook.com/tenutadonlucio
 - Instagram: https://www.instagram.com/tenutadonlucio/
@@ -84,7 +81,7 @@ The house sells two oils by pre-order. Payment is not taken on the site. Availab
 
 Product photographs are in `assets/products/`.
 
-Mill notes stay off the public Riserva vintage card until the family supplies them. When they exist, add them to `js/copy.json` and the vintage card, then rebuild both pages.
+Mill notes stay off the public Riserva section until the family supplies them. When they exist, add them to `js/copy.json` and the Riserva fact strip, then rebuild both pages.
 
 Do not add acidity percentages, polyphenol mg/kg figures, DOP, certified farming claims, or awards unless they are documented. Describe natural grove work through the farming practices themselves. Do not assign the family-grove varieties or vintage dates to Selezione unless the family confirms them. Do not name a production partner or a town of origin for Selezione unless the family confirms it.
 

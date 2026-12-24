@@ -8,7 +8,6 @@ const orderStatus = document.querySelector("#order-status");
 const orderTotal = document.querySelector("#order-total");
 const copyButton = document.querySelector("#order-copy");
 const sendLink = document.querySelector("#order-send");
-const whatsappFallback = document.querySelector("#order-whatsapp-fallback");
 const webviewNote = document.querySelector("#order-webview-note");
 const WHATSAPP_PHONE = "393476203127";
 const IN_APP_WEBVIEW = /Twitter|FBAN|FBAV|Instagram|TikTok|LinkedInApp|Line\//i.test(navigator.userAgent);
@@ -96,7 +95,7 @@ function orderSummary() {
     if (qty.riserva) lines.push(`Riserva di Contrada 500 ml × ${qty.riserva} — €${qty.riserva * prices.riserva}`);
     if (qty.selezione) lines.push(`Selezione Valle d'Itria 750 ml × ${qty.selezione} — €${qty.selezione * prices.selezione}`);
     if (qty.duo) lines.push(`Il Duo × ${qty.duo} — €${qty.duo * prices.duo}`);
-    lines.push(`Estimated total: €${total}`);
+    lines.push(`Total: €${total}`);
     lines.push(`Name: ${name}`);
     lines.push(`City and country: ${place}`);
     if (notes) lines.push(`Notes: ${notes}`);
@@ -105,9 +104,9 @@ function orderSummary() {
     if (qty.riserva) lines.push(`Riserva di Contrada 500 ml × ${qty.riserva} — €${qty.riserva * prices.riserva}`);
     if (qty.selezione) lines.push(`Selezione Valle d'Itria 750 ml × ${qty.selezione} — €${qty.selezione * prices.selezione}`);
     if (qty.duo) lines.push(`Il Duo × ${qty.duo} — €${qty.duo * prices.duo}`);
-    lines.push(`Totale stimato: €${total}`);
+    lines.push(`Totale: €${total}`);
     lines.push(`Nome: ${name}`);
-    lines.push(`Città e Paese: ${place}`);
+    lines.push(`Città e paese: ${place}`);
     if (notes) lines.push(`Note: ${notes}`);
   }
 
@@ -123,7 +122,6 @@ function whatsappUrl(includeText) {
 function updateWhatsAppLinks() {
   const url = whatsappUrl(true);
   if (sendLink) sendLink.href = url;
-  if (whatsappFallback) whatsappFallback.href = url;
 }
 
 function goToWhatsApp(event) {
@@ -225,12 +223,6 @@ Object.values(qtyInputs).forEach((input) => {
 
 sendLink?.addEventListener("click", (event) => {
   goToWhatsApp(event);
-});
-
-whatsappFallback?.addEventListener("click", (event) => {
-  updateWhatsAppLinks();
-  if (!orderReady()) return;
-  if (!validateOrder()) event.preventDefault();
 });
 
 orderForm?.addEventListener("submit", (event) => {

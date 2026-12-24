@@ -1044,20 +1044,29 @@ a {
 }
 
 .order-status,
-.order-fallback {
+.order-phone,
+.order-fallback,
+.order-webview-note {
   margin: 0.7rem 0 0;
+}
+
+.order-webview-note {
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.order-phone a,
+.order-fallback a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 
 .order-fallback {
   display: flex;
   flex-wrap: wrap;
   gap: 0.15rem 1rem;
-}
-
-.order-fallback a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
 }
 
 @media (max-width: 900px) {

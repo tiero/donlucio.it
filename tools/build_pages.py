@@ -123,8 +123,8 @@ def english_page(html: str) -> str:
     html = html.replace('"url": "https://donlucio.it/",\n            "name": "Il Duo"', '"url": "https://donlucio.it/en/",\n            "name": "Il Duo"')
     html = html.replace('"url": "https://donlucio.it/#linee"', '"url": "https://donlucio.it/en/#linee"')
     html = html.replace(
-        '"description": "Olio dell\'uliveto di famiglia a Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina e Leccino raccolte a novembre e imbottigliate a gennaio. Bottiglia da 500 ml in vetro scuro. Si usa a crudo."',
-        '"description": "Oil from the family grove at Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina and Leccino picked in November and bottled in January. 500 ml dark-glass bottle. Used raw at the table."',
+        '"description": "Olio di un solo appezzamento a Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina e Leccino raccolte a mano direttamente dall\'albero, mai da terra. Uliveto coltivato in modo naturale, senza pesticidi di sintesi. Raccolta a novembre, estrazione a freddo e imbottigliamento a gennaio in vetro UVAG scuro. Bottiglia da 500 ml. Si usa a crudo. Ultimo lotto gennaio 2026; prossimo lotto gennaio 2027."',
+        '"description": "Oil from one parcel at Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina and Leccino picked by hand straight from the tree, never from the ground. Grove tended naturally, without synthetic pesticides. Picked in November, cold-extracted and bottled in January in dark UVAG glass. 500 ml bottle. Used raw at the table. Latest batch January 2026; next batch January 2027."',
     )
     html = html.replace(
         '"description": "Olio extravergine di oliva certificato della Valle d\'Itria, con codice di tracciabilità del lotto in etichetta. Bottiglia da 750 ml in vetro scuro. Per la cucina di tutti i giorni."',
@@ -142,10 +142,16 @@ def english_page(html: str) -> str:
     html = html.replace('"value": "Cucina di tutti i giorni"', '"value": "Everyday cooking"')
     html = html.replace('"name": "Olive"', '"name": "Olives"')
     html = html.replace('"name": "Origine"', '"name": "Origin"')
+    html = html.replace('"name": "Appezzamento"', '"name": "Parcel"')
+    html = html.replace('"value": "Un solo campo di famiglia"', '"value": "One family field"')
     html = html.replace('"name": "Raccolta"', '"name": "Harvest"')
-    html = html.replace('"value": "Novembre"', '"value": "November"')
+    html = html.replace('"value": "Novembre, a mano dall\'albero"', '"value": "November, picked by hand from the tree"')
+    html = html.replace('"name": "Coltivazione"', '"name": "Cultivation"')
+    html = html.replace('"value": "Naturale, senza pesticidi di sintesi"', '"value": "Natural, without synthetic pesticides"')
     html = html.replace('"name": "Molitura e imbottigliamento"', '"name": "Milling and bottling"')
     html = html.replace('"value": "Gennaio"', '"value": "January"')
+    html = html.replace('"name": "Bottiglia"', '"name": "Bottle"')
+    html = html.replace('"value": "Vetro UVAG scuro"', '"value": "Dark UVAG glass"')
     html = html.replace('"name": "Annata"', '"name": "Batch"')
     html = html.replace('"value": "Gennaio 2026"', '"value": "January 2026"')
     html = html.replace('"name": "Prossimo lotto"', '"name": "Next batch"')
@@ -200,6 +206,10 @@ def assert_clean(html: str, label: str) -> None:
         "fasano",
         "cooperativa",
         "cooperative",
+        "biologico",
+        "organic",
+        "biodinamico",
+        "biodynamic",
     ):
         if banned in lowered:
             raise SystemExit(f"{label} still mentions {banned}")
@@ -214,8 +224,11 @@ def assert_clean(html: str, label: str) -> None:
         "€19",
         "€44",
         "duo-tavola.jpg",
-        "wa.me/393476203127",
+        "api.whatsapp.com/send?phone=393476203127",
         "maps.app.goo.gl/V1RwNQotBxVMccs56",
+        "UVAG",
+        "2026",
+        "2027",
     ):
         if required not in html:
             raise SystemExit(f"{label} missing {required}")
@@ -226,6 +239,24 @@ def main() -> None:
     english = english_page(apply_copy(TEMPLATE, "en"))
     assert_clean(italian, "index.html")
     assert_clean(english, "en/index.html")
+    for phrase in (
+        "dall'albero",
+        "mai da terra",
+        "pesticidi di sintesi",
+        "un solo appezzamento",
+        "trattamenti chimici",
+    ):
+        if phrase not in italian.lower():
+            raise SystemExit(f"index.html missing {phrase}")
+    for phrase in (
+        "from the tree",
+        "from the ground",
+        "synthetic pesticides",
+        "one parcel",
+        "chemical treatments",
+    ):
+        if phrase not in english.lower():
+            raise SystemExit(f"en/index.html missing {phrase}")
     (ROOT / "index.html").write_text(italian, encoding="utf-8")
     out = ROOT / "en"
     out.mkdir(exist_ok=True)

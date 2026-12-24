@@ -78,7 +78,7 @@ No public email address was confirmed. When one exists, add it to the contact li
 
 The house sells two oils by pre-order. Payment is not taken on the site. Availability and shipping are confirmed on WhatsApp or by phone.
 
-- **Riserva di Contrada** — 500 ml, €28. Oil from the family grove at Contrada Pozzo Palombo, Cisternino: Ogliarola, Cellina, and Leccino. Picked in **November**, bottled in **January**. Latest batch: **January 2026**. Next batch: **January 2027**. Used raw at the table.
+- **Riserva di Contrada** — 500 ml, €28. Oil from one family parcel at Contrada Pozzo Palombo, Cisternino: Ogliarola, Cellina, and Leccino. The grove is tended naturally, without synthetic pesticides. Olives are picked by hand from the tree in **November**, never from the ground. Cold-extracted and bottled in dark UVAG glass in **January**. Latest batch: **January 2026**. Next batch: **January 2027**. Used raw at the table.
 - **Selezione Valle d'Itria** — 750 ml, €19. Certified extra virgin olive oil from the Valle d'Itria, with a traceable batch code on the label. For everyday cooking.
 - **Il Duo** — both bottles, €44.
 
@@ -86,7 +86,7 @@ Product photographs are in `assets/products/`.
 
 Mill notes stay off the public Riserva vintage card until the family supplies them. When they exist, add them to `js/copy.json` and the vintage card, then rebuild both pages.
 
-Do not add acidity percentages, polyphenol mg/kg figures, DOP, organic certification, or awards unless they are documented. Do not assign the family-grove varieties or vintage dates to Selezione unless the family confirms them. Do not name a production partner or a town of origin for Selezione unless the family confirms it.
+Do not add acidity percentages, polyphenol mg/kg figures, DOP, certified farming claims, or awards unless they are documented. Describe natural grove work through the farming practices themselves. Do not assign the family-grove varieties or vintage dates to Selezione unless the family confirms them. Do not name a production partner or a town of origin for Selezione unless the family confirms it.
 
 ## Logo for the bottle
 

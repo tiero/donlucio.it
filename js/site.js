@@ -7,6 +7,11 @@ const orderError = document.querySelector("#order-error");
 const orderStatus = document.querySelector("#order-status");
 const orderTotal = document.querySelector("#order-total");
 const copyButton = document.querySelector("#order-copy");
+const sendLink = document.querySelector("#order-send");
+const whatsappFallback = document.querySelector("#order-whatsapp-fallback");
+const webviewNote = document.querySelector("#order-webview-note");
+const WHATSAPP_PHONE = "393476203127";
+const IN_APP_WEBVIEW = /Twitter|FBAN|FBAV|Instagram|TikTok|LinkedInApp|Line\//i.test(navigator.userAgent);
 
 const prices = { riserva: 28, selezione: 19, duo: 44 };
 const qtyInputs = {
@@ -109,6 +114,27 @@ function orderSummary() {
   return lines.join("\n");
 }
 
+function whatsappUrl(includeText) {
+  const base = `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}`;
+  if (!includeText) return base;
+  return `${base}&text=${encodeURIComponent(orderSummary())}`;
+}
+
+function updateWhatsAppLinks() {
+  const url = whatsappUrl(true);
+  if (sendLink) sendLink.href = url;
+  if (whatsappFallback) whatsappFallback.href = url;
+}
+
+function goToWhatsApp(event) {
+  updateWhatsAppLinks();
+  if (!validateOrder()) {
+    event?.preventDefault();
+    return false;
+  }
+  return true;
+}
+
 function showError(message) {
   if (!orderError) return;
   orderError.hidden = !message;
@@ -142,6 +168,7 @@ function openOrder(product) {
     qtyInputs[product].value = "1";
   }
   updateTotal();
+  updateWhatsAppLinks();
   if (orderStatus) orderStatus.hidden = true;
   showError("");
   orderPanel.hidden = false;
@@ -183,6 +210,7 @@ document.querySelectorAll("[data-qty]").forEach((button) => {
     input.value = String(clampQty(Number(input.value) + Number(button.getAttribute("data-step"))));
     showError("");
     updateTotal();
+    updateWhatsAppLinks();
   });
 });
 
@@ -191,15 +219,24 @@ Object.values(qtyInputs).forEach((input) => {
     input.value = String(clampQty(input.value));
     showError("");
     updateTotal();
+    updateWhatsAppLinks();
   });
+});
+
+sendLink?.addEventListener("click", (event) => {
+  goToWhatsApp(event);
+});
+
+whatsappFallback?.addEventListener("click", (event) => {
+  updateWhatsAppLinks();
+  if (!orderReady()) return;
+  if (!validateOrder()) event.preventDefault();
 });
 
 orderForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!validateOrder()) return;
-  const url = `https://wa.me/393476203127?text=${encodeURIComponent(orderSummary())}`;
-  const opened = window.open(url, "_blank", "noopener,noreferrer");
-  if (!opened) window.location.href = url;
+  window.location.href = whatsappUrl(true);
 });
 
 copyButton?.addEventListener("click", async () => {
@@ -250,7 +287,11 @@ function orderReady() {
 ["#order-name", "#order-place", "#order-notes"].forEach((selector) => {
   document.querySelector(selector)?.addEventListener("input", () => {
     if (orderReady()) showError("");
+    updateWhatsAppLinks();
   });
 });
 
+if (IN_APP_WEBVIEW && webviewNote) webviewNote.hidden = false;
+
 updateTotal();
+updateWhatsAppLinks();

@@ -48,13 +48,16 @@ Replace these files, keeping the same names:
 
 | Slot | File | Intended subject |
 | --- | --- | --- |
-| Hero | `assets/photos/hero-cisternino.webp` | Estate, grove, or bottle in landscape |
+| Hero landscape | `assets/photos/hero-cisternino.webp` | Estate, grove, or bottle in landscape |
+| Hero bottles | `assets/products/duo-tavola.jpg` | Both bottles on a stone table |
+| Riserva card | `assets/products/riserva-500ml.jpg` | 500 ml Riserva di Contrada |
+| Selezione card | `assets/products/selezione-750ml.jpg` | 750 ml Selezione Valle d'Itria |
 | La terra | `assets/photos/land-valle.webp` | Contrada Pozzo Palombo / the land |
 | Il raccolto | `assets/photos/grove-puglia.webp` | Harvest or olive trees of the tenuta |
 | A tavola | `assets/photos/table-cisternino.webp` | Bread, friselle, oil at the table |
 | La famiglia | `assets/photos/town-cisternino.webp` | Family, tenuta, or bottle |
 
-Also update `assets/og.jpg` (1200×630) if the share image should change.
+Share previews currently use `assets/products/duo-tavola.jpg`. Update that file, or point `og:image` at a new 1200×630 crop, if the share image should change.
 
 Until then, the current photographs are licensed views of Cisternino and Puglia. Captions name the place only. They are not pictures of the estate.
 
@@ -73,14 +76,17 @@ No public email address was confirmed. When one exists, add it to the contact li
 
 ## Two lines
 
-The house presents two oils, with no public prices on the site.
+The house sells two oils by pre-order. Payment is not taken on the site. Availability and shipping are confirmed on WhatsApp or by phone.
 
-- **Riserva di Contrada** — oil from the family grove at Contrada Pozzo Palombo, Cisternino: Ogliarola, Cellina, and Leccino. Picked in **November**, bottled in **January**. Latest batch: **January 2026**. Next batch: **January 2027**. There is not much of it each year. Used raw on bread, vegetables, legumes, pasta, fresh cheese, and grilled dishes.
-- **Selezione Valle d'Itria** — certified extra virgin olive oil from the Valle d'Itria, with a traceable batch code on the label. For everyday cooking: frying pan, oven, roasting, and sautéing.
+- **Riserva di Contrada** — 500 ml, €28. Oil from the family grove at Contrada Pozzo Palombo, Cisternino: Ogliarola, Cellina, and Leccino. Picked in **November**, bottled in **January**. Latest batch: **January 2026**. Next batch: **January 2027**. Used raw at the table.
+- **Selezione Valle d'Itria** — 750 ml, €19. Certified extra virgin olive oil from the Valle d'Itria, with a traceable batch code on the label. For everyday cooking.
+- **Il Duo** — both bottles, €44.
+
+Product photographs are in `assets/products/`.
 
 Mill notes stay off the public Riserva vintage card until the family supplies them. When they exist, add them to `js/copy.json` and the vintage card, then rebuild both pages.
 
-Do not add prices, acidity percentages, polyphenol mg/kg figures, DOP, organic certification, or awards unless they are documented. Do not assign the family-grove varieties or vintage dates to Selezione unless the family confirms them. Do not name a production partner or a town of origin for Selezione unless the family confirms it.
+Do not add acidity percentages, polyphenol mg/kg figures, DOP, organic certification, or awards unless they are documented. Do not assign the family-grove varieties or vintage dates to Selezione unless the family confirms them. Do not name a production partner or a town of origin for Selezione unless the family confirms it.
 
 ## Logo for the bottle
 

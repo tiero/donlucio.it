@@ -202,10 +202,12 @@ a {
   min-height: 100svh;
   position: relative;
   display: grid;
-  place-items: end stretch;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+  align-items: end;
+  gap: 1.5rem;
   color: var(--chianche);
   overflow: hidden;
-  padding-top: calc(var(--header-h) + 0.75rem);
+  padding: calc(var(--header-h) + 1.5rem) max(1rem, calc((100% - 1180px) / 2)) 3.2rem;
   box-sizing: border-box;
 }
 
@@ -234,11 +236,64 @@ a {
 .hero-copy {
   position: relative;
   z-index: 1;
-  width: min(1180px, calc(100% - 2rem));
-  margin: 0 auto 4.5rem;
+  width: auto;
+  margin: 0;
   display: grid;
-  gap: 1.4rem;
+  gap: 1.2rem;
   justify-items: start;
+}
+
+.hero-bottles {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  overflow: hidden;
+  background: rgba(18, 16, 13, 0.28);
+  box-shadow: var(--shadow);
+}
+
+.hero-bottles img {
+  width: 100%;
+  height: min(62svh, 520px);
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--gold-bright);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background: var(--chianche-deep);
+  color: var(--ink);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.hero .btn {
+  margin-top: 0.2rem;
 }
 
 .hero-logo {
@@ -446,6 +501,98 @@ a {
   margin-top: 2rem;
 }
 
+.shop-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.shop-card.line-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 1.3rem;
+  overflow: hidden;
+}
+
+.shop-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center;
+  background: var(--chianche-deep);
+}
+
+.shop-card#duo {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-rows: auto auto auto auto auto 1fr;
+  align-items: center;
+  padding: 0;
+}
+
+.shop-card#duo img {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.shop-card#duo > :not(img) {
+  grid-column: 2;
+}
+
+.shop-card#duo .line-role {
+  margin-top: 1.4rem;
+}
+
+.shop-card#duo .btn {
+  margin-bottom: 1.4rem;
+  align-self: start;
+  justify-self: start;
+}
+
+.shop-card .line-role,
+.shop-card.line-card h3,
+.shop-card p,
+.shop-card .btn {
+  margin-left: 1.15rem;
+  margin-right: 1.15rem;
+}
+
+.shop-card .line-role {
+  margin-top: 1rem;
+}
+
+.shop-format,
+.shop-price {
+  margin-bottom: 0.45rem;
+}
+
+.shop-price {
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
+.shop-price span:last-child {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.shop-card .btn {
+  margin-top: auto;
+  align-self: start;
+}
+
+.section p.ship-note {
+  margin: 1.75rem 0 0;
+  max-width: none;
+  color: var(--ink-soft);
+}
+
 .line-card {
   background: var(--chianche);
   border: 1px solid var(--line);
@@ -466,6 +613,11 @@ a {
   font-family: "Cormorant Garamond", serif;
   font-size: clamp(1.8rem, 3vw, 2.3rem);
   font-weight: 500;
+}
+
+.shop-card.line-card h3 {
+  margin-left: 1.15rem;
+  margin-right: 1.15rem;
 }
 
 .line-card p:last-child {
@@ -678,6 +830,236 @@ a {
   transform: none;
 }
 
+.preorder[hidden] {
+  display: none;
+}
+
+.preorder {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.preorder-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 16, 13, 0.62);
+}
+
+.preorder-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(34rem, 100%);
+  max-height: min(94svh, 52rem);
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.preorder-body {
+  overflow: auto;
+  padding: 1rem 1.1rem 0.6rem;
+}
+
+@media (min-width: 720px) {
+  .preorder-panel {
+    width: min(50rem, 100%);
+  }
+
+  .preorder-body {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 0 1.2rem;
+    align-items: start;
+  }
+
+  .preorder-head,
+  .preorder-body > p:not(.order-total) {
+    grid-column: 1 / -1;
+  }
+
+  .qty-list,
+  .order-total {
+    grid-column: 1;
+  }
+
+  #preorder-form {
+    grid-column: 2;
+    grid-row: 3 / span 2;
+  }
+}
+
+.preorder-actions {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.8rem 1.1rem 1rem;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+@media (max-width: 719px) {
+  .preorder {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .preorder-panel {
+    width: 100%;
+    max-height: 100svh;
+    height: 100svh;
+    overflow: auto;
+  }
+
+  .preorder-body {
+    overflow: visible;
+    padding: 0.7rem 0.9rem 0.4rem;
+  }
+
+  .preorder-head h2 {
+    font-size: 1.7rem;
+  }
+
+  .preorder-actions {
+    padding: 0.7rem 0.9rem 1rem;
+  }
+}
+
+.preorder-actions .btn {
+  width: 100%;
+}
+
+.preorder-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.35rem;
+  background: var(--paper);
+}
+
+.preorder-head h2 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.preorder-close {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.qty-list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0.6rem 0;
+}
+
+.qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.qty-row strong,
+.qty-row span {
+  display: block;
+}
+
+.qty-row strong {
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.qty-controls button,
+.qty-controls input {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  background: var(--chianche);
+  font: inherit;
+  text-align: center;
+}
+
+.qty-controls input {
+  width: 3.2rem;
+}
+
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.4rem 0 1rem;
+  color: var(--ink);
+}
+
+#preorder-form {
+  display: grid;
+  gap: 0.8rem;
+}
+
+#preorder-form label {
+  display: grid;
+  gap: 0.3rem;
+}
+
+#preorder-form input,
+#preorder-form textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--line);
+  background: white;
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+}
+
+.order-error {
+  margin: 0;
+  color: #7a2e24;
+}
+
+#order-copy {
+  margin-top: 0.8rem;
+}
+
+.order-status,
+.order-fallback {
+  margin: 0.7rem 0 0;
+}
+
+.order-fallback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+}
+
+.order-fallback a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
 @media (max-width: 900px) {
   .menu-toggle {
     display: grid;
@@ -724,6 +1106,8 @@ a {
   .ritual,
   .facts,
   .line-grid,
+  .shop-grid,
+  .shop-card#duo,
   .cultivar-layout,
   .pairing-intro,
   .sense-grid,
@@ -744,8 +1128,33 @@ a {
     aspect-ratio: 4 / 5;
   }
 
+  .hero {
+    grid-template-columns: 1fr;
+    align-items: start;
+    min-height: 0;
+    overflow: visible;
+    padding-bottom: 1.6rem;
+  }
+
   .hero-copy {
-    margin-bottom: 3rem;
+    margin-bottom: 0;
+    gap: 0.75rem;
+  }
+
+  .hero-logo {
+    height: min(112px, 14svh);
+    max-width: 148px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.3rem, 11vw, 3.2rem);
+  }
+
+  .hero-bottles img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-height: none;
   }
 
   .brand-mark {
@@ -759,32 +1168,43 @@ a {
 }
 
 @media (max-height: 980px) and (min-width: 901px) {
-  .hero-copy {
-    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
-    column-gap: 2.6rem;
-    row-gap: 0.75rem;
-    align-items: center;
-    margin-bottom: 2.4rem;
-  }
-
   .hero-logo {
-    grid-column: 1;
-    grid-row: 1 / span 4;
-    height: min(290px, 36svh);
-    max-width: 300px;
-    align-self: center;
+    height: min(180px, 24svh);
+    max-width: 220px;
   }
 
-  .hero-copy .eyebrow,
-  .hero-copy h1,
-  .hero-copy .hero-lead,
-  .hero-copy .hero-meta {
-    grid-column: 2;
+  .hero-bottles img {
+    height: min(58svh, 460px);
   }
 
   .hero h1 {
     max-width: 18ch;
     font-size: clamp(2.8rem, 5.2vw, 4.5rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .shop-card#duo {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 0 1.3rem;
+  }
+
+  .shop-card#duo img {
+    grid-column: auto;
+    grid-row: auto;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .shop-card#duo .line-role {
+    margin-top: 1rem;
+  }
+
+  .shop-card#duo .btn {
+    margin-bottom: 0;
   }
 }
 

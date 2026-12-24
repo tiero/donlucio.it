@@ -1,6 +1,21 @@
 const header = document.querySelector(".site-header");
 const nav = document.querySelector(".nav");
 const menuToggle = document.querySelector(".menu-toggle");
+const orderPanel = document.querySelector("#preordine");
+const orderForm = document.querySelector("#preorder-form");
+const orderError = document.querySelector("#order-error");
+const orderStatus = document.querySelector("#order-status");
+const orderTotal = document.querySelector("#order-total");
+const copyButton = document.querySelector("#order-copy");
+
+const prices = { riserva: 28, selezione: 19, duo: 44 };
+const qtyInputs = {
+  riserva: document.querySelector("#qty-riserva"),
+  selezione: document.querySelector("#qty-selezione"),
+  duo: document.querySelector("#qty-duo"),
+};
+
+let lastFocus = null;
 
 menuToggle?.addEventListener("click", () => {
   const open = nav.classList.toggle("is-open");
@@ -33,3 +48,209 @@ const observer = new IntersectionObserver(
 );
 
 document.querySelectorAll(".reveal").forEach((node) => observer.observe(node));
+
+function isEnglish() {
+  return document.documentElement.lang === "en";
+}
+
+function clampQty(value) {
+  const number = Number.parseInt(value, 10);
+  if (Number.isNaN(number)) return 0;
+  return Math.min(24, Math.max(0, number));
+}
+
+function quantities() {
+  return {
+    riserva: clampQty(qtyInputs.riserva?.value),
+    selezione: clampQty(qtyInputs.selezione?.value),
+    duo: clampQty(qtyInputs.duo?.value),
+  };
+}
+
+function formatEuro(amount) {
+  return `€${amount}`;
+}
+
+function updateTotal() {
+  const qty = quantities();
+  const total = qty.riserva * prices.riserva + qty.selezione * prices.selezione + qty.duo * prices.duo;
+  if (orderTotal) orderTotal.textContent = formatEuro(total);
+  return total;
+}
+
+function orderSummary() {
+  const qty = quantities();
+  const name = document.querySelector("#order-name")?.value.trim() || "";
+  const place = document.querySelector("#order-place")?.value.trim() || "";
+  const notes = document.querySelector("#order-notes")?.value.trim() || "";
+  const total = updateTotal();
+  const lines = [];
+
+  if (isEnglish()) {
+    lines.push("Pre-order for Tenuta Don Lucio");
+    if (qty.riserva) lines.push(`Riserva di Contrada 500 ml × ${qty.riserva} — €${qty.riserva * prices.riserva}`);
+    if (qty.selezione) lines.push(`Selezione Valle d'Itria 750 ml × ${qty.selezione} — €${qty.selezione * prices.selezione}`);
+    if (qty.duo) lines.push(`Il Duo × ${qty.duo} — €${qty.duo * prices.duo}`);
+    lines.push(`Estimated total: €${total}`);
+    lines.push(`Name: ${name}`);
+    lines.push(`City and country: ${place}`);
+    if (notes) lines.push(`Notes: ${notes}`);
+  } else {
+    lines.push("Pre-ordine Tenuta Don Lucio");
+    if (qty.riserva) lines.push(`Riserva di Contrada 500 ml × ${qty.riserva} — €${qty.riserva * prices.riserva}`);
+    if (qty.selezione) lines.push(`Selezione Valle d'Itria 750 ml × ${qty.selezione} — €${qty.selezione * prices.selezione}`);
+    if (qty.duo) lines.push(`Il Duo × ${qty.duo} — €${qty.duo * prices.duo}`);
+    lines.push(`Totale stimato: €${total}`);
+    lines.push(`Nome: ${name}`);
+    lines.push(`Città e Paese: ${place}`);
+    if (notes) lines.push(`Note: ${notes}`);
+  }
+
+  return lines.join("\n");
+}
+
+function showError(message) {
+  if (!orderError) return;
+  orderError.hidden = !message;
+  orderError.textContent = message || "";
+}
+
+function validateOrder() {
+  const qty = quantities();
+  if (!qty.riserva && !qty.selezione && !qty.duo) {
+    showError(document.querySelector("#msg-items")?.textContent || "");
+    document.querySelector("#preorder-form")?.scrollIntoView({ block: "nearest" });
+    return false;
+  }
+  const name = document.querySelector("#order-name")?.value.trim();
+  const place = document.querySelector("#order-place")?.value.trim();
+  if (!name || !place) {
+    showError(document.querySelector("#msg-details")?.textContent || "");
+    document.querySelector("#order-name")?.focus();
+    document.querySelector("#preorder-form")?.scrollIntoView({ block: "nearest" });
+    return false;
+  }
+  showError("");
+  return true;
+}
+
+function openOrder(product) {
+  if (!orderPanel) return;
+  lastFocus = document.activeElement;
+  const qty = quantities();
+  if (product && qtyInputs[product] && clampQty(qtyInputs[product].value) === 0) {
+    qtyInputs[product].value = "1";
+  }
+  updateTotal();
+  if (orderStatus) orderStatus.hidden = true;
+  showError("");
+  orderPanel.hidden = false;
+  document.body.style.overflow = "hidden";
+  document.querySelector(".site-header")?.setAttribute("inert", "");
+  document.querySelector("main")?.setAttribute("inert", "");
+  document.querySelector(".site-footer")?.setAttribute("inert", "");
+  const panel = document.querySelector(".preorder-panel");
+  panel?.setAttribute("tabindex", "-1");
+  panel?.focus();
+}
+
+function closeOrder() {
+  if (!orderPanel) return;
+  orderPanel.hidden = true;
+  document.body.style.overflow = "";
+  document.querySelector(".site-header")?.removeAttribute("inert");
+  document.querySelector("main")?.removeAttribute("inert");
+  document.querySelector(".site-footer")?.removeAttribute("inert");
+  if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+}
+
+document.querySelectorAll("[data-preorder]").forEach((control) => {
+  control.addEventListener("click", (event) => {
+    event.preventDefault();
+    openOrder(control.getAttribute("data-preorder"));
+  });
+});
+
+document.querySelectorAll("[data-close-order]").forEach((control) => {
+  control.addEventListener("click", closeOrder);
+});
+
+document.querySelectorAll("[data-qty]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const key = button.getAttribute("data-qty");
+    const input = qtyInputs[key];
+    if (!input) return;
+    input.value = String(clampQty(Number(input.value) + Number(button.getAttribute("data-step"))));
+    showError("");
+    updateTotal();
+  });
+});
+
+Object.values(qtyInputs).forEach((input) => {
+  input?.addEventListener("input", () => {
+    input.value = String(clampQty(input.value));
+    showError("");
+    updateTotal();
+  });
+});
+
+orderForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!validateOrder()) return;
+  const url = `https://wa.me/393476203127?text=${encodeURIComponent(orderSummary())}`;
+  const opened = window.open(url, "_blank", "noopener,noreferrer");
+  if (!opened) window.location.href = url;
+});
+
+copyButton?.addEventListener("click", async () => {
+  if (!validateOrder()) return;
+  const text = orderSummary();
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  }
+  if (orderStatus) orderStatus.hidden = false;
+});
+
+document.addEventListener("keydown", (event) => {
+  if (!orderPanel || orderPanel.hidden) return;
+  if (event.key === "Escape") {
+    closeOrder();
+    return;
+  }
+  if (event.key !== "Tab") return;
+  const focusable = [...orderPanel.querySelectorAll("button, input, textarea, a")].filter(
+    (node) => !node.hasAttribute("disabled") && node.getClientRects().length > 0
+  );
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+
+function orderReady() {
+  const qty = quantities();
+  const name = document.querySelector("#order-name")?.value.trim();
+  const place = document.querySelector("#order-place")?.value.trim();
+  return Boolean((qty.riserva || qty.selezione || qty.duo) && name && place);
+}
+
+["#order-name", "#order-place", "#order-notes"].forEach((selector) => {
+  document.querySelector(selector)?.addEventListener("input", () => {
+    if (orderReady()) showError("");
+  });
+});
+
+updateTotal();

@@ -103,6 +103,10 @@ def apply_copy(html: str, lang: str) -> str:
 def english_page(html: str) -> str:
     html = html.replace('<html lang="it">', '<html lang="en">', 1)
     html = html.replace(
+        'content="Riserva di Contrada e Selezione Valle d\'Itria sulla tavola"',
+        'content="Riserva di Contrada and Selezione Valle d\'Itria on the table"',
+    )
+    html = html.replace(
         '<link rel="canonical" href="https://donlucio.it/" />',
         '<link rel="canonical" href="https://donlucio.it/en/" />',
         1,
@@ -116,14 +120,21 @@ def english_page(html: str) -> str:
     html = re.sub(r'(<meta property="og:locale:alternate" content=")[^"]+(")', r"\1it_IT\2", html, count=1)
     html = html.replace('"url": "https://donlucio.it/",\n            "name": "Riserva di Contrada"', '"url": "https://donlucio.it/en/",\n            "name": "Riserva di Contrada"')
     html = html.replace('"url": "https://donlucio.it/",\n            "name": "Selezione Valle d\'Itria"', '"url": "https://donlucio.it/en/",\n            "name": "Selezione Valle d\'Itria"')
+    html = html.replace('"url": "https://donlucio.it/",\n            "name": "Il Duo"', '"url": "https://donlucio.it/en/",\n            "name": "Il Duo"')
+    html = html.replace('"url": "https://donlucio.it/#linee"', '"url": "https://donlucio.it/en/#linee"')
     html = html.replace(
-        '"description": "Olio dell\'uliveto di famiglia a Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina e Leccino raccolte a novembre e imbottigliate a gennaio. Ultimo lotto gennaio 2026, prossimo gennaio 2027. Ne esce poco ogni anno. Si usa a crudo su pane, verdure, legumi, pasta, formaggi freschi e piatti alla griglia."',
-        '"description": "Oil from the family grove at Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina and Leccino picked in November and bottled in January. Latest batch January 2026, next January 2027. There is not much of it each year. It is used raw on bread, vegetables, legumes, pasta, fresh cheese, and grilled dishes."',
+        '"description": "Olio dell\'uliveto di famiglia a Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina e Leccino raccolte a novembre e imbottigliate a gennaio. Bottiglia da 500 ml in vetro scuro. Si usa a crudo."',
+        '"description": "Oil from the family grove at Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina and Leccino picked in November and bottled in January. 500 ml dark-glass bottle. Used raw at the table."',
     )
     html = html.replace(
-        '"description": "Olio extravergine di oliva certificato della Valle d\'Itria, con codice di tracciabilità del lotto in etichetta. Per la cucina di tutti i giorni: padella, forno, arrosti e soffritti."',
-        '"description": "Certified extra virgin olive oil from the Valle d\'Itria, with a traceable batch code on the label. For everyday cooking: the frying pan, the oven, roasting, and sautéing."',
+        '"description": "Olio extravergine di oliva certificato della Valle d\'Itria, con codice di tracciabilità del lotto in etichetta. Bottiglia da 750 ml in vetro scuro. Per la cucina di tutti i giorni."',
+        '"description": "Certified extra virgin olive oil from the Valle d\'Itria, with a traceable batch code on the label. 750 ml dark-glass bottle. For everyday cooking."',
     )
+    html = html.replace(
+        '"description": "Una bottiglia di Riserva di Contrada da 500 ml e una di Selezione Valle d\'Itria da 750 ml."',
+        '"description": "One 500 ml bottle of Riserva di Contrada and one 750 ml bottle of Selezione Valle d\'Itria."',
+    )
+    html = html.replace('"name": "Formato"', '"name": "Size"')
     html = html.replace('"category": "Olio extravergine di oliva"', '"category": "Extra virgin olive oil"')
     html = html.replace('"name": "Linea"', '"name": "Line"')
     html = html.replace('"name": "Uso"', '"name": "Use"')
@@ -198,6 +209,12 @@ def assert_clean(html: str, label: str) -> None:
         "Leccino",
         "Riserva di Contrada",
         "Selezione Valle d'Itria",
+        "Il Duo",
+        "€28",
+        "€19",
+        "€44",
+        "duo-tavola.jpg",
+        "wa.me/393476203127",
         "maps.app.goo.gl/V1RwNQotBxVMccs56",
     ):
         if required not in html:

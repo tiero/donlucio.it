@@ -75,7 +75,7 @@ No public email address was confirmed. When one exists, add it to the contact li
 
 The house sells two oils by pre-order. Payment is not taken on the site. Availability and shipping are confirmed on WhatsApp or by phone.
 
-- **Riserva di Contrada** — 500 ml, €28. Oil from one family parcel at Contrada Pozzo Palombo, Cisternino: Ogliarola, Cellina, and Leccino. The grove is tended naturally, without synthetic pesticides. Olives are picked by hand from the tree in **November**, never from the ground. Cold-extracted and bottled in dark UVAG glass in **January**. Latest batch: **January 2026**. Next batch: **January 2027**. Used raw at the table.
+- **Riserva di Contrada** — 500 ml, €28. Oil from one family parcel at Contrada Pozzo Palombo, Cisternino: Ogliarola, Cellina, and Leccino. The grove is tended naturally, without synthetic pesticides. Olives are picked by hand from the tree, never from the ground. Latest harvest: **November 2026**, bottled in dark UVAG glass. Used raw at the table.
 - **Selezione Valle d'Itria** — 750 ml, €19. Certified extra virgin olive oil from the Valle d'Itria, with a traceable batch code on the label. For everyday cooking.
 - **Il Duo** — both bottles, €44.
 

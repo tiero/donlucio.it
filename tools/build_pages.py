@@ -123,8 +123,8 @@ def english_page(html: str) -> str:
     html = html.replace('"url": "https://donlucio.it/",\n            "name": "Il Duo"', '"url": "https://donlucio.it/en/",\n            "name": "Il Duo"')
     html = html.replace('"url": "https://donlucio.it/#linee"', '"url": "https://donlucio.it/en/#linee"')
     html = html.replace(
-        '"description": "Olio di un solo appezzamento a Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina e Leccino raccolte a mano direttamente dall\'albero, mai da terra. Uliveto coltivato in modo naturale, senza pesticidi di sintesi. Raccolta a novembre, estrazione a freddo e imbottigliamento a gennaio in vetro UVAG scuro. Bottiglia da 500 ml. Si usa a crudo. Ultimo lotto gennaio 2026; prossimo lotto gennaio 2027."',
-        '"description": "Oil from one parcel at Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina and Leccino picked by hand straight from the tree, never from the ground. Grove tended naturally, without synthetic pesticides. Picked in November, cold-extracted and bottled in January in dark UVAG glass. 500 ml bottle. Used raw at the table. Latest batch January 2026; next batch January 2027."',
+        '"description": "Olio di un solo appezzamento a Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina e Leccino raccolte a mano direttamente dall\'albero, mai da terra. Uliveto coltivato in modo naturale, senza pesticidi di sintesi. Raccolto novembre 2026, già imbottigliato in vetro UVAG scuro. Bottiglia da 500 ml. Si usa a crudo."',
+        '"description": "Oil from one parcel at Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina and Leccino picked by hand straight from the tree, never from the ground. Grove tended naturally, without synthetic pesticides. November 2026 harvest, bottled in dark UVAG glass. 500 ml bottle. Used raw at the table."',
     )
     html = html.replace(
         '"description": "Olio extravergine di oliva certificato della Valle d\'Itria, con codice di tracciabilità del lotto in etichetta. Bottiglia da 750 ml in vetro scuro. Per la cucina di tutti i giorni."',
@@ -145,17 +145,13 @@ def english_page(html: str) -> str:
     html = html.replace('"name": "Appezzamento"', '"name": "Parcel"')
     html = html.replace('"value": "Un solo campo di famiglia"', '"value": "One family field"')
     html = html.replace('"name": "Raccolta"', '"name": "Harvest"')
-    html = html.replace('"value": "Novembre, a mano dall\'albero"', '"value": "November, picked by hand from the tree"')
+    html = html.replace('"value": "Novembre 2026, a mano dall\'albero"', '"value": "November 2026, picked by hand from the tree"')
     html = html.replace('"name": "Coltivazione"', '"name": "Cultivation"')
     html = html.replace('"value": "Naturale, senza pesticidi di sintesi"', '"value": "Natural, without synthetic pesticides"')
-    html = html.replace('"name": "Molitura e imbottigliamento"', '"name": "Milling and bottling"')
-    html = html.replace('"value": "Gennaio"', '"value": "January"')
     html = html.replace('"name": "Bottiglia"', '"name": "Bottle"')
     html = html.replace('"value": "Vetro UVAG scuro"', '"value": "Dark UVAG glass"')
     html = html.replace('"name": "Annata"', '"name": "Batch"')
-    html = html.replace('"value": "Gennaio 2026"', '"value": "January 2026"')
-    html = html.replace('"name": "Prossimo lotto"', '"name": "Next batch"')
-    html = html.replace('"value": "Gennaio 2027"', '"value": "January 2027"')
+    html = html.replace('"value": "Novembre 2026"', '"value": "November 2026"')
     html = html.replace('"name": "Territorio"', '"name": "Territory"')
     html = html.replace('"name": "Certificazione"', '"name": "Certification"')
     html = html.replace('"value": "Olio extravergine di oliva certificato"', '"value": "Certified extra virgin olive oil"')
@@ -210,6 +206,11 @@ def assert_clean(html: str, label: str) -> None:
         "organic",
         "biodinamico",
         "biodynamic",
+        "2027",
+        "january",
+        "gennaio",
+        "prossimo lotto",
+        "next batch",
     ):
         if banned in lowered:
             raise SystemExit(f"{label} still mentions {banned}")
@@ -228,7 +229,6 @@ def assert_clean(html: str, label: str) -> None:
         "maps.app.goo.gl/V1RwNQotBxVMccs56",
         "UVAG",
         "2026",
-        "2027",
     ):
         if required not in html:
             raise SystemExit(f"{label} missing {required}")
@@ -257,17 +257,23 @@ def main() -> None:
     ):
         if phrase not in english.lower():
             raise SystemExit(f"en/index.html missing {phrase}")
-    if "L'olio di novembre, dalla nostra collina a Cisternino." not in italian:
-        raise SystemExit("index.html missing the November hero headline")
-    if "November oil from our hillside in Cisternino." not in english:
-        raise SystemExit("en/index.html missing the November hero headline")
+    if "Dalla nostra collina a Cisternino, dritto in tavola." not in italian:
+        raise SystemExit("index.html missing the hillside hero headline")
+    if "From our hillside in Cisternino, straight to your table." not in english:
+        raise SystemExit("en/index.html missing the hillside hero headline")
+    if "Raccolto novembre 2026, già imbottigliato in vetro UVAG scuro." not in italian:
+        raise SystemExit("index.html missing the November 2026 harvest")
+    if "November 2026 harvest, bottled in dark UVAG glass." not in english:
+        raise SystemExit("en/index.html missing the November 2026 harvest")
+    if "factNextLabel" in italian or "factNextLabel" in english:
+        raise SystemExit("next-batch fact is still on the page")
     for label, html in (("index.html", italian), ("en/index.html", english)):
         hero = re.search(r'<section class="hero".*?</section>', html, re.S)
         if not hero:
             raise SystemExit(f"{label} missing hero")
         hero_html = hero.group(0)
-        for banned in ("€", "500 ml", "750 ml"):
-            if banned in hero_html:
+        for banned in ("€", "500 ml", "750 ml", "novembre", "november", "gennaio", "january"):
+            if banned in hero_html.lower():
                 raise SystemExit(f"{label} hero still mentions {banned}")
         for attr in (
             r'name="description"\s+content="(.*?)"',

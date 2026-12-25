@@ -2,7 +2,7 @@
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Tenuta Don Lucio | Olio extravergine, Cisternino</title>
     <meta
       name="description"
@@ -190,21 +190,8 @@
 
     <main id="contenuto">
       <section class="hero" id="top">
-        <div class="hero-media">
-          <img
-            src="assets/photos/hero-cisternino.webp"
-            alt="Cisternino sopra la campagna della Valle d'Itria"
-            data-i18n-alt="heroAlt"
-            width="2000"
-            height="1000"
-          />
-        </div>
-        <div class="hero-copy">
-          <h1 data-i18n="heroTitle">Dalla nostra collina a Cisternino, dritto in tavola.</h1>
-          <p class="hero-lead" data-i18n="heroLead">Olive raccolte a mano direttamente dall'albero a Contrada Pozzo Palombo, per portare in tavola la Valle d'Itria — dalla Riserva a crudo all'olio di ogni giorno.</p>
-          <a class="btn" href="#preordine" data-preorder data-i18n="heroCta">Prenota</a>
-        </div>
-        <figure class="hero-bottles">
+        <picture class="hero-media">
+          <source media="(max-width: 768px)" srcset="assets/products/hero-mobile.jpg" />
           <img
             src="assets/products/hero-trio-tavola.jpg"
             alt="Riserva di Contrada e Selezione Valle d'Itria su un muretto a secco, con burrata, pomodorini, olio e pane, davanti alla Valle d'Itria e Cisternino"
@@ -212,7 +199,12 @@
             width="1280"
             height="720"
           />
-        </figure>
+        </picture>
+        <div class="hero-copy">
+          <h1 data-i18n="heroTitle">Dalla nostra collina a Cisternino, dritto in tavola.</h1>
+          <p class="hero-lead" data-i18n="heroLead">Olive raccolte a mano direttamente dall'albero a Contrada Pozzo Palombo, per portare in tavola la Valle d'Itria — dalla Riserva a crudo all'olio di ogni giorno.</p>
+          <a class="btn" href="#preordine" data-preorder data-i18n="heroCta">Prenota</a>
+        </div>
       </section>
 
       <section class="section" id="linee">
@@ -334,18 +326,17 @@
           ·
           <a href="https://www.instagram.com/tenutadonlucio/" target="_blank" rel="noopener noreferrer">Instagram</a>
         </p>
-        <p class="credits" data-i18n="credits">Foto di paesaggio: Wikimedia Commons, CC BY-SA 4.0.</p>
       </div>
     </footer>
 
     <div class="preorder" id="preordine" hidden>
       <div class="preorder-backdrop" data-close-order></div>
       <div class="preorder-panel" role="dialog" aria-modal="true" aria-labelledby="preorder-title">
+        <div class="preorder-head">
+          <h2 id="preorder-title" data-i18n="orderTitle">Pre-ordine</h2>
+          <button class="preorder-close" type="button" data-close-order data-i18n-aria="orderClose" aria-label="Chiudi il pre-ordine">×</button>
+        </div>
         <div class="preorder-body">
-          <div class="preorder-head">
-            <h2 id="preorder-title" data-i18n="orderTitle">Pre-ordine</h2>
-            <button class="preorder-close" type="button" data-close-order data-i18n-aria="orderClose" aria-label="Chiudi il pre-ordine">×</button>
-          </div>
           <div class="qty-list">
             <div class="qty-row">
               <div>

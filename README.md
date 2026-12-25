@@ -13,7 +13,7 @@ The previous teaser page has been replaced by a bilingual Italian / English bran
 - `brand/logo/` — evolved SVG logo for the website and bottle labels
 - `tenuta-don-lucio-logo.png` — original raster logo, preserved
 - `icon-fb.png`, `icon-ig.png` — original social icons
-- `assets/photos/` — temporary place photography until the estate shoot arrives
+- `assets/products/` — product, hero, and estate photographs
 - `CNAME` — custom domain `donlucio.it`
 
 ## Preview locally
@@ -48,16 +48,14 @@ Replace these files, keeping the same names:
 
 | Slot | File | Intended subject |
 | --- | --- | --- |
-| Hero landscape | `assets/photos/hero-cisternino.webp` | Estate, grove, or bottle in landscape |
-| Hero bottles | `assets/products/hero-trio-tavola.jpg` | Riserva and Selezione on a dry-stone wall overlooking the Valle d'Itria |
+| Hero, desktop | `assets/products/hero-trio-tavola.jpg` | Riserva and Selezione on a dry-stone wall overlooking the Valle d'Itria |
+| Hero, mobile | `assets/products/hero-mobile.jpg` | Same table scene in a 9:16 crop, with open sky above for the headline |
 | Riserva card | `assets/products/riserva-500ml.jpg` | 500 ml Riserva di Contrada |
 | Selezione card | `assets/products/selezione-750ml.jpg` | 750 ml Selezione Valle d'Itria |
 | 5 L tin card | `assets/products/latta-5l.jpg` | 5 L tin of Selezione Valle d'Itria |
 | La Riserva | `assets/products/tenuta-riserva-notte.jpg` | Tenuta Don Lucio at dusk: illuminated staircase, dry-stone walls, and olive groves |
 
 Share previews currently use `assets/products/hero-trio-tavola.jpg` (1280×720). Update that file, or point `og:image` at a new crop, if the share image should change.
-
-Until then, the current photographs are licensed views of Cisternino and Puglia. Captions name the place only. They are not pictures of the estate.
 
 ## Update contact details
 

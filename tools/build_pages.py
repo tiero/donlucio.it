@@ -183,6 +183,7 @@ def english_page(html: str) -> str:
     for prefix in prefixes:
         html = html.replace(f'href="{prefix}', f'href="../{prefix}')
         html = html.replace(f'src="{prefix}', f'src="../{prefix}')
+        html = html.replace(f'srcset="{prefix}', f'srcset="../{prefix}')
     return html
 
 
@@ -226,8 +227,10 @@ def assert_clean(html: str, label: str) -> None:
         "−41%",
         "2027-01-15",
         "hero-trio-tavola.jpg",
+        "hero-mobile.jpg",
         "tenuta-riserva-notte.jpg",
         "latta-5l.jpg",
+        'media="(max-width: 768px)"',
         "qty-latta",
         "api.whatsapp.com/send?phone=393476203127",
         "maps.app.goo.gl/V1RwNQotBxVMccs56",
@@ -278,7 +281,19 @@ def main() -> None:
     if '"price": "75"' not in english or '"priceValidUntil": "2027-01-15"' not in english:
         raise SystemExit("en/index.html missing the tin offer price")
     for label, html in (("index.html", italian), ("en/index.html", english)):
-        for banned in ("3 L", "€48", "latta-3l", "Il Duo", "€44", "qty-duo", "duo-tavola.jpg"):
+        for banned in (
+            "3 L",
+            "€48",
+            "latta-3l",
+            "Il Duo",
+            "€44",
+            "qty-duo",
+            "duo-tavola.jpg",
+            "hero-cisternino.webp",
+            "hero-bottles",
+            "Wikimedia Commons",
+            "assets/photos/",
+        ):
             if banned in html:
                 raise SystemExit(f"{label} still mentions {banned}")
         cards = re.findall(r'<article class="line-card shop-card" id="([^"]+)"', html)

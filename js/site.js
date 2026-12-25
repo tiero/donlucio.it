@@ -20,6 +20,7 @@ const qtyInputs = {
 };
 
 let lastFocus = null;
+let pageScrollBeforeOrder = 0;
 
 menuToggle?.addEventListener("click", () => {
   const open = nav.classList.toggle("is-open");
@@ -38,6 +39,21 @@ const onScroll = () => {
 };
 onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
+
+function releaseHeroFromHeader() {
+  if (location.hash) return;
+  const limit = (header?.getBoundingClientRect().height || 76) + 16;
+  if (window.scrollY > 0 && window.scrollY <= limit) {
+    window.scrollTo(0, 0);
+    onScroll();
+  }
+}
+
+window.addEventListener("pageshow", () => {
+  releaseHeroFromHeader();
+  requestAnimationFrame(releaseHeroFromHeader);
+});
+window.addEventListener("load", releaseHeroFromHeader);
 
 const observer = new IntersectionObserver(
   (entries) => {
@@ -170,7 +186,9 @@ function openOrder(product) {
   if (orderStatus) orderStatus.hidden = true;
   showError("");
   orderPanel.hidden = false;
-  document.body.style.overflow = "hidden";
+  pageScrollBeforeOrder = window.scrollY;
+  const scroller = document.querySelector(".preorder-body");
+  if (scroller) scroller.scrollTop = 0;
   document.querySelector(".site-header")?.setAttribute("inert", "");
   document.querySelector("main")?.setAttribute("inert", "");
   document.querySelector(".site-footer")?.setAttribute("inert", "");
@@ -182,7 +200,6 @@ function openOrder(product) {
 function closeOrder() {
   if (!orderPanel) return;
   orderPanel.hidden = true;
-  document.body.style.overflow = "";
   document.querySelector(".site-header")?.removeAttribute("inert");
   document.querySelector("main")?.removeAttribute("inert");
   document.querySelector(".site-footer")?.removeAttribute("inert");
@@ -281,6 +298,40 @@ function orderReady() {
     if (orderReady()) showError("");
     updateWhatsAppLinks();
   });
+});
+
+function settleModalScroll() {
+  const scroller = document.querySelector(".preorder-body");
+  if (!scroller || !orderPanel || orderPanel.hidden) return;
+  const top = scroller.scrollTop;
+  scroller.style.overflowY = "hidden";
+  void scroller.offsetHeight;
+  scroller.style.overflowY = "auto";
+  scroller.scrollTop = top;
+  if (Math.abs(window.scrollY - pageScrollBeforeOrder) > 1) {
+    window.scrollTo(0, pageScrollBeforeOrder);
+  }
+}
+
+document.addEventListener(
+  "wheel",
+  (event) => {
+    if (!orderPanel || orderPanel.hidden) return;
+    if (event.target.closest(".preorder-body")) return;
+    event.preventDefault();
+  },
+  { passive: false }
+);
+
+orderPanel?.querySelectorAll("input, textarea").forEach((field) => {
+  field.addEventListener("blur", () => {
+    window.setTimeout(settleModalScroll, 50);
+  });
+});
+
+window.visualViewport?.addEventListener("resize", () => {
+  if (!orderPanel || orderPanel.hidden) return;
+  settleModalScroll();
 });
 
 if (IN_APP_WEBVIEW && webviewNote) webviewNote.hidden = false;

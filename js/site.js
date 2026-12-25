@@ -12,7 +12,7 @@ const webviewNote = document.querySelector("#order-webview-note");
 const WHATSAPP_PHONE = "393476203127";
 const IN_APP_WEBVIEW = /Twitter|FBAN|FBAV|Instagram|TikTok|LinkedInApp|Line\//i.test(navigator.userAgent);
 
-const prices = { riserva: 28, selezione: 19, duo: 44, latta: 48 };
+const prices = { riserva: 28, selezione: 19, duo: 44, latta: 75 };
 const qtyInputs = {
   riserva: document.querySelector("#qty-riserva"),
   selezione: document.querySelector("#qty-selezione"),
@@ -97,7 +97,7 @@ function orderSummary() {
     if (qty.riserva) lines.push(`Riserva di Contrada 500 ml × ${qty.riserva} — €${qty.riserva * prices.riserva}`);
     if (qty.selezione) lines.push(`Selezione Valle d'Itria 750 ml × ${qty.selezione} — €${qty.selezione * prices.selezione}`);
     if (qty.duo) lines.push(`Il Duo × ${qty.duo} — €${qty.duo * prices.duo}`);
-    if (qty.latta) lines.push(`3 L Tin × ${qty.latta} — €${qty.latta * prices.latta}`);
+    if (qty.latta) lines.push(`5 L Tin × ${qty.latta} — €${qty.latta * prices.latta}`);
     lines.push(`Total: €${total}`);
     lines.push(`Name: ${name}`);
     lines.push(`City and country: ${place}`);
@@ -107,7 +107,7 @@ function orderSummary() {
     if (qty.riserva) lines.push(`Riserva di Contrada 500 ml × ${qty.riserva} — €${qty.riserva * prices.riserva}`);
     if (qty.selezione) lines.push(`Selezione Valle d'Itria 750 ml × ${qty.selezione} — €${qty.selezione * prices.selezione}`);
     if (qty.duo) lines.push(`Il Duo × ${qty.duo} — €${qty.duo * prices.duo}`);
-    if (qty.latta) lines.push(`Latta 3 L × ${qty.latta} — €${qty.latta * prices.latta}`);
+    if (qty.latta) lines.push(`Latta 5 L × ${qty.latta} — €${qty.latta * prices.latta}`);
     lines.push(`Totale: €${total}`);
     lines.push(`Nome: ${name}`);
     lines.push(`Città e paese: ${place}`);

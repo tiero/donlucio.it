@@ -52,7 +52,7 @@ Replace these files, keeping the same names:
 | Hero bottles | `assets/products/duo-tavola.jpg` | Both bottles on a stone table |
 | Riserva card | `assets/products/riserva-500ml.jpg` | 500 ml Riserva di Contrada |
 | Selezione card | `assets/products/selezione-750ml.jpg` | 750 ml Selezione Valle d'Itria |
-| 3 L tin card | `assets/products/latta-3l.jpg` | 3 L tin of Selezione Valle d'Itria |
+| 5 L tin card | `assets/products/latta-5l.jpg` | 5 L tin of Selezione Valle d'Itria |
 | La Riserva | `assets/photos/grove-puglia.webp` | Harvest or olive trees of the tenuta |
 
 Share previews currently use `assets/products/duo-tavola.jpg`. Update that file, or point `og:image` at a new 1200×630 crop, if the share image should change.
@@ -78,7 +78,7 @@ The house sells two oils by pre-order. Payment is not taken on the site. Availab
 
 - **Riserva di Contrada** — 500 ml, €28. Oil from one family parcel at Contrada Pozzo Palombo, Cisternino: Ogliarola, Cellina, and Leccino. The grove is tended naturally, without synthetic pesticides. Olives are picked by hand from the tree, never from the ground. Latest harvest: **November 2026**, bottled in dark UVAG glass. Used raw at the table.
 - **Selezione Valle d'Itria** — 750 ml, €19. Certified extra virgin olive oil from the Valle d'Itria, with a traceable batch code on the label. For everyday cooking.
-- **Latta 3 L** — 3 L, €48 until 15 January 2027. Selezione Valle d'Itria in a matte tinplate can, €16 per litre.
+- **Latta 5 L** — 5 L, €75 until 15 January 2027. Selezione Valle d'Itria in a tin, €15 per litre.
 - **Il Duo** — both bottles, €44.
 
 Product photographs are in `assets/products/`.

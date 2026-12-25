@@ -15,6 +15,9 @@
           } catch (e) {}
           if (saved === "en") return;
           if (new URLSearchParams(window.location.search).get("lang") === "en") return;
+          try {
+            if (sessionStorage.getItem("donlucio_auto_redir")) return;
+          } catch (e) {}
           var languages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
           var italian = false;
           for (var i = 0; i < languages.length; i++) {
@@ -24,6 +27,9 @@
           var dest = new URL("it/", window.location.href);
           dest.search = window.location.search;
           dest.hash = window.location.hash;
+          try {
+            sessionStorage.setItem("donlucio_auto_redir", "1");
+          } catch (e) {}
           window.location.replace(dest.href);
         } catch (e) {}
       })();

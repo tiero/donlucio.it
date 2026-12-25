@@ -36,13 +36,21 @@ EN_REDIRECT = """<!doctype html>
     <title>Tenuta Don Lucio | Extra virgin olive oil from Puglia, Italy</title>
     <link rel="canonical" href="https://donlucio.it/" />
     <meta name="robots" content="noindex" />
-    <meta http-equiv="refresh" content="0; url=../" />
+    <meta http-equiv="refresh" content="0; url=../?lang=en" />
     <script>
-      window.location.replace(new URL("../", window.location.href) + window.location.search + window.location.hash);
+      try {
+        localStorage.setItem("donlucio_lang", "en");
+      } catch (e) {}
+      var dest = new URL("../", window.location.href);
+      var params = new URLSearchParams(window.location.search);
+      params.set("lang", "en");
+      dest.search = params.toString();
+      dest.hash = window.location.hash;
+      window.location.replace(dest.href);
     </script>
   </head>
   <body>
-    <p><a href="../">Tenuta Don Lucio</a></p>
+    <p><a href="../?lang=en">Tenuta Don Lucio</a></p>
   </body>
 </html>
 """
@@ -322,8 +330,10 @@ def main() -> None:
     ):
         if phrase not in italian.lower():
             raise SystemExit(f"it/index.html missing {phrase}")
-    if 'id="lang-redirect"' not in english or "donlucio_lang" not in english:
+    if 'id="lang-redirect"' not in english or "donlucio_lang" not in english or "donlucio_auto_redir" not in english:
         raise SystemExit("index.html missing the language redirect")
+    if 'get("lang") === "en"' not in english:
+        raise SystemExit("index.html must keep ?lang=en on the English page")
     if 'id="lang-redirect"' in italian or "navigator.languages" in italian:
         raise SystemExit("it/index.html must not redirect visitors away from Italian")
     if '<html lang="en">' not in english or '<html lang="it">' not in italian:
@@ -427,7 +437,13 @@ def main() -> None:
             for banned in ("€", "500 ml", "750 ml"):
                 if banned in meta:
                     raise SystemExit(f"{label} meta still mentions {banned}")
-    if 'content="noindex"' not in EN_REDIRECT or "https://donlucio.it/" not in EN_REDIRECT:
+    if (
+        'content="noindex"' not in EN_REDIRECT
+        or "https://donlucio.it/" not in EN_REDIRECT
+        or 'localStorage.setItem("donlucio_lang", "en")' not in EN_REDIRECT
+        or 'params.set("lang", "en")' not in EN_REDIRECT
+        or 'url=../?lang=en' not in EN_REDIRECT
+    ):
         raise SystemExit("en/index.html redirect is incomplete")
     (ROOT / "index.html").write_text(english, encoding="utf-8")
     italian_dir = ROOT / "it"

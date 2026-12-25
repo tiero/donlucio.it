@@ -5,12 +5,20 @@
     <title>Tenuta Don Lucio | Extra virgin olive oil from Puglia, Italy</title>
     <link rel="canonical" href="https://donlucio.it/" />
     <meta name="robots" content="noindex" />
-    <meta http-equiv="refresh" content="0; url=../" />
+    <meta http-equiv="refresh" content="0; url=../?lang=en" />
     <script>
-      window.location.replace(new URL("../", window.location.href) + window.location.search + window.location.hash);
+      try {
+        localStorage.setItem("donlucio_lang", "en");
+      } catch (e) {}
+      var dest = new URL("../", window.location.href);
+      var params = new URLSearchParams(window.location.search);
+      params.set("lang", "en");
+      dest.search = params.toString();
+      dest.hash = window.location.hash;
+      window.location.replace(dest.href);
     </script>
   </head>
   <body>
-    <p><a href="../">Tenuta Don Lucio</a></p>
+    <p><a href="../?lang=en">Tenuta Don Lucio</a></p>
   </body>
 </html>

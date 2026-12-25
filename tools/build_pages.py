@@ -226,6 +226,7 @@ def assert_clean(html: str, label: str) -> None:
         "−41%",
         "2027-01-15",
         "hero-trio-tavola.jpg",
+        "tenuta-riserva-notte.jpg",
         "latta-5l.jpg",
         "qty-latta",
         "api.whatsapp.com/send?phone=393476203127",

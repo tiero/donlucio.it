@@ -373,11 +373,12 @@ a {
 }
 
 #campo .photo-frame {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 3;
 }
 
 #campo .photo-frame img {
-  object-position: center bottom;
+  object-fit: cover;
+  object-position: center;
 }
 
 .band {
@@ -908,6 +909,10 @@ a {
 
   .photo-frame {
     aspect-ratio: 4 / 5;
+  }
+
+  #campo .photo-frame {
+    aspect-ratio: 4 / 3;
   }
 
   .hero {

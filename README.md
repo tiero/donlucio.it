@@ -53,7 +53,7 @@ Replace these files, keeping the same names:
 | Riserva card | `assets/products/riserva-500ml.jpg` | 500 ml Riserva di Contrada |
 | Selezione card | `assets/products/selezione-750ml.jpg` | 750 ml Selezione Valle d'Itria |
 | 5 L tin card | `assets/products/latta-5l.jpg` | 5 L tin of Selezione Valle d'Itria |
-| La Riserva | `assets/photos/grove-puglia.webp` | Harvest or olive trees of the tenuta |
+| La Riserva | `assets/products/tenuta-riserva-notte.jpg` | Tenuta Don Lucio at dusk: illuminated staircase, dry-stone walls, and olive groves |
 
 Share previews currently use `assets/products/hero-trio-tavola.jpg` (1280×720). Update that file, or point `og:image` at a new crop, if the share image should change.
 

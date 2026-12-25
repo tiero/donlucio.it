@@ -125,15 +125,15 @@ def english_page(html: str) -> str:
     html = html.replace('"url": "https://donlucio.it/#linee"', '"url": "https://donlucio.it/en/#linee"')
     html = html.replace(
         '"description": "Olio di un solo appezzamento a Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina e Leccino raccolte a mano direttamente dall\'albero, mai da terra. Uliveto coltivato in modo naturale, senza pesticidi di sintesi. Raccolto novembre 2026, già imbottigliato in vetro UVAG scuro. Bottiglia da 500 ml. Si usa a crudo."',
-        '"description": "Oil from one parcel at Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina and Leccino picked by hand straight from the tree, never from the ground. Grove tended naturally, without synthetic pesticides. November 2026 harvest, bottled in dark UVAG glass. 500 ml bottle. Used raw at the table."',
+        '"description": "Oil from one family parcel in Cisternino, Itria Valley (Puglia), at Contrada Pozzo Palombo. Ogliarola, Cellina and Leccino picked by hand straight from the tree, never from the ground. Grove tended naturally, without synthetic pesticides. November 2026 harvest, bottled in dark UVAG glass. 500 ml bottle. Used raw at the table."',
     )
     html = html.replace(
         '"description": "Olio extravergine di oliva certificato della Valle d\'Itria, con codice di tracciabilità del lotto in etichetta. Bottiglia da 750 ml in vetro scuro. Per la cucina di tutti i giorni."',
-        '"description": "Certified extra virgin olive oil from Puglia, Italy, with a traceable batch code on the label. 750 ml dark-glass bottle. For everyday cooking."',
+        '"description": "Certified extra virgin olive oil from the Itria Valley in Puglia, Italy, with a traceable batch code on the label. 750 ml dark-glass bottle. For everyday cooking."',
     )
     html = html.replace(
         '"description": "Selezione Valle d\'Itria in latta da 5 litri: zero luce, non si rompe in spedizione e il miglior prezzo al litro. Comoda per ricaricare la bottiglia di casa."',
-        '"description": "Selezione Valle d\'Itria in a 5-litre tin: lightproof, unbreakable in transit, and our best price per litre. Ideal for refilling your everyday kitchen bottle."',
+        '"description": "Selezione Valle d\'Itria from the Itria Valley in a 5-litre tin: lightproof, unbreakable in transit, and our best price per litre. Ideal for refilling your everyday kitchen bottle."',
     )
     html = html.replace('"name": "Contenitore"', '"name": "Container"')
     html = html.replace('"value": "Banda stagnata opaca"', '"value": "Matte tinplate"')
@@ -279,6 +279,10 @@ def main() -> None:
         raise SystemExit("en/index.html missing the Puglia hero lead")
     if "Olio extravergine dalla Puglia" not in italian or "Puglia, Italy" not in english:
         raise SystemExit("titles must anchor the site in Puglia")
+    if english.count("Itria Valley") < 3:
+        raise SystemExit("en/index.html product copy must mention Itria Valley")
+    if "Selezione Valle d'Itria" not in english:
+        raise SystemExit("en/index.html must keep the Italian product name")
     for label, html in (("index.html", italian), ("en/index.html", english)):
         hero = re.search(r'<section class="hero".*?</section>', html, re.S)
         if not hero or "Contrada Pozzo Palombo" in hero.group(0):

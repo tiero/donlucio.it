@@ -49,7 +49,7 @@ Replace these files, keeping the same names:
 | Slot | File | Intended subject |
 | --- | --- | --- |
 | Hero landscape | `assets/photos/hero-cisternino.webp` | Estate, grove, or bottle in landscape |
-| Hero bottles | `assets/products/hero-trio-tavola.jpg` | Riserva, Selezione, and the 5 L tin on a dry-stone wall overlooking the Valle d'Itria |
+| Hero bottles | `assets/products/hero-trio-tavola.jpg` | Riserva and Selezione on a dry-stone wall overlooking the Valle d'Itria |
 | Riserva card | `assets/products/riserva-500ml.jpg` | 500 ml Riserva di Contrada |
 | Selezione card | `assets/products/selezione-750ml.jpg` | 750 ml Selezione Valle d'Itria |
 | 5 L tin card | `assets/products/latta-5l.jpg` | 5 L tin of Selezione Valle d'Itria |

@@ -103,8 +103,8 @@ def apply_copy(html: str, lang: str) -> str:
 def english_page(html: str) -> str:
     html = html.replace('<html lang="it">', '<html lang="en">', 1)
     html = html.replace(
-        'content="Riserva di Contrada, Selezione Valle d\'Itria e Latta 5 L sul muretto a secco, con la Valle d\'Itria"',
-        'content="Riserva di Contrada, Selezione Valle d\'Itria and the 5 L tin on a dry-stone wall, with the Valle d\'Itria"',
+        'content="Riserva di Contrada e Selezione Valle d\'Itria sul muretto a secco, con burrata e la Valle d\'Itria"',
+        'content="Riserva di Contrada and Selezione Valle d\'Itria on a dry-stone wall, with burrata and the Valle d\'Itria"',
     )
     html = html.replace(
         '<link rel="canonical" href="https://donlucio.it/" />',

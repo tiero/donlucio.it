@@ -196,7 +196,7 @@ def italian_page(html: str) -> str:
     html = re.sub(r'(<meta property="og:locale:alternate" content=")[^"]+(")', r"\1en_GB\2", html, count=1)
     html = html.replace('"url": "https://donlucio.it/",\n            "name": "Riserva di Contrada"', '"url": "https://donlucio.it/it/",\n            "name": "Riserva di Contrada"')
     html = html.replace('"url": "https://donlucio.it/",\n            "name": "Selezione Valle d\'Itria"', '"url": "https://donlucio.it/it/",\n            "name": "Selezione Valle d\'Itria"')
-    html = html.replace('"url": "https://donlucio.it/",\n            "name": "5 L Tin"', '"url": "https://donlucio.it/it/",\n            "name": "Latta 5 L"')
+    html = html.replace('"url": "https://donlucio.it/",\n            "name": "Bag-in-Box 5 L"', '"url": "https://donlucio.it/it/",\n            "name": "Bag-in-Box 5 L"')
     html = html.replace('"url": "https://donlucio.it/#linee"', '"url": "https://donlucio.it/it/#linee"')
     html = html.replace(
         '"description": "Oil from one family parcel in Cisternino, Itria Valley (Puglia), at Contrada Pozzo Palombo. Ogliarola, Cellina and Leccino picked by hand straight from the tree, never from the ground. Grove tended naturally, without synthetic pesticides. November 2026 harvest, bottled in dark UVAG glass. 500 ml bottle. Used raw at the table."',
@@ -207,11 +207,11 @@ def italian_page(html: str) -> str:
         '"description": "Olio extravergine di oliva certificato della Valle d\'Itria, con codice di tracciabilità del lotto in etichetta. Bottiglia da 750 ml in vetro scuro. Per la cucina di tutti i giorni."',
     )
     html = html.replace(
-        '"description": "Selezione Valle d\'Itria from the Itria Valley in a 5-litre tin: lightproof, unbreakable in transit, and our best price per litre. Ideal for refilling your everyday kitchen bottle."',
-        '"description": "Selezione Valle d\'Itria in latta da 5 litri: zero luce, non si rompe in spedizione e il miglior prezzo al litro. Comoda per ricaricare la bottiglia di casa."',
+        '"description": "Our Selezione Valle d\'Itria from the Itria Valley in a 5-litre Bag-in-Box: the vacuum pouch keeps air and light out even after opening, and ships without breaking. Pour straight from the tap to refill your kitchen bottle."',
+        '"description": "La nostra Selezione Valle d\'Itria in Bag-in-Box da 5 litri: la sacca sottovuoto tiene fuori aria e luce anche dopo l\'apertura e viaggia senza rompersi. Comodo col rubinetto per ricaricare la bottiglia di casa."',
     )
     html = html.replace('"name": "Container"', '"name": "Contenitore"')
-    html = html.replace('"value": "Matte tinplate"', '"value": "Banda stagnata opaca"')
+    html = html.replace('"value": "Natural kraft Bag-in-Box"', '"value": "Bag-in-Box in cartone naturale"')
     html = html.replace('"name": "Size"', '"name": "Formato"')
     html = html.replace('"category": "Extra virgin olive oil"', '"category": "Olio extravergine di oliva"')
     html = html.replace('"name": "Line"', '"name": "Linea"')
@@ -288,14 +288,13 @@ def assert_clean(html: str, label: str) -> None:
         "Selezione Valle d'Itria",
         "€28",
         "€19",
-        "€75",
-        "€15/L",
-        "−41%",
+        "€69",
+        "−45%",
         "2027-01-15",
         "hero-trio-tavola.jpg",
         "hero-mobile.jpg",
         "tenuta-riserva-notte.jpg",
-        "latta-5l.jpg",
+        "bag-in-box-5l.jpg",
         'media="(max-width: 768px)"',
         "qty-latta",
         "api.whatsapp.com/send?phone=393476203127",
@@ -379,23 +378,28 @@ def main() -> None:
                 raise SystemExit(f"{label} title or description still uses a local place name")
             if "Puglia" not in match.group(1):
                 raise SystemExit(f"{label} title or description missing Puglia")
-    if "5 L Tin" not in english or "Pre-order 5 L tin" not in english:
-        raise SystemExit("index.html missing the 5 L tin")
-    if "Latta 5 L" not in italian or "Prenota la latta" not in italian:
-        raise SystemExit("it/index.html missing the 5 L tin")
-    if "−41% · until 15 Jan" not in english or "Launch offer until 15 January 2027" not in english:
-        raise SystemExit("index.html missing the tin launch offer")
-    if "−41% · fino al 15 gennaio" not in italian or "Offerta di lancio fino al 15 gennaio 2027" not in italian:
-        raise SystemExit("it/index.html missing the tin launch offer")
-    if '"price": "75"' not in english or '"priceValidUntil": "2027-01-15"' not in english:
-        raise SystemExit("index.html missing the tin offer price")
-    if '"price": "75"' not in italian or '"priceValidUntil": "2027-01-15"' not in italian:
-        raise SystemExit("it/index.html missing the tin offer price")
+    if "Bag-in-Box 5 L" not in english or "Pre-order 5 L box" not in english:
+        raise SystemExit("index.html missing the 5 L Bag-in-Box")
+    if "Bag-in-Box 5 L" not in italian or "Prenota il Bag-in-Box" not in italian:
+        raise SystemExit("it/index.html missing the 5 L Bag-in-Box")
+    if "−45% · until 15 Jan" not in english or "Launch offer until 15 January 2027" not in english or "€13.80/L" not in english:
+        raise SystemExit("index.html missing the Bag-in-Box launch offer")
+    if "−45% · fino al 15 gennaio" not in italian or "Offerta di lancio fino al 15 gennaio 2027" not in italian or "€13,80/L" not in italian:
+        raise SystemExit("it/index.html missing the Bag-in-Box launch offer")
+    if '"price": "69"' not in english or '"priceValidUntil": "2027-01-15"' not in english:
+        raise SystemExit("index.html missing the Bag-in-Box offer price")
+    if '"price": "69"' not in italian or '"priceValidUntil": "2027-01-15"' not in italian:
+        raise SystemExit("it/index.html missing the Bag-in-Box offer price")
     for label, html in (("index.html", english), ("it/index.html", italian)):
         for banned in (
             "3 L",
             "€48",
             "latta-3l",
+            "latta-5l",
+            "Latta 5 L",
+            "5 L Tin",
+            "€75",
+            "€15/L",
             "Il Duo",
             "€44",
             "qty-duo",

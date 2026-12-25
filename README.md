@@ -54,7 +54,7 @@ Replace these files, keeping the same names:
 | Hero, mobile | `assets/products/hero-mobile.jpg` | Same table scene in a 9:16 crop, with open sky above for the headline |
 | Riserva card | `assets/products/riserva-500ml.jpg` | 500 ml Riserva di Contrada |
 | Selezione card | `assets/products/selezione-750ml.jpg` | 750 ml Selezione Valle d'Itria |
-| 5 L tin card | `assets/products/latta-5l.jpg` | 5 L tin of Selezione Valle d'Itria |
+| 5 L Bag-in-Box card | `assets/products/bag-in-box-5l.jpg` | 5 L natural kraft Bag-in-Box of Selezione Valle d'Itria |
 | La Riserva | `assets/products/tenuta-riserva-notte.jpg` | Tenuta Don Lucio at dusk: illuminated staircase, dry-stone walls, and olive groves |
 
 Share previews currently use `assets/products/hero-trio-tavola.jpg` (1280×720). Update that file, or point `og:image` at a new crop, if the share image should change.
@@ -78,7 +78,7 @@ The house sells two oils by pre-order. Payment is not taken on the site. Availab
 
 - **Riserva di Contrada** — 500 ml, €28. Oil from one family parcel at Contrada Pozzo Palombo, Cisternino: Ogliarola, Cellina, and Leccino. The grove is tended naturally, without synthetic pesticides. Olives are picked by hand from the tree, never from the ground. Latest harvest: **November 2026**, bottled in dark UVAG glass. Used raw at the table.
 - **Selezione Valle d'Itria** — 750 ml, €19. Certified extra virgin olive oil from the Valle d'Itria, with a traceable batch code on the label. For everyday cooking.
-- **Latta 5 L** — 5 L, €75 until 15 January 2027. Selezione Valle d'Itria in a tin, €15 per litre.
+- **Bag-in-Box 5 L** — 5 L, €69 until 15 January 2027. Selezione Valle d'Itria in a natural kraft Bag-in-Box, €13.80 per litre.
 
 Product photographs are in `assets/products/`.
 

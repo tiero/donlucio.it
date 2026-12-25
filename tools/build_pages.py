@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bake Italian copy into index.html and write the English page at en/index.html."""
+"""Bake English copy into index.html, write Italian at it/index.html, and keep /en/ redirecting home."""
 
 from __future__ import annotations
 
@@ -18,6 +18,34 @@ I18N_RE = re.compile(
 ARIA_RE = re.compile(r'(data-i18n-aria="([^"]+)"[^>]*aria-label=")([^"]*)(")')
 ALT_RE = re.compile(r'(data-i18n-alt="([^"]+)"[^>]*\salt=")([^"]*)(")')
 ALT_RE_FLIPPED = re.compile(r'(\salt=")([^"]*)("[^>]*data-i18n-alt="([^"]+)")')
+
+EN_NAV = """<nav class="lang" aria-label="Lingua / Language">
+            <a href="./" hreflang="en" lang="en" aria-current="page">EN</a>
+            <a href="it/" hreflang="it" lang="it">IT</a>
+          </nav>"""
+
+IT_NAV = """<nav class="lang" aria-label="Lingua / Language">
+            <a href="../" hreflang="en" lang="en">EN</a>
+            <a href="./" hreflang="it" lang="it" aria-current="page">IT</a>
+          </nav>"""
+
+EN_REDIRECT = """<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tenuta Don Lucio | Extra virgin olive oil from Puglia, Italy</title>
+    <link rel="canonical" href="https://donlucio.it/" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content="0; url=../" />
+    <script>
+      window.location.replace(new URL("../", window.location.href) + window.location.search + window.location.hash);
+    </script>
+  </head>
+  <body>
+    <p><a href="../">Tenuta Don Lucio</a></p>
+  </body>
+</html>
+"""
 
 
 def apply_copy(html: str, lang: str) -> str:
@@ -100,77 +128,106 @@ def apply_copy(html: str, lang: str) -> str:
     return html
 
 
+def replace_nav(html: str, nav: str) -> str:
+    updated, count = re.subn(
+        r'<nav class="lang" aria-label="Lingua / Language">.*?</nav>',
+        nav,
+        html,
+        count=1,
+        flags=re.S,
+    )
+    if count != 1:
+        raise SystemExit("language switcher missing")
+    return updated
+
+
 def english_page(html: str) -> str:
-    html = re.sub(r'\s*<script id="lang-redirect">.*?</script>', "", html, count=1, flags=re.S)
     html = html.replace('<html lang="it">', '<html lang="en">', 1)
     html = html.replace(
         'content="Riserva di Contrada e Selezione Valle d\'Itria sul muretto a secco, con burrata e la Valle d\'Itria"',
         'content="Riserva di Contrada and Selezione Valle d\'Itria on a dry-stone wall, with burrata and the Valle d\'Itria"',
     )
     html = html.replace(
+        '<link rel="canonical" href="https://donlucio.it/it/" />',
         '<link rel="canonical" href="https://donlucio.it/" />',
-        '<link rel="canonical" href="https://donlucio.it/en/" />',
         1,
     )
     html = html.replace(
+        '<meta property="og:url" content="https://donlucio.it/it/" />',
         '<meta property="og:url" content="https://donlucio.it/" />',
-        '<meta property="og:url" content="https://donlucio.it/en/" />',
         1,
     )
     html = re.sub(r'(<meta property="og:locale" content=")[^"]+(")', r"\1en_GB\2", html, count=1)
     html = re.sub(r'(<meta property="og:locale:alternate" content=")[^"]+(")', r"\1it_IT\2", html, count=1)
-    html = html.replace('"url": "https://donlucio.it/",\n            "name": "Riserva di Contrada"', '"url": "https://donlucio.it/en/",\n            "name": "Riserva di Contrada"')
-    html = html.replace('"url": "https://donlucio.it/",\n            "name": "Selezione Valle d\'Itria"', '"url": "https://donlucio.it/en/",\n            "name": "Selezione Valle d\'Itria"')
-    html = html.replace('"url": "https://donlucio.it/",\n            "name": "Latta 5 L"', '"url": "https://donlucio.it/en/",\n            "name": "5 L Tin"')
-    html = html.replace('"url": "https://donlucio.it/#linee"', '"url": "https://donlucio.it/en/#linee"')
-    html = html.replace(
-        '"description": "Olio di un solo appezzamento a Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina e Leccino raccolte a mano direttamente dall\'albero, mai da terra. Uliveto coltivato in modo naturale, senza pesticidi di sintesi. Raccolto novembre 2026, già imbottigliato in vetro UVAG scuro. Bottiglia da 500 ml. Si usa a crudo."',
-        '"description": "Oil from one family parcel in Cisternino, Itria Valley (Puglia), at Contrada Pozzo Palombo. Ogliarola, Cellina and Leccino picked by hand straight from the tree, never from the ground. Grove tended naturally, without synthetic pesticides. November 2026 harvest, bottled in dark UVAG glass. 500 ml bottle. Used raw at the table."',
-    )
-    html = html.replace(
-        '"description": "Olio extravergine di oliva certificato della Valle d\'Itria, con codice di tracciabilità del lotto in etichetta. Bottiglia da 750 ml in vetro scuro. Per la cucina di tutti i giorni."',
-        '"description": "Certified extra virgin olive oil from the Itria Valley in Puglia, Italy, with a traceable batch code on the label. 750 ml dark-glass bottle. For everyday cooking."',
-    )
-    html = html.replace(
-        '"description": "Selezione Valle d\'Itria in latta da 5 litri: zero luce, non si rompe in spedizione e il miglior prezzo al litro. Comoda per ricaricare la bottiglia di casa."',
-        '"description": "Selezione Valle d\'Itria from the Itria Valley in a 5-litre tin: lightproof, unbreakable in transit, and our best price per litre. Ideal for refilling your everyday kitchen bottle."',
-    )
-    html = html.replace('"name": "Contenitore"', '"name": "Container"')
-    html = html.replace('"value": "Banda stagnata opaca"', '"value": "Matte tinplate"')
-    html = html.replace('"name": "Formato"', '"name": "Size"')
-    html = html.replace('"category": "Olio extravergine di oliva"', '"category": "Extra virgin olive oil"')
-    html = html.replace('"name": "Linea"', '"name": "Line"')
-    html = html.replace('"name": "Uso"', '"name": "Use"')
-    html = html.replace('"value": "Condimento a crudo"', '"value": "Dressing at the table"')
-    html = html.replace('"value": "Cucina di tutti i giorni"', '"value": "Everyday cooking"')
-    html = html.replace('"name": "Olive"', '"name": "Olives"')
-    html = html.replace('"name": "Origine"', '"name": "Origin"')
-    html = html.replace('"name": "Appezzamento"', '"name": "Parcel"')
-    html = html.replace('"value": "Un solo campo di famiglia"', '"value": "One family field"')
-    html = html.replace('"name": "Raccolta"', '"name": "Harvest"')
-    html = html.replace('"value": "Novembre 2026, a mano dall\'albero"', '"value": "November 2026, picked by hand from the tree"')
-    html = html.replace('"name": "Coltivazione"', '"name": "Cultivation"')
-    html = html.replace('"value": "Naturale, senza pesticidi di sintesi"', '"value": "Natural, without synthetic pesticides"')
-    html = html.replace('"name": "Bottiglia"', '"name": "Bottle"')
-    html = html.replace('"value": "Vetro UVAG scuro"', '"value": "Dark UVAG glass"')
-    html = html.replace('"name": "Annata"', '"name": "Batch"')
-    html = html.replace('"value": "Novembre 2026"', '"value": "November 2026"')
-    html = html.replace('"name": "Territorio"', '"name": "Territory"')
-    html = html.replace('"name": "Certificazione"', '"name": "Certification"')
-    html = html.replace('"value": "Olio extravergine di oliva certificato"', '"value": "Certified extra virgin olive oil"')
-    html = html.replace('"name": "Tracciabilità"', '"name": "Traceability"')
-    html = html.replace('"value": "Codice di lotto in etichetta"', '"value": "Batch code on the label"')
+    return replace_nav(html, EN_NAV)
 
+
+def italian_page(html: str) -> str:
+    html = re.sub(r'\s*<script id="lang-redirect">.*?</script>', "", html, count=1, flags=re.S)
+    html = html.replace('<html lang="en">', '<html lang="it">', 1)
     html = html.replace(
-        '''<nav class="lang" aria-label="Lingua / Language">
-            <a href="./" hreflang="it" lang="it" aria-current="page">IT</a>
-            <a href="en/" hreflang="en" lang="en">EN</a>
-          </nav>''',
-        '''<nav class="lang" aria-label="Lingua / Language">
-            <a href="../" hreflang="it" lang="it">IT</a>
-            <a href="./" hreflang="en" lang="en" aria-current="page">EN</a>
-          </nav>''',
+        'content="Riserva di Contrada and Selezione Valle d\'Itria on a dry-stone wall, with burrata and the Valle d\'Itria"',
+        'content="Riserva di Contrada e Selezione Valle d\'Itria sul muretto a secco, con burrata e la Valle d\'Itria"',
     )
+    html = html.replace(
+        '<link rel="canonical" href="https://donlucio.it/" />',
+        '<link rel="canonical" href="https://donlucio.it/it/" />',
+        1,
+    )
+    html = html.replace(
+        '<link rel="alternate" hreflang="en" href="https://donlucio.it/" />\n    <link rel="alternate" hreflang="it" href="https://donlucio.it/it/" />\n    <link rel="alternate" hreflang="x-default" href="https://donlucio.it/" />',
+        '<link rel="alternate" hreflang="it" href="https://donlucio.it/it/" />\n    <link rel="alternate" hreflang="en" href="https://donlucio.it/" />\n    <link rel="alternate" hreflang="x-default" href="https://donlucio.it/" />',
+        1,
+    )
+    html = html.replace(
+        '<meta property="og:url" content="https://donlucio.it/" />',
+        '<meta property="og:url" content="https://donlucio.it/it/" />',
+        1,
+    )
+    html = re.sub(r'(<meta property="og:locale" content=")[^"]+(")', r"\1it_IT\2", html, count=1)
+    html = re.sub(r'(<meta property="og:locale:alternate" content=")[^"]+(")', r"\1en_GB\2", html, count=1)
+    html = html.replace('"url": "https://donlucio.it/",\n            "name": "Riserva di Contrada"', '"url": "https://donlucio.it/it/",\n            "name": "Riserva di Contrada"')
+    html = html.replace('"url": "https://donlucio.it/",\n            "name": "Selezione Valle d\'Itria"', '"url": "https://donlucio.it/it/",\n            "name": "Selezione Valle d\'Itria"')
+    html = html.replace('"url": "https://donlucio.it/",\n            "name": "5 L Tin"', '"url": "https://donlucio.it/it/",\n            "name": "Latta 5 L"')
+    html = html.replace('"url": "https://donlucio.it/#linee"', '"url": "https://donlucio.it/it/#linee"')
+    html = html.replace(
+        '"description": "Oil from one family parcel in Cisternino, Itria Valley (Puglia), at Contrada Pozzo Palombo. Ogliarola, Cellina and Leccino picked by hand straight from the tree, never from the ground. Grove tended naturally, without synthetic pesticides. November 2026 harvest, bottled in dark UVAG glass. 500 ml bottle. Used raw at the table."',
+        '"description": "Olio di un solo appezzamento a Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina e Leccino raccolte a mano direttamente dall\'albero, mai da terra. Uliveto coltivato in modo naturale, senza pesticidi di sintesi. Raccolto novembre 2026, già imbottigliato in vetro UVAG scuro. Bottiglia da 500 ml. Si usa a crudo."',
+    )
+    html = html.replace(
+        '"description": "Certified extra virgin olive oil from the Itria Valley in Puglia, Italy, with a traceable batch code on the label. 750 ml dark-glass bottle. For everyday cooking."',
+        '"description": "Olio extravergine di oliva certificato della Valle d\'Itria, con codice di tracciabilità del lotto in etichetta. Bottiglia da 750 ml in vetro scuro. Per la cucina di tutti i giorni."',
+    )
+    html = html.replace(
+        '"description": "Selezione Valle d\'Itria from the Itria Valley in a 5-litre tin: lightproof, unbreakable in transit, and our best price per litre. Ideal for refilling your everyday kitchen bottle."',
+        '"description": "Selezione Valle d\'Itria in latta da 5 litri: zero luce, non si rompe in spedizione e il miglior prezzo al litro. Comoda per ricaricare la bottiglia di casa."',
+    )
+    html = html.replace('"name": "Container"', '"name": "Contenitore"')
+    html = html.replace('"value": "Matte tinplate"', '"value": "Banda stagnata opaca"')
+    html = html.replace('"name": "Size"', '"name": "Formato"')
+    html = html.replace('"category": "Extra virgin olive oil"', '"category": "Olio extravergine di oliva"')
+    html = html.replace('"name": "Line"', '"name": "Linea"')
+    html = html.replace('"name": "Use"', '"name": "Uso"')
+    html = html.replace('"value": "Dressing at the table"', '"value": "Condimento a crudo"')
+    html = html.replace('"value": "Everyday cooking"', '"value": "Cucina di tutti i giorni"')
+    html = html.replace('"name": "Olives"', '"name": "Olive"')
+    html = html.replace('"name": "Origin"', '"name": "Origine"')
+    html = html.replace('"name": "Parcel"', '"name": "Appezzamento"')
+    html = html.replace('"value": "One family field"', '"value": "Un solo campo di famiglia"')
+    html = html.replace('"name": "Harvest"', '"name": "Raccolta"')
+    html = html.replace('"value": "November 2026, picked by hand from the tree"', '"value": "Novembre 2026, a mano dall\'albero"')
+    html = html.replace('"name": "Cultivation"', '"name": "Coltivazione"')
+    html = html.replace('"value": "Natural, without synthetic pesticides"', '"value": "Naturale, senza pesticidi di sintesi"')
+    html = html.replace('"name": "Bottle"', '"name": "Bottiglia"')
+    html = html.replace('"value": "Dark UVAG glass"', '"value": "Vetro UVAG scuro"')
+    html = html.replace('"name": "Batch"', '"name": "Annata"')
+    html = html.replace('"value": "November 2026"', '"value": "Novembre 2026"')
+    html = html.replace('"name": "Territory"', '"name": "Territorio"')
+    html = html.replace('"name": "Certification"', '"name": "Certificazione"')
+    html = html.replace('"value": "Certified extra virgin olive oil"', '"value": "Olio extravergine di oliva certificato"')
+    html = html.replace('"name": "Traceability"', '"name": "Tracciabilità"')
+    html = html.replace('"value": "Batch code on the label"', '"value": "Codice di lotto in etichetta"')
+    html = replace_nav(html, IT_NAV)
 
     prefixes = (
         "brand/",
@@ -243,19 +300,10 @@ def assert_clean(html: str, label: str) -> None:
 
 
 def main() -> None:
-    italian = apply_copy(TEMPLATE, "it")
     english = english_page(apply_copy(TEMPLATE, "en"))
-    assert_clean(italian, "index.html")
-    assert_clean(english, "en/index.html")
-    for phrase in (
-        "dall'albero",
-        "mai da terra",
-        "pesticidi di sintesi",
-        "un solo appezzamento",
-        "trattamenti chimici",
-    ):
-        if phrase not in italian.lower():
-            raise SystemExit(f"index.html missing {phrase}")
+    italian = italian_page(apply_copy(TEMPLATE, "it"))
+    assert_clean(english, "index.html")
+    assert_clean(italian, "it/index.html")
     for phrase in (
         "from the tree",
         "from the ground",
@@ -264,26 +312,47 @@ def main() -> None:
         "chemical treatments",
     ):
         if phrase not in english.lower():
-            raise SystemExit(f"en/index.html missing {phrase}")
-    if 'id="lang-redirect"' not in italian or "donlucio_lang" not in italian:
+            raise SystemExit(f"index.html missing {phrase}")
+    for phrase in (
+        "dall'albero",
+        "mai da terra",
+        "pesticidi di sintesi",
+        "un solo appezzamento",
+        "trattamenti chimici",
+    ):
+        if phrase not in italian.lower():
+            raise SystemExit(f"it/index.html missing {phrase}")
+    if 'id="lang-redirect"' not in english or "donlucio_lang" not in english:
         raise SystemExit("index.html missing the language redirect")
-    if 'id="lang-redirect"' in english or "navigator.languages" in english:
-        raise SystemExit("en/index.html must not redirect visitors away from English")
-    if "Dalla nostra collina in Puglia, dritto in tavola." not in italian:
-        raise SystemExit("index.html missing the hillside hero headline")
+    if 'id="lang-redirect"' in italian or "navigator.languages" in italian:
+        raise SystemExit("it/index.html must not redirect visitors away from Italian")
+    if '<html lang="en">' not in english or '<html lang="it">' not in italian:
+        raise SystemExit("language pages have the wrong html lang")
+    if 'hreflang="it" href="https://donlucio.it/it/"' not in english or 'hreflang="en" href="https://donlucio.it/"' not in english:
+        raise SystemExit("index.html hreflang is wrong")
+    if 'hreflang="it" href="https://donlucio.it/it/"' not in italian or 'canonical" href="https://donlucio.it/it/"' not in italian:
+        raise SystemExit("it/index.html canonical or hreflang is wrong")
+    if 'href="it/" hreflang="it"' not in english or 'href="../" hreflang="en"' not in italian:
+        raise SystemExit("language switcher links are wrong")
     if "From our hillside in Puglia, straight to your table." not in english:
-        raise SystemExit("en/index.html missing the hillside hero headline")
-    if "Olive raccolte a mano direttamente dall'albero a Cisternino, in Puglia" not in italian:
-        raise SystemExit("index.html missing the Puglia hero lead")
+        raise SystemExit("index.html missing the hillside hero headline")
+    if "Dalla nostra collina in Puglia, dritto in tavola." not in italian:
+        raise SystemExit("it/index.html missing the hillside hero headline")
     if "Hand-picked straight from the tree in Cisternino, Puglia, Italy" not in english:
-        raise SystemExit("en/index.html missing the Puglia hero lead")
-    if "Olio extravergine dalla Puglia" not in italian or "Puglia, Italy" not in english:
+        raise SystemExit("index.html missing the Puglia hero lead")
+    if "Olive raccolte a mano direttamente dall'albero a Cisternino, in Puglia" not in italian:
+        raise SystemExit("it/index.html missing the Puglia hero lead")
+    if "Puglia, Italy" not in english or "Olio extravergine dalla Puglia" not in italian:
         raise SystemExit("titles must anchor the site in Puglia")
     if english.count("Itria Valley") < 3:
-        raise SystemExit("en/index.html product copy must mention Itria Valley")
+        raise SystemExit("index.html product copy must mention Itria Valley")
     if "Selezione Valle d'Itria" not in english:
-        raise SystemExit("en/index.html must keep the Italian product name")
-    for label, html in (("index.html", italian), ("en/index.html", english)):
+        raise SystemExit("index.html must keep the Italian product name")
+    if 'src="../' in english or 'href="../assets/' in english or 'href="css/' not in english:
+        raise SystemExit("index.html asset paths must stay at the site root")
+    if 'src="../assets/' not in italian or 'href="../css/site.css"' not in italian:
+        raise SystemExit("it/index.html asset paths must be relative to /it/")
+    for label, html in (("index.html", english), ("it/index.html", italian)):
         hero = re.search(r'<section class="hero".*?</section>', html, re.S)
         if not hero or "Contrada Pozzo Palombo" in hero.group(0):
             raise SystemExit(f"{label} hero still names Contrada Pozzo Palombo")
@@ -300,19 +369,19 @@ def main() -> None:
                 raise SystemExit(f"{label} title or description still uses a local place name")
             if "Puglia" not in match.group(1):
                 raise SystemExit(f"{label} title or description missing Puglia")
-    if "Latta 5 L" not in italian or "Prenota la latta" not in italian:
-        raise SystemExit("index.html missing the 5 L tin")
     if "5 L Tin" not in english or "Pre-order 5 L tin" not in english:
-        raise SystemExit("en/index.html missing the 5 L tin")
-    if "−41% · fino al 15 gennaio" not in italian or "Offerta di lancio fino al 15 gennaio 2027" not in italian:
-        raise SystemExit("index.html missing the tin launch offer")
+        raise SystemExit("index.html missing the 5 L tin")
+    if "Latta 5 L" not in italian or "Prenota la latta" not in italian:
+        raise SystemExit("it/index.html missing the 5 L tin")
     if "−41% · until 15 Jan" not in english or "Launch offer until 15 January 2027" not in english:
-        raise SystemExit("en/index.html missing the tin launch offer")
-    if '"price": "75"' not in italian or '"priceValidUntil": "2027-01-15"' not in italian:
-        raise SystemExit("index.html missing the tin offer price")
+        raise SystemExit("index.html missing the tin launch offer")
+    if "−41% · fino al 15 gennaio" not in italian or "Offerta di lancio fino al 15 gennaio 2027" not in italian:
+        raise SystemExit("it/index.html missing the tin launch offer")
     if '"price": "75"' not in english or '"priceValidUntil": "2027-01-15"' not in english:
-        raise SystemExit("en/index.html missing the tin offer price")
-    for label, html in (("index.html", italian), ("en/index.html", english)):
+        raise SystemExit("index.html missing the tin offer price")
+    if '"price": "75"' not in italian or '"priceValidUntil": "2027-01-15"' not in italian:
+        raise SystemExit("it/index.html missing the tin offer price")
+    for label, html in (("index.html", english), ("it/index.html", italian)):
         for banned in (
             "3 L",
             "€48",
@@ -325,19 +394,20 @@ def main() -> None:
             "hero-bottles",
             "Wikimedia Commons",
             "assets/photos/",
+            "https://donlucio.it/en/",
         ):
             if banned in html:
                 raise SystemExit(f"{label} still mentions {banned}")
         cards = re.findall(r'<article class="line-card shop-card" id="([^"]+)"', html)
         if cards != ["riserva", "selezione", "latta"]:
             raise SystemExit(f"{label} shop cards are {cards}")
-    if "Raccolto novembre 2026, già imbottigliato in vetro UVAG scuro." not in italian:
-        raise SystemExit("index.html missing the November 2026 harvest")
     if "November 2026 harvest, bottled in dark UVAG glass." not in english:
-        raise SystemExit("en/index.html missing the November 2026 harvest")
-    if "factNextLabel" in italian or "factNextLabel" in english:
+        raise SystemExit("index.html missing the November 2026 harvest")
+    if "Raccolto novembre 2026, già imbottigliato in vetro UVAG scuro." not in italian:
+        raise SystemExit("it/index.html missing the November 2026 harvest")
+    if "factNextLabel" in english or "factNextLabel" in italian:
         raise SystemExit("next-batch fact is still on the page")
-    for label, html in (("index.html", italian), ("en/index.html", english)):
+    for label, html in (("index.html", english), ("it/index.html", italian)):
         hero = re.search(r'<section class="hero".*?</section>', html, re.S)
         if not hero:
             raise SystemExit(f"{label} missing hero")
@@ -357,11 +427,16 @@ def main() -> None:
             for banned in ("€", "500 ml", "750 ml"):
                 if banned in meta:
                     raise SystemExit(f"{label} meta still mentions {banned}")
-    (ROOT / "index.html").write_text(italian, encoding="utf-8")
-    out = ROOT / "en"
-    out.mkdir(exist_ok=True)
-    (out / "index.html").write_text(english, encoding="utf-8")
-    print("wrote index.html and en/index.html")
+    if 'content="noindex"' not in EN_REDIRECT or "https://donlucio.it/" not in EN_REDIRECT:
+        raise SystemExit("en/index.html redirect is incomplete")
+    (ROOT / "index.html").write_text(english, encoding="utf-8")
+    italian_dir = ROOT / "it"
+    italian_dir.mkdir(exist_ok=True)
+    (italian_dir / "index.html").write_text(italian, encoding="utf-8")
+    english_dir = ROOT / "en"
+    english_dir.mkdir(exist_ok=True)
+    (english_dir / "index.html").write_text(EN_REDIRECT, encoding="utf-8")
+    print("wrote index.html, it/index.html, and en/index.html")
 
 
 if __name__ == "__main__":

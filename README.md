@@ -4,11 +4,11 @@ Sito della Tenuta Don Lucio, olio extravergine di Cisternino (Valle d'Itria). Du
 
 The previous teaser page has been replaced by a bilingual Italian / English brand site. Public pages are static HTML, CSS, and JavaScript. After editing `js/copy.json`, run `python3 tools/build_pages.py` so Italian and English stay in sync.
 
-`/` stays Italian for crawlers and for anyone whose browser languages include Italian. Other visitors are sent to `/en/` before the Italian page paints. Choosing IT or EN stores `donlucio_lang`, and `?lang=it` keeps the Italian page.
+`/` is English, including for crawlers and social previews. Visitors whose browser languages include Italian are sent to `/it/` before the English page paints, unless they chose English. Choosing EN or IT stores `donlucio_lang`, and `?lang=en` keeps the English page. Old `/en/` links redirect to `/`.
 
 ## What is in the repo
 
-- `index.html`, `en/index.html`, `css/site.css`, `js/site.js` — the public site
+- `index.html`, `it/index.html`, `en/index.html`, `css/site.css`, `js/site.js` — the public site
 - `js/copy.json` — Italian and English copy
 - `tools/build_pages.py` — writes both language pages from that copy
 - `llms.txt` — short factual summary for AI crawlers
@@ -24,7 +24,7 @@ The previous teaser page has been replaced by a bilingual Italian / English bran
 python3 -m http.server 4173
 ```
 
-Then open `http://127.0.0.1:4173` for Italian and `http://127.0.0.1:4173/en/` for English.
+Then open `http://127.0.0.1:4173` for English and `http://127.0.0.1:4173/it/` for Italian.
 
 After editing `js/copy.json`, rebuild both pages:
 

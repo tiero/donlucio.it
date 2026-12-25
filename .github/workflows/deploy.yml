@@ -54,6 +54,7 @@ jobs:
 
           required = [
               "index.html",
+              "it/index.html",
               "en/index.html",
               "llms.txt",
               "robots.txt",

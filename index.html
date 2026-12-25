@@ -3,10 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Tenuta Don Lucio | Olio extravergine, Cisternino</title>
+    <script id="lang-redirect">
+      (function () {
+        try {
+          if (/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|twitterbot|whatsapp|telegrambot|linkedinbot|applebot|gptbot|claudebot|perplexitybot/i.test(navigator.userAgent)) {
+            return;
+          }
+          var saved = null;
+          try {
+            saved = localStorage.getItem("donlucio_lang");
+          } catch (e) {}
+          if (saved === "it") return;
+          if (new URLSearchParams(window.location.search).get("lang") === "it") return;
+          var languages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+          for (var i = 0; i < languages.length; i++) {
+            if (/^it\b/i.test(languages[i] || "")) return;
+          }
+          var dest = new URL("en/", window.location.href);
+          dest.search = window.location.search;
+          dest.hash = window.location.hash;
+          window.location.replace(dest.href);
+        } catch (e) {}
+      })();
+    </script>
+    <title>Tenuta Don Lucio | Olio extravergine dalla Puglia</title>
     <meta
       name="description"
-      content="Olio extravergine dalla collina di Cisternino, raccolto a mano dall'albero a Contrada Pozzo Palombo. Pre-ordine su WhatsApp."
+      content="Olio extravergine dalla nostra collina in Puglia, raccolto a mano dall'albero a Cisternino. Pre-ordine su WhatsApp."
     />
     <link rel="canonical" href="https://donlucio.it/" />
     <link rel="alternate" hreflang="it" href="https://donlucio.it/" />
@@ -16,10 +39,10 @@
     <meta name="theme-color" content="#1B1814" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Tenuta Don Lucio" />
-    <meta property="og:title" content="Tenuta Don Lucio | Olio extravergine, Cisternino" />
+    <meta property="og:title" content="Tenuta Don Lucio | Olio extravergine dalla Puglia" />
     <meta
       property="og:description"
-      content="Olive raccolte a mano a Contrada Pozzo Palombo, per portare in tavola la Valle d'Itria. Pre-ordine su WhatsApp."
+      content="Olive raccolte a mano a Cisternino, in Puglia, per portare l'olio dritto in tavola. Pre-ordine su WhatsApp."
     />
     <meta property="og:url" content="https://donlucio.it/" />
     <meta property="og:image" content="https://donlucio.it/assets/products/hero-trio-tavola.jpg" />
@@ -29,10 +52,10 @@
     <meta property="og:locale" content="it_IT" />
     <meta property="og:locale:alternate" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Tenuta Don Lucio | Olio extravergine, Cisternino" />
+    <meta name="twitter:title" content="Tenuta Don Lucio | Olio extravergine dalla Puglia" />
     <meta
       name="twitter:description"
-      content="Olive raccolte a mano a Contrada Pozzo Palombo, per portare in tavola la Valle d'Itria. Pre-ordine su WhatsApp."
+      content="Olive raccolte a mano a Cisternino, in Puglia, per portare l'olio dritto in tavola. Pre-ordine su WhatsApp."
     />
     <meta name="twitter:image" content="https://donlucio.it/assets/products/hero-trio-tavola.jpg" />
     <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml" />
@@ -201,8 +224,8 @@
           />
         </picture>
         <div class="hero-copy">
-          <h1 data-i18n="heroTitle">Dalla nostra collina a Cisternino, dritto in tavola.</h1>
-          <p class="hero-lead" data-i18n="heroLead">Olive raccolte a mano direttamente dall'albero a Contrada Pozzo Palombo, per portare in tavola la Valle d'Itria — dalla Riserva a crudo all'olio di ogni giorno.</p>
+          <h1 data-i18n="heroTitle">Dalla nostra collina in Puglia, dritto in tavola.</h1>
+          <p class="hero-lead" data-i18n="heroLead">Olive raccolte a mano direttamente dall'albero a Cisternino, in Puglia — dalla Riserva a crudo all'olio di ogni giorno.</p>
           <a class="btn" href="#preordine" data-preorder data-i18n="heroCta">Prenota</a>
         </div>
       </section>

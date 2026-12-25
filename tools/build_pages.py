@@ -101,6 +101,7 @@ def apply_copy(html: str, lang: str) -> str:
 
 
 def english_page(html: str) -> str:
+    html = re.sub(r'\s*<script id="lang-redirect">.*?</script>', "", html, count=1, flags=re.S)
     html = html.replace('<html lang="it">', '<html lang="en">', 1)
     html = html.replace(
         'content="Riserva di Contrada e Selezione Valle d\'Itria sul muretto a secco, con burrata e la Valle d\'Itria"',
@@ -128,7 +129,7 @@ def english_page(html: str) -> str:
     )
     html = html.replace(
         '"description": "Olio extravergine di oliva certificato della Valle d\'Itria, con codice di tracciabilità del lotto in etichetta. Bottiglia da 750 ml in vetro scuro. Per la cucina di tutti i giorni."',
-        '"description": "Certified extra virgin olive oil from the Valle d\'Itria, with a traceable batch code on the label. 750 ml dark-glass bottle. For everyday cooking."',
+        '"description": "Certified extra virgin olive oil from Puglia, Italy, with a traceable batch code on the label. 750 ml dark-glass bottle. For everyday cooking."',
     )
     html = html.replace(
         '"description": "Selezione Valle d\'Itria in latta da 5 litri: zero luce, non si rompe in spedizione e il miglior prezzo al litro. Comoda per ricaricare la bottiglia di casa."',
@@ -264,10 +265,37 @@ def main() -> None:
     ):
         if phrase not in english.lower():
             raise SystemExit(f"en/index.html missing {phrase}")
-    if "Dalla nostra collina a Cisternino, dritto in tavola." not in italian:
+    if 'id="lang-redirect"' not in italian or "donlucio_lang" not in italian:
+        raise SystemExit("index.html missing the language redirect")
+    if 'id="lang-redirect"' in english or "navigator.languages" in english:
+        raise SystemExit("en/index.html must not redirect visitors away from English")
+    if "Dalla nostra collina in Puglia, dritto in tavola." not in italian:
         raise SystemExit("index.html missing the hillside hero headline")
-    if "From our hillside in Cisternino, straight to your table." not in english:
+    if "From our hillside in Puglia, straight to your table." not in english:
         raise SystemExit("en/index.html missing the hillside hero headline")
+    if "Olive raccolte a mano direttamente dall'albero a Cisternino, in Puglia" not in italian:
+        raise SystemExit("index.html missing the Puglia hero lead")
+    if "Hand-picked straight from the tree in Cisternino, Puglia, Italy" not in english:
+        raise SystemExit("en/index.html missing the Puglia hero lead")
+    if "Olio extravergine dalla Puglia" not in italian or "Puglia, Italy" not in english:
+        raise SystemExit("titles must anchor the site in Puglia")
+    for label, html in (("index.html", italian), ("en/index.html", english)):
+        hero = re.search(r'<section class="hero".*?</section>', html, re.S)
+        if not hero or "Contrada Pozzo Palombo" in hero.group(0):
+            raise SystemExit(f"{label} hero still names Contrada Pozzo Palombo")
+        for attr in (
+            r"<title>(.*?)</title>",
+            r'name="description"\s+content="(.*?)"',
+            r'property="og:title"\s+content="(.*?)"',
+            r'property="og:description"\s+content="(.*?)"',
+            r'name="twitter:title"\s+content="(.*?)"',
+            r'name="twitter:description"\s+content="(.*?)"',
+        ):
+            match = re.search(attr, html, re.S)
+            if not match or "Contrada Pozzo Palombo" in match.group(1) or "Valle d'Itria" in match.group(1):
+                raise SystemExit(f"{label} title or description still uses a local place name")
+            if "Puglia" not in match.group(1):
+                raise SystemExit(f"{label} title or description missing Puglia")
     if "Latta 5 L" not in italian or "Prenota la latta" not in italian:
         raise SystemExit("index.html missing the 5 L tin")
     if "5 L Tin" not in english or "Pre-order 5 L tin" not in english:

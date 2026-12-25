@@ -1,3 +1,11 @@
+document.querySelectorAll('.lang a[hreflang="it"], .lang a[hreflang="en"]').forEach((link) => {
+  link.addEventListener("click", () => {
+    try {
+      localStorage.setItem("donlucio_lang", link.getAttribute("hreflang"));
+    } catch {}
+  });
+});
+
 const header = document.querySelector(".site-header");
 const nav = document.querySelector(".nav");
 const menuToggle = document.querySelector(".menu-toggle");

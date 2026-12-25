@@ -4,6 +4,8 @@ Sito della Tenuta Don Lucio, olio extravergine di Cisternino (Valle d'Itria). Du
 
 The previous teaser page has been replaced by a bilingual Italian / English brand site. Public pages are static HTML, CSS, and JavaScript. After editing `js/copy.json`, run `python3 tools/build_pages.py` so Italian and English stay in sync.
 
+`/` stays Italian for crawlers and for anyone whose browser languages include Italian. Other visitors are sent to `/en/` before the Italian page paints. Choosing IT or EN stores `donlucio_lang`, and `?lang=it` keeps the Italian page.
+
 ## What is in the repo
 
 - `index.html`, `en/index.html`, `css/site.css`, `js/site.js` — the public site

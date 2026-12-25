@@ -148,6 +148,32 @@
               "price": "44",
               "availability": "https://schema.org/PreOrder"
             }
+          },
+          {
+            "@type": "Product",
+            "@id": "https://donlucio.it/#latta",
+            "url": "https://donlucio.it/",
+            "name": "Latta 3 L",
+            "description": "Selezione Valle d'Itria in latta da 3 L in banda stagnata opaca. Zero luce, non si rompe in spedizione e costa meno al litro. Comoda da travasare in bottiglia ogni giorno.",
+            "image": "https://donlucio.it/assets/products/latta-3l.jpg",
+            "brand": { "@id": "https://donlucio.it/#tenuta" },
+            "category": "Olio extravergine di oliva",
+            "countryOfOrigin": "IT",
+            "size": "3 L",
+            "offers": {
+              "@type": "Offer",
+              "url": "https://donlucio.it/#linee",
+              "priceCurrency": "EUR",
+              "price": "48",
+              "priceValidUntil": "2027-01-15",
+              "availability": "https://schema.org/PreOrder"
+            },
+            "additionalProperty": [
+              { "@type": "PropertyValue", "name": "Linea", "value": "Selezione Valle d'Itria" },
+              { "@type": "PropertyValue", "name": "Uso", "value": "Cucina di tutti i giorni" },
+              { "@type": "PropertyValue", "name": "Formato", "value": "3 L" },
+              { "@type": "PropertyValue", "name": "Contenitore", "value": "Banda stagnata opaca" }
+            ]
           }
         ]
       }
@@ -218,7 +244,7 @@
                 <span class="badge" data-i18n="riservaBadge">Edizione limitata</span>
               </div>
               <p class="shop-format" data-i18n="riservaFormat">500 ml</p>
-              <p class="shop-price"><span data-i18n="riservaPrice">€28</span> <span data-i18n="riservaUnit">€56/L</span></p>
+              <p class="shop-price"><span data-i18n="riservaPrice">€28</span> <span class="shop-unit" data-i18n="riservaUnit">€56/L</span></p>
               <p data-i18n="riservaBody">Un solo appezzamento a Cisternino, con olive raccolte a mano dall'albero, mai da terra, e senza pesticidi di sintesi. Raccolto novembre 2026, già imbottigliato in vetro UVAG scuro.</p>
               <button class="btn" type="button" data-preorder="riserva" data-i18n="orderCta">Prenota</button>
             </article>
@@ -226,7 +252,7 @@
               <img src="assets/products/selezione-750ml.jpg" alt="Bottiglia di Selezione Valle d'Itria da 750 ml in vetro scuro" data-i18n-alt="selezioneAlt" width="864" height="1152" />
               <h3 data-i18n="selezioneName">Selezione Valle d'Itria</h3>
               <p class="shop-format" data-i18n="selezioneFormat">750 ml</p>
-              <p class="shop-price"><span data-i18n="selezionePrice">€19</span> <span data-i18n="selezioneUnit">€25,33/L</span></p>
+              <p class="shop-price"><span data-i18n="selezionePrice">€19</span> <span class="shop-unit" data-i18n="selezioneUnit">€25,33/L</span></p>
               <p data-i18n="selezioneBody">Olio extravergine certificato della Valle d'Itria, con il codice di lotto in etichetta. Per la cucina di tutti i giorni.</p>
               <button class="btn" type="button" data-preorder="selezione" data-i18n="orderCta">Prenota</button>
             </article>
@@ -237,6 +263,18 @@
               <p class="shop-price"><span data-i18n="duoPrice">€44</span> <span class="badge" data-i18n="duoSave">−€3</span></p>
               <p data-i18n="duoBody">Una bottiglia di Riserva da 500 ml e una di Selezione da 750 ml.</p>
               <button class="btn" type="button" data-preorder="duo" data-i18n="duoCta">Prenota il Duo</button>
+            </article>
+            <article class="line-card shop-card" id="latta">
+              <img src="assets/products/latta-3l.jpg" alt="Latta da 3 L di Selezione Valle d'Itria in banda stagnata opaca" data-i18n-alt="lattaAlt" width="864" height="1152" />
+              <div class="card-title-row">
+                <h3 data-i18n="lattaName">Latta 3 L</h3>
+                <span class="badge badge-offer" data-i18n="lattaSave">−€28 · fino al 15 gennaio</span>
+              </div>
+              <p class="shop-format" data-i18n="lattaFormat">3 L</p>
+              <p class="shop-price"><span data-i18n="lattaPrice">€48</span> <span class="shop-unit" data-i18n="lattaUnit">€16/L</span></p>
+              <p class="shop-offer" data-i18n="lattaOffer">Offerta di lancio fino al 15 gennaio 2027</p>
+              <p data-i18n="lattaBody">La nostra Selezione Valle d'Itria in banda stagnata opaca: zero luce, non si rompe in spedizione e costa meno al litro. Comoda da travasare in bottiglia ogni giorno.</p>
+              <button class="btn" type="button" data-preorder="latta" data-i18n="lattaCta">Prenota la latta</button>
             </article>
           </div>
           <p class="ship-note" data-i18n="shipNote">Spediamo in Italia, UE e Regno Unito. Confermiamo disponibilità su WhatsApp o telefono, senza pagamento anticipato.</p>
@@ -368,6 +406,17 @@
                 <button type="button" data-qty="duo" data-step="1" data-i18n-aria="qtyMore" aria-label="Aggiungi una bottiglia">+</button>
               </div>
             </div>
+            <div class="qty-row">
+              <div>
+                <strong data-i18n="qtyLatta">Latta 3 L</strong>
+                <span>€48</span>
+              </div>
+              <div class="qty-controls">
+                <button type="button" data-qty="latta" data-step="-1" data-i18n-aria="qtyLessLatta" aria-label="Togli una latta">−</button>
+                <input id="qty-latta" name="latta" type="number" min="0" max="24" value="0" inputmode="numeric" data-i18n-aria="qtyLatta" aria-label="Latta 3 L" />
+                <button type="button" data-qty="latta" data-step="1" data-i18n-aria="qtyMoreLatta" aria-label="Aggiungi una latta">+</button>
+              </div>
+            </div>
           </div>
           <form id="preorder-form" novalidate>
             <label>
@@ -383,7 +432,7 @@
               <textarea id="order-notes" name="notes" rows="2"></textarea>
             </label>
             <p class="order-error" id="order-error" hidden></p>
-            <span hidden id="msg-items" data-i18n="orderNeedItems">Scegli almeno una bottiglia.</span>
+            <span hidden id="msg-items" data-i18n="orderNeedItems">Scegli almeno un prodotto.</span>
             <span hidden id="msg-details" data-i18n="orderNeedDetails">Servono il nome e la città con il paese.</span>
           </form>
         </div>

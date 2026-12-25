@@ -441,38 +441,8 @@ a {
   background: var(--chianche-deep);
 }
 
-.shop-card#duo {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  grid-template-rows: auto auto auto auto auto 1fr;
-  align-items: center;
-  padding: 0;
-}
-
 .shop-card#duo img {
-  grid-column: 1;
-  grid-row: 1 / -1;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center;
-}
-
-.shop-card#duo > :not(img) {
-  grid-column: 2;
-}
-
-.shop-card#duo h3 {
-  margin-top: 1.4rem;
-}
-
-.shop-card#duo .btn {
-  margin-bottom: 1.4rem;
-  align-self: start;
-  justify-self: start;
+  object-position: 50% 42%;
 }
 
 .shop-card.line-card h3,
@@ -487,6 +457,7 @@ a {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.7rem;
   margin-top: 0.85rem;
   margin-bottom: 0.55rem;
@@ -503,6 +474,11 @@ a {
   text-transform: uppercase;
   color: var(--olive);
   border-bottom: 1px solid var(--gold);
+}
+
+.badge-offer {
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .shop-price .badge {
@@ -524,9 +500,16 @@ a {
   font-size: 1.15rem;
 }
 
-.shop-price span:last-child:not(.badge) {
+.shop-price .shop-unit {
   color: var(--ink-soft);
   font-size: 0.92rem;
+}
+
+.shop-offer {
+  margin-top: -0.15rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
 }
 
 .shop-card .btn {
@@ -886,8 +869,7 @@ a {
   .split,
   .split.reverse,
   .line-grid,
-  .shop-grid,
-  .shop-card#duo {
+  .shop-grid {
     grid-template-columns: 1fr;
   }
 
@@ -945,31 +927,6 @@ a {
   .hero h1 {
     max-width: 16ch;
     font-size: clamp(2.4rem, 4.6vw, 3.8rem);
-  }
-}
-
-@media (max-width: 900px) {
-  .shop-card#duo {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 0 0 1.3rem;
-  }
-
-  .shop-card#duo img {
-    grid-column: auto;
-    grid-row: auto;
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 4 / 3;
-  }
-
-  .shop-card#duo h3 {
-    margin-top: 0.85rem;
-  }
-
-  .shop-card#duo .btn {
-    margin-bottom: 0;
   }
 }
 

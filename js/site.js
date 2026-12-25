@@ -12,11 +12,12 @@ const webviewNote = document.querySelector("#order-webview-note");
 const WHATSAPP_PHONE = "393476203127";
 const IN_APP_WEBVIEW = /Twitter|FBAN|FBAV|Instagram|TikTok|LinkedInApp|Line\//i.test(navigator.userAgent);
 
-const prices = { riserva: 28, selezione: 19, duo: 44 };
+const prices = { riserva: 28, selezione: 19, duo: 44, latta: 48 };
 const qtyInputs = {
   riserva: document.querySelector("#qty-riserva"),
   selezione: document.querySelector("#qty-selezione"),
   duo: document.querySelector("#qty-duo"),
+  latta: document.querySelector("#qty-latta"),
 };
 
 let lastFocus = null;
@@ -68,6 +69,7 @@ function quantities() {
     riserva: clampQty(qtyInputs.riserva?.value),
     selezione: clampQty(qtyInputs.selezione?.value),
     duo: clampQty(qtyInputs.duo?.value),
+    latta: clampQty(qtyInputs.latta?.value),
   };
 }
 
@@ -77,7 +79,7 @@ function formatEuro(amount) {
 
 function updateTotal() {
   const qty = quantities();
-  const total = qty.riserva * prices.riserva + qty.selezione * prices.selezione + qty.duo * prices.duo;
+  const total = qty.riserva * prices.riserva + qty.selezione * prices.selezione + qty.duo * prices.duo + qty.latta * prices.latta;
   if (orderTotal) orderTotal.textContent = formatEuro(total);
   return total;
 }
@@ -95,6 +97,7 @@ function orderSummary() {
     if (qty.riserva) lines.push(`Riserva di Contrada 500 ml × ${qty.riserva} — €${qty.riserva * prices.riserva}`);
     if (qty.selezione) lines.push(`Selezione Valle d'Itria 750 ml × ${qty.selezione} — €${qty.selezione * prices.selezione}`);
     if (qty.duo) lines.push(`Il Duo × ${qty.duo} — €${qty.duo * prices.duo}`);
+    if (qty.latta) lines.push(`3 L Tin × ${qty.latta} — €${qty.latta * prices.latta}`);
     lines.push(`Total: €${total}`);
     lines.push(`Name: ${name}`);
     lines.push(`City and country: ${place}`);
@@ -104,6 +107,7 @@ function orderSummary() {
     if (qty.riserva) lines.push(`Riserva di Contrada 500 ml × ${qty.riserva} — €${qty.riserva * prices.riserva}`);
     if (qty.selezione) lines.push(`Selezione Valle d'Itria 750 ml × ${qty.selezione} — €${qty.selezione * prices.selezione}`);
     if (qty.duo) lines.push(`Il Duo × ${qty.duo} — €${qty.duo * prices.duo}`);
+    if (qty.latta) lines.push(`Latta 3 L × ${qty.latta} — €${qty.latta * prices.latta}`);
     lines.push(`Totale: €${total}`);
     lines.push(`Nome: ${name}`);
     lines.push(`Città e paese: ${place}`);
@@ -141,7 +145,7 @@ function showError(message) {
 
 function validateOrder() {
   const qty = quantities();
-  if (!qty.riserva && !qty.selezione && !qty.duo) {
+  if (!qty.riserva && !qty.selezione && !qty.duo && !qty.latta) {
     showError(document.querySelector("#msg-items")?.textContent || "");
     document.querySelector("#preorder-form")?.scrollIntoView({ block: "nearest" });
     return false;
@@ -273,7 +277,7 @@ function orderReady() {
   const qty = quantities();
   const name = document.querySelector("#order-name")?.value.trim();
   const place = document.querySelector("#order-place")?.value.trim();
-  return Boolean((qty.riserva || qty.selezione || qty.duo) && name && place);
+  return Boolean((qty.riserva || qty.selezione || qty.duo || qty.latta) && name && place);
 }
 
 ["#order-name", "#order-place", "#order-notes"].forEach((selector) => {

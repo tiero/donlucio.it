@@ -121,6 +121,7 @@ def english_page(html: str) -> str:
     html = html.replace('"url": "https://donlucio.it/",\n            "name": "Riserva di Contrada"', '"url": "https://donlucio.it/en/",\n            "name": "Riserva di Contrada"')
     html = html.replace('"url": "https://donlucio.it/",\n            "name": "Selezione Valle d\'Itria"', '"url": "https://donlucio.it/en/",\n            "name": "Selezione Valle d\'Itria"')
     html = html.replace('"url": "https://donlucio.it/",\n            "name": "Il Duo"', '"url": "https://donlucio.it/en/",\n            "name": "Il Duo"')
+    html = html.replace('"url": "https://donlucio.it/",\n            "name": "Latta 3 L"', '"url": "https://donlucio.it/en/",\n            "name": "3 L Tin"')
     html = html.replace('"url": "https://donlucio.it/#linee"', '"url": "https://donlucio.it/en/#linee"')
     html = html.replace(
         '"description": "Olio di un solo appezzamento a Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina e Leccino raccolte a mano direttamente dall\'albero, mai da terra. Uliveto coltivato in modo naturale, senza pesticidi di sintesi. Raccolto novembre 2026, già imbottigliato in vetro UVAG scuro. Bottiglia da 500 ml. Si usa a crudo."',
@@ -134,6 +135,12 @@ def english_page(html: str) -> str:
         '"description": "Una bottiglia di Riserva di Contrada da 500 ml e una di Selezione Valle d\'Itria da 750 ml."',
         '"description": "One 500 ml bottle of Riserva di Contrada and one 750 ml bottle of Selezione Valle d\'Itria."',
     )
+    html = html.replace(
+        '"description": "Selezione Valle d\'Itria in latta da 3 L in banda stagnata opaca. Zero luce, non si rompe in spedizione e costa meno al litro. Comoda da travasare in bottiglia ogni giorno."',
+        '"description": "Selezione Valle d\'Itria in a 3 L matte tinplate can. Lightproof, unbreakable in transit, and lower cost per litre. Easy to pour into a kitchen bottle each day."',
+    )
+    html = html.replace('"name": "Contenitore"', '"name": "Container"')
+    html = html.replace('"value": "Banda stagnata opaca"', '"value": "Matte tinplate"')
     html = html.replace('"name": "Formato"', '"name": "Size"')
     html = html.replace('"category": "Olio extravergine di oliva"', '"category": "Extra virgin olive oil"')
     html = html.replace('"name": "Linea"', '"name": "Line"')
@@ -206,9 +213,6 @@ def assert_clean(html: str, label: str) -> None:
         "organic",
         "biodinamico",
         "biodynamic",
-        "2027",
-        "january",
-        "gennaio",
         "prossimo lotto",
         "next batch",
     ):
@@ -224,7 +228,13 @@ def assert_clean(html: str, label: str) -> None:
         "€28",
         "€19",
         "€44",
+        "€48",
+        "€16/L",
+        "−€28",
+        "2027-01-15",
         "duo-tavola.jpg",
+        "latta-3l.jpg",
+        "qty-latta",
         "api.whatsapp.com/send?phone=393476203127",
         "maps.app.goo.gl/V1RwNQotBxVMccs56",
         "UVAG",
@@ -261,6 +271,18 @@ def main() -> None:
         raise SystemExit("index.html missing the hillside hero headline")
     if "From our hillside in Cisternino, straight to your table." not in english:
         raise SystemExit("en/index.html missing the hillside hero headline")
+    if "Latta 3 L" not in italian or "Prenota la latta" not in italian:
+        raise SystemExit("index.html missing the 3 L tin")
+    if "3 L Tin" not in english or "Pre-order 3 L tin" not in english:
+        raise SystemExit("en/index.html missing the 3 L tin")
+    if "−€28 · fino al 15 gennaio" not in italian or "Offerta di lancio fino al 15 gennaio 2027" not in italian:
+        raise SystemExit("index.html missing the tin launch offer")
+    if "−€28 · until 15 Jan" not in english or "Launch offer until 15 January 2027" not in english:
+        raise SystemExit("en/index.html missing the tin launch offer")
+    if '"price": "48"' not in italian or '"priceValidUntil": "2027-01-15"' not in italian:
+        raise SystemExit("index.html missing the tin offer price")
+    if '"price": "48"' not in english or '"priceValidUntil": "2027-01-15"' not in english:
+        raise SystemExit("en/index.html missing the tin offer price")
     if "Raccolto novembre 2026, già imbottigliato in vetro UVAG scuro." not in italian:
         raise SystemExit("index.html missing the November 2026 harvest")
     if "November 2026 harvest, bottled in dark UVAG glass." not in english:

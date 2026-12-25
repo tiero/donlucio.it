@@ -8,15 +8,15 @@ The previous teaser page has been replaced by a bilingual Italian / English bran
 
 ## What is in the repo
 
-- `index.html`, `it/index.html`, `en/index.html`, `css/site.css`, `js/site.js` — the public site
-- `js/copy.json` — Italian and English copy
-- `tools/build_pages.py` — writes both language pages from that copy
-- `llms.txt` — short factual summary for AI crawlers
-- `brand/logo/` — evolved SVG logo for the website and bottle labels
-- `tenuta-don-lucio-logo.png` — original raster logo, preserved
-- `icon-fb.png`, `icon-ig.png` — original social icons
-- `assets/products/` — product, hero, and estate photographs
-- `CNAME` — custom domain `donlucio.it`
+- `index.html`, `it/index.html`, `en/index.html`, `css/site.css`, `js/site.js`: the public site
+- `js/copy.json`: Italian and English copy
+- `tools/build_pages.py`: writes both language pages from that copy
+- `llms.txt`: short factual summary for AI crawlers
+- `brand/logo/`: evolved SVG logo for the website and bottle labels
+- `tenuta-don-lucio-logo.png`: original raster logo, preserved
+- `icon-fb.png`, `icon-ig.png`: original social icons
+- `assets/products/`: product, hero, and estate photographs
+- `CNAME`: custom domain `donlucio.it`
 
 ## Preview locally
 
@@ -76,9 +76,9 @@ No public email address was confirmed. When one exists, add it to the contact li
 
 The house sells two oils by pre-order. Payment is not taken on the site. Availability and shipping are confirmed on WhatsApp or by phone.
 
-- **Riserva di Contrada** — 500 ml, €28. Oil from one family parcel at Contrada Pozzo Palombo, Cisternino: Ogliarola, Cellina, and Leccino. The grove is tended naturally, without synthetic pesticides. Olives are picked by hand from the tree, never from the ground. Latest harvest: **November 2026**, bottled in dark UVAG glass. Used raw at the table.
-- **Selezione Valle d'Itria** — 750 ml, €19. Certified extra virgin olive oil from the Valle d'Itria, with a traceable batch code on the label. For everyday cooking.
-- **Bag-in-Box 5 L** — 5 L, €69 until 15 January 2027. Selezione Valle d'Itria in a natural kraft Bag-in-Box, €13.80 per litre.
+- **Riserva di Contrada**, 500 ml, €28. Oil from one family parcel at Contrada Pozzo Palombo, Cisternino: Ogliarola, Cellina, and Leccino. The grove is tended naturally, without synthetic pesticides. Olives are picked by hand from the tree, never from the ground. Latest harvest: **November 2026**, bottled in dark UVAG glass. Used raw at the table.
+- **Selezione Valle d'Itria**, 750 ml, €19. Certified extra virgin olive oil from the Valle d'Itria, with a traceable batch code on the label. For everyday cooking.
+- **Bag-in-Box 5 L**, 5 L, €69 until 15 January 2027. Selezione Valle d'Itria in a natural kraft Bag-in-Box, €13.80 per litre.
 
 Product photographs are in `assets/products/`.
 

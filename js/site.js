@@ -116,18 +116,18 @@ function orderSummary() {
 
   if (isEnglish()) {
     lines.push("Pre-order for Tenuta Don Lucio");
-    if (qty.riserva) lines.push(`Riserva di Contrada 500 ml × ${qty.riserva} — €${qty.riserva * prices.riserva}`);
-    if (qty.selezione) lines.push(`Selezione Valle d'Itria 750 ml × ${qty.selezione} — €${qty.selezione * prices.selezione}`);
-    if (qty.latta) lines.push(`Bag-in-Box 5 L × ${qty.latta} — €${qty.latta * prices.latta}`);
+    if (qty.riserva) lines.push(`Riserva di Contrada 500 ml × ${qty.riserva} · €${qty.riserva * prices.riserva}`);
+    if (qty.selezione) lines.push(`Selezione Valle d'Itria 750 ml × ${qty.selezione} · €${qty.selezione * prices.selezione}`);
+    if (qty.latta) lines.push(`Bag-in-Box 5 L × ${qty.latta} · €${qty.latta * prices.latta}`);
     lines.push(`Total: €${total}`);
     lines.push(`Name: ${name}`);
     lines.push(`City and country: ${place}`);
     if (notes) lines.push(`Notes: ${notes}`);
   } else {
     lines.push("Pre-ordine Tenuta Don Lucio");
-    if (qty.riserva) lines.push(`Riserva di Contrada 500 ml × ${qty.riserva} — €${qty.riserva * prices.riserva}`);
-    if (qty.selezione) lines.push(`Selezione Valle d'Itria 750 ml × ${qty.selezione} — €${qty.selezione * prices.selezione}`);
-    if (qty.latta) lines.push(`Bag-in-Box 5 L × ${qty.latta} — €${qty.latta * prices.latta}`);
+    if (qty.riserva) lines.push(`Riserva di Contrada 500 ml × ${qty.riserva} · €${qty.riserva * prices.riserva}`);
+    if (qty.selezione) lines.push(`Selezione Valle d'Itria 750 ml × ${qty.selezione} · €${qty.selezione * prices.selezione}`);
+    if (qty.latta) lines.push(`Bag-in-Box 5 L × ${qty.latta} · €${qty.latta * prices.latta}`);
     lines.push(`Totale: €${total}`);
     lines.push(`Nome: ${name}`);
     lines.push(`Città e paese: ${place}`);

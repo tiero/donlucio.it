@@ -103,8 +103,8 @@ def apply_copy(html: str, lang: str) -> str:
 def english_page(html: str) -> str:
     html = html.replace('<html lang="it">', '<html lang="en">', 1)
     html = html.replace(
-        'content="Riserva di Contrada e Selezione Valle d\'Itria sulla tavola"',
-        'content="Riserva di Contrada and Selezione Valle d\'Itria on the table"',
+        'content="Riserva di Contrada, Selezione Valle d\'Itria e Latta 5 L sul muretto a secco, con la Valle d\'Itria"',
+        'content="Riserva di Contrada, Selezione Valle d\'Itria and the 5 L tin on a dry-stone wall, with the Valle d\'Itria"',
     )
     html = html.replace(
         '<link rel="canonical" href="https://donlucio.it/" />',
@@ -225,7 +225,7 @@ def assert_clean(html: str, label: str) -> None:
         "€15/L",
         "−41%",
         "2027-01-15",
-        "duo-tavola.jpg",
+        "hero-trio-tavola.jpg",
         "latta-5l.jpg",
         "qty-latta",
         "api.whatsapp.com/send?phone=393476203127",
@@ -277,7 +277,7 @@ def main() -> None:
     if '"price": "75"' not in english or '"priceValidUntil": "2027-01-15"' not in english:
         raise SystemExit("en/index.html missing the tin offer price")
     for label, html in (("index.html", italian), ("en/index.html", english)):
-        for banned in ("3 L", "€48", "latta-3l", "Il Duo", "€44", "qty-duo"):
+        for banned in ("3 L", "€48", "latta-3l", "Il Duo", "€44", "qty-duo", "duo-tavola.jpg"):
             if banned in html:
                 raise SystemExit(f"{label} still mentions {banned}")
         cards = re.findall(r'<article class="line-card shop-card" id="([^"]+)"', html)

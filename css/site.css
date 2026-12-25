@@ -202,8 +202,8 @@ a {
   min-height: min(100svh, 46rem);
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
-  align-items: end;
+  grid-template-columns: minmax(0, 0.82fr) minmax(360px, 1.18fr);
+  align-items: center;
   gap: 1.5rem;
   color: var(--chianche);
   overflow: hidden;
@@ -248,15 +248,17 @@ a {
   z-index: 1;
   margin: 0;
   overflow: hidden;
+  aspect-ratio: 16 / 9;
   background: rgba(18, 16, 13, 0.28);
   box-shadow: var(--shadow);
 }
 
 .hero-bottles img {
   width: 100%;
-  height: min(62svh, 520px);
+  height: 100%;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  object-position: 50% 55%;
+  object-position: center;
 }
 
 .btn {
@@ -925,11 +927,17 @@ a {
     font-size: clamp(2.2rem, 10vw, 3rem);
   }
 
+  .hero-bottles,
   .hero-bottles img {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
     max-height: none;
+  }
+
+  .hero-bottles img {
+    object-fit: cover;
+    object-position: center;
   }
 
   .brand-mark {
@@ -943,10 +951,6 @@ a {
 }
 
 @media (max-height: 980px) and (min-width: 901px) {
-  .hero-bottles img {
-    height: min(58svh, 460px);
-  }
-
   .hero h1 {
     max-width: 16ch;
     font-size: clamp(2.4rem, 4.6vw, 3.8rem);

@@ -422,7 +422,7 @@ a {
 }
 
 .shop-grid {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .shop-card.line-card {
@@ -441,10 +441,6 @@ a {
   background: var(--chianche-deep);
 }
 
-.shop-card#duo img {
-  object-position: 50% 42%;
-}
-
 .shop-card.line-card h3,
 .shop-card p,
 .shop-card .btn,
@@ -458,7 +454,7 @@ a {
   align-items: baseline;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.7rem;
+  gap: 0.45rem 0.55rem;
   margin-top: 0.85rem;
   margin-bottom: 0.55rem;
 }
@@ -469,8 +465,8 @@ a {
 
 .badge {
   flex: none;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--olive);
   border-bottom: 1px solid var(--gold);
@@ -539,10 +535,37 @@ a {
 .shop-card.line-card h3 {
   margin-left: 1.15rem;
   margin-right: 1.15rem;
+  font-size: clamp(1.45rem, 1.7vw, 1.75rem);
 }
 
 .shop-card .card-title-row h3 {
   margin: 0;
+}
+
+@media (min-width: 901px) and (max-width: 1199px) {
+  .shop-card.line-card h3,
+  .shop-card p,
+  .shop-card .btn,
+  .shop-card .card-title-row {
+    margin-left: 0.9rem;
+    margin-right: 0.9rem;
+  }
+
+  .shop-card.line-card h3 {
+    font-size: 1.38rem;
+  }
+
+  .shop-card .badge {
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1099px) {
+  .shop-grid .shop-card > h3,
+  .shop-grid .card-title-row {
+    min-height: 4.15rem;
+  }
 }
 
 .line-card p:last-child {

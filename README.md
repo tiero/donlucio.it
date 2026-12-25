@@ -79,7 +79,6 @@ The house sells two oils by pre-order. Payment is not taken on the site. Availab
 - **Riserva di Contrada** — 500 ml, €28. Oil from one family parcel at Contrada Pozzo Palombo, Cisternino: Ogliarola, Cellina, and Leccino. The grove is tended naturally, without synthetic pesticides. Olives are picked by hand from the tree, never from the ground. Latest harvest: **November 2026**, bottled in dark UVAG glass. Used raw at the table.
 - **Selezione Valle d'Itria** — 750 ml, €19. Certified extra virgin olive oil from the Valle d'Itria, with a traceable batch code on the label. For everyday cooking.
 - **Latta 5 L** — 5 L, €75 until 15 January 2027. Selezione Valle d'Itria in a tin, €15 per litre.
-- **Il Duo** — both bottles, €44.
 
 Product photographs are in `assets/products/`.
 

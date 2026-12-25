@@ -120,7 +120,6 @@ def english_page(html: str) -> str:
     html = re.sub(r'(<meta property="og:locale:alternate" content=")[^"]+(")', r"\1it_IT\2", html, count=1)
     html = html.replace('"url": "https://donlucio.it/",\n            "name": "Riserva di Contrada"', '"url": "https://donlucio.it/en/",\n            "name": "Riserva di Contrada"')
     html = html.replace('"url": "https://donlucio.it/",\n            "name": "Selezione Valle d\'Itria"', '"url": "https://donlucio.it/en/",\n            "name": "Selezione Valle d\'Itria"')
-    html = html.replace('"url": "https://donlucio.it/",\n            "name": "Il Duo"', '"url": "https://donlucio.it/en/",\n            "name": "Il Duo"')
     html = html.replace('"url": "https://donlucio.it/",\n            "name": "Latta 5 L"', '"url": "https://donlucio.it/en/",\n            "name": "5 L Tin"')
     html = html.replace('"url": "https://donlucio.it/#linee"', '"url": "https://donlucio.it/en/#linee"')
     html = html.replace(
@@ -130,10 +129,6 @@ def english_page(html: str) -> str:
     html = html.replace(
         '"description": "Olio extravergine di oliva certificato della Valle d\'Itria, con codice di tracciabilità del lotto in etichetta. Bottiglia da 750 ml in vetro scuro. Per la cucina di tutti i giorni."',
         '"description": "Certified extra virgin olive oil from the Valle d\'Itria, with a traceable batch code on the label. 750 ml dark-glass bottle. For everyday cooking."',
-    )
-    html = html.replace(
-        '"description": "Una bottiglia di Riserva di Contrada da 500 ml e una di Selezione Valle d\'Itria da 750 ml."',
-        '"description": "One 500 ml bottle of Riserva di Contrada and one 750 ml bottle of Selezione Valle d\'Itria."',
     )
     html = html.replace(
         '"description": "Selezione Valle d\'Itria in latta da 5 litri: zero luce, non si rompe in spedizione e il miglior prezzo al litro. Comoda per ricaricare la bottiglia di casa."',
@@ -224,10 +219,8 @@ def assert_clean(html: str, label: str) -> None:
         "Leccino",
         "Riserva di Contrada",
         "Selezione Valle d'Itria",
-        "Il Duo",
         "€28",
         "€19",
-        "€44",
         "€75",
         "€15/L",
         "−41%",
@@ -284,9 +277,12 @@ def main() -> None:
     if '"price": "75"' not in english or '"priceValidUntil": "2027-01-15"' not in english:
         raise SystemExit("en/index.html missing the tin offer price")
     for label, html in (("index.html", italian), ("en/index.html", english)):
-        for banned in ("3 L", "€48", "latta-3l"):
+        for banned in ("3 L", "€48", "latta-3l", "Il Duo", "€44", "qty-duo"):
             if banned in html:
                 raise SystemExit(f"{label} still mentions {banned}")
+        cards = re.findall(r'<article class="line-card shop-card" id="([^"]+)"', html)
+        if cards != ["riserva", "selezione", "latta"]:
+            raise SystemExit(f"{label} shop cards are {cards}")
     if "Raccolto novembre 2026, già imbottigliato in vetro UVAG scuro." not in italian:
         raise SystemExit("index.html missing the November 2026 harvest")
     if "November 2026 harvest, bottled in dark UVAG glass." not in english:

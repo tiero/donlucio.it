@@ -550,6 +550,24 @@ a {
   align-self: start;
 }
 
+.shop-more {
+  display: inline-block;
+  margin: 0.7rem 1.15rem 0;
+  color: var(--olive);
+  font-size: 0.92rem;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.story-more {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--olive);
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .section p.ship-note {
   margin: 1.75rem 0 0;
   max-width: none;

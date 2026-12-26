@@ -194,10 +194,8 @@ def italian_page(html: str) -> str:
     )
     html = re.sub(r'(<meta property="og:locale" content=")[^"]+(")', r"\1it_IT\2", html, count=1)
     html = re.sub(r'(<meta property="og:locale:alternate" content=")[^"]+(")', r"\1en_GB\2", html, count=1)
-    html = html.replace('"url": "https://donlucio.it/",\n            "name": "Riserva di Contrada"', '"url": "https://donlucio.it/it/",\n            "name": "Riserva di Contrada"')
-    html = html.replace('"url": "https://donlucio.it/",\n            "name": "Selezione Valle d\'Itria"', '"url": "https://donlucio.it/it/",\n            "name": "Selezione Valle d\'Itria"')
-    html = html.replace('"url": "https://donlucio.it/",\n            "name": "Bag-in-Box 5 L"', '"url": "https://donlucio.it/it/",\n            "name": "Bag-in-Box 5 L"')
-    html = html.replace('"url": "https://donlucio.it/#linee"', '"url": "https://donlucio.it/it/#linee"')
+    html = html.replace('"url": "https://donlucio.it/riserva/"', '"url": "https://donlucio.it/it/riserva/"')
+    html = html.replace('"url": "https://donlucio.it/selezione/"', '"url": "https://donlucio.it/it/selezione/"')
     html = html.replace(
         '"description": "Oil from one family parcel in Cisternino, Itria Valley (Puglia), at Contrada Pozzo Palombo. Ogliarola, Cellina and Leccino picked by hand straight from the tree, never from the ground. Grove tended naturally, without synthetic pesticides. November 2026 harvest, bottled in dark UVAG glass. 500 ml bottle. Used raw at the table."',
         '"description": "Olio di un solo appezzamento a Contrada Pozzo Palombo, Cisternino. Ogliarola, Cellina e Leccino raccolte a mano direttamente dall\'albero, mai da terra. Uliveto coltivato in modo naturale, senza pesticidi di sintesi. Raccolto novembre 2026, già imbottigliato in vetro UVAG scuro. Bottiglia da 500 ml. Si usa a crudo."',
@@ -378,6 +376,16 @@ def main() -> None:
                 raise SystemExit(f"{label} title or description still uses a local place name")
             if "Puglia" not in match.group(1):
                 raise SystemExit(f"{label} title or description missing Puglia")
+    if 'href="riserva/"' not in english or english.count('data-i18n="learnMore"') != 3:
+        raise SystemExit("index.html missing Learn more links to the landing pages")
+    if 'href="selezione/"' not in english or 'data-i18n="exploreRiserva"' not in english:
+        raise SystemExit("index.html missing the Riserva story link")
+    if "Learn more" not in english or "Explore the Riserva story" not in english:
+        raise SystemExit("index.html missing English landing-page link copy")
+    if 'href="riserva/"' not in italian or 'href="selezione/"' not in italian:
+        raise SystemExit("it/index.html missing landing-page links")
+    if "Scopri di più" not in italian or "Scopri la Riserva" not in italian:
+        raise SystemExit("it/index.html missing Italian landing-page link copy")
     if "Bag-in-Box 5 L" not in english or "Pre-order 5 L box" not in english:
         raise SystemExit("index.html missing the 5 L Bag-in-Box")
     if "Bag-in-Box 5 L" not in italian or "Prenota il Bag-in-Box" not in italian:

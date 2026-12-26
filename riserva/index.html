@@ -55,6 +55,8 @@
     <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
     <link rel="preload" as="image" href="../assets/riserva/poster-1.jpg" />
+    <link rel="preload" as="image" href="../assets/riserva/frames-m/001.webp" media="(max-width: 820px), (orientation: portrait)" />
+    <link rel="preload" as="image" href="../assets/riserva/frames-d/001.webp" media="(min-width: 821px) and (orientation: landscape)" />
     <link rel="stylesheet" href="../css/site.css" />
     <link rel="stylesheet" href="../css/riserva.css" />
     <script type="application/ld+json">
@@ -123,6 +125,7 @@
         <div class="film-stage">
           <img class="film-poster" src="../assets/riserva/poster-1.jpg" alt="A hand picking olives from the tree in the grove at Cisternino" width="1280" height="720" />
           <canvas class="film-canvas" aria-hidden="true"></canvas>
+          <div class="film-scrim" aria-hidden="true"></div>
           <div class="film-copy">
         <article class="scene" data-scene="1">
           <p class="scene-kicker">Riserva di Contrada</p>
@@ -146,7 +149,7 @@
           
         </article>
           </div>
-          <div class="film-shop" data-lenis-prevent>
+          <div class="film-shop">
 
           <div class="shop-panel" id="shop">
             <h2>Riserva di Contrada</h2>
@@ -397,7 +400,6 @@
       </div>
     </div>
 
-    <script src="../js/lenis.min.js"></script>
     <script src="../js/scrub.js"></script>
     <script src="../js/site.js"></script>
     <script src="../js/riserva.js"></script>

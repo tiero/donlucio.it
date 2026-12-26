@@ -18,4 +18,22 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://donlucio.it/it/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://donlucio.it/" />
   </url>
+  <url>
+    <loc>https://donlucio.it/riserva/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://donlucio.it/riserva/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://donlucio.it/it/riserva/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://donlucio.it/riserva/" />
+  </url>
+  <url>
+    <loc>https://donlucio.it/it/riserva/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://donlucio.it/riserva/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://donlucio.it/it/riserva/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://donlucio.it/riserva/" />
+  </url>
 </urlset>

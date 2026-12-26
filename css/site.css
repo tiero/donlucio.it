@@ -1144,6 +1144,32 @@ a {
   }
 }
 
+@media (min-width: 1200px) {
+  .hero {
+    min-height: 0;
+    max-height: none;
+    height: min(56.25vw, 100svh);
+  }
+
+  .hero-media img {
+    object-fit: cover;
+    object-position: center center;
+  }
+}
+
+@media (min-width: 1200px) and (min-aspect-ratio: 16 / 9) {
+  .hero {
+    height: 100svh;
+    min-height: 100svh;
+    background: #0e0b08;
+  }
+
+  .hero-media img {
+    object-fit: contain;
+    object-position: center center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

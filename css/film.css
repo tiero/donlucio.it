@@ -259,8 +259,41 @@ html.film-page body {
   background: var(--earth);
 }
 
-.film-page .site-footer {
+.film-page #contatti.section {
   background: var(--paper);
+  color: var(--ink);
+}
+
+.film-page #contatti h2,
+.film-page #contatti .contact-list span:nth-child(2),
+.film-page #contatti .contact-list a {
+  color: var(--ink);
+}
+
+.film-page #contatti .contact-list span:first-child {
+  color: var(--olive);
+}
+
+.film-page #contatti .trade-line,
+.film-page #contatti .section p {
+  color: var(--ink-soft);
+}
+
+.film-page #campo .shop-cross {
+  color: rgba(243, 238, 228, 0.86);
+}
+
+.film-page #campo .shop-cross a {
+  color: var(--gold-bright);
+}
+
+.film-page .site-footer {
+  background: var(--ink);
+  color: rgba(243, 238, 228, 0.88);
+}
+
+.film-page .site-footer a {
+  color: #f6f2ea;
 }
 
 @media (max-width: 900px) {

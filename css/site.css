@@ -83,6 +83,18 @@ a {
   top: 1rem;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .site-header {
   position: fixed;
   inset: 0 0 auto;
@@ -568,6 +580,10 @@ a {
   text-underline-offset: 0.18em;
 }
 
+.band .story-more {
+  color: var(--gold-bright);
+}
+
 .section p.ship-note {
   margin: 1.75rem 0 0;
   max-width: none;
@@ -676,8 +692,12 @@ a {
 
 .site-footer {
   background: var(--ink);
-  color: rgba(243, 238, 228, 0.82);
+  color: rgba(243, 238, 228, 0.88);
   padding: 2.2rem 0 1.6rem;
+}
+
+.site-footer a {
+  color: #f6f2ea;
 }
 
 .footer-inner {

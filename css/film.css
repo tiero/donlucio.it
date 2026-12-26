@@ -212,9 +212,12 @@ html.film-page body {
   gap: 0.8rem;
 }
 
-.film-page .film-shop .shop-card img {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+.film-page .film-shop .shop-card img,
+.film-page .film-shop-static .shop-card img {
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  object-position: center center;
+  background: #efe6d6;
 }
 
 @media (min-width: 821px) and (orientation: landscape) {
@@ -228,9 +231,62 @@ html.film-page body {
   }
 
   .film-page .film-shop .shop-card img {
-    aspect-ratio: 16 / 9;
-    max-height: 11.4rem;
-    object-fit: cover;
+    aspect-ratio: 3 / 4;
+    max-height: 18.5rem;
+    object-fit: contain;
+    object-position: center center;
+    background: #efe6d6;
+  }
+
+  .film-page .film-shop .shop-grid.shop-one {
+    grid-template-columns: minmax(28rem, 42rem);
+  }
+
+  .film-page .film-shop .shop-one .shop-card {
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+    align-items: center;
+    padding: 1.05rem 1.25rem 1.2rem;
+  }
+
+  .film-page .film-shop .shop-card h3 {
+    font-size: 1.55rem;
+    line-height: 1.15;
+  }
+
+  .film-page .film-shop .card-title-row {
+    justify-content: flex-start;
+    margin-top: 0;
+    margin-bottom: 0.35rem;
+  }
+
+  .film-page .film-shop .shop-format,
+  .film-page .film-shop .shop-price {
+    margin-bottom: 0.35rem;
+  }
+
+  .film-page .film-shop .shop-card .btn {
+    margin-top: 0.55rem;
+    width: auto;
+    min-width: 10.5rem;
+  }
+
+  .film-page .film-shop .shop-one .shop-card img {
+    grid-column: 1;
+    grid-row: 1 / span 5;
+    width: 15.5rem;
+    max-height: 20.5rem;
+    margin: 0;
+  }
+
+  .film-page .film-shop .shop-one .shop-card h3,
+  .film-page .film-shop .shop-one .shop-card p,
+  .film-page .film-shop .shop-one .shop-card .btn,
+  .film-page .film-shop .shop-one .shop-card .card-title-row {
+    grid-column: 2;
+    margin-left: 0;
+    margin-right: 0;
   }
 
   .film-page .film-shop .shop-card p:not(.shop-format):not(.shop-price):not(.shop-offer) {
@@ -356,13 +412,26 @@ html.film-page body {
     grid-template-columns: 1fr;
   }
 
+  .film-page .film-shop {
+    align-items: flex-start;
+    padding-top: calc(var(--header-offset) + 0.55rem);
+    padding-bottom: max(0.55rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .film-page .film-shop .shop-panel {
+    margin: 0 auto;
+  }
+
   .film-page .film-shop .shop-card {
     display: grid;
-    grid-template-columns: 4.6rem 1fr;
-    gap: 0.05rem 0.7rem;
+    grid-template-columns: 6.7rem minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto;
+    column-gap: 0.95rem;
+    row-gap: 0.22rem;
     align-items: center;
-    padding: 0.4rem 0.65rem 0.5rem;
+    padding: 0.85rem 0.85rem 0.9rem;
     text-align: left;
+    margin: 0;
   }
 
   .film-page .film-shop .shop-card h3,
@@ -372,36 +441,37 @@ html.film-page body {
   }
 
   .film-page .film-shop .card-title-row {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.3rem 0.4rem;
+    justify-content: flex-start;
+    gap: 0.2rem 0.45rem;
     margin-top: 0;
-    margin-bottom: 0.15rem;
+    margin-bottom: 0.1rem;
   }
 
   .film-page .film-shop .shop-card h3 {
-    font-size: 1.12rem;
+    font-size: 1.22rem;
+    line-height: 1.15;
   }
 
   .film-page .film-shop .badge {
-    font-size: 0.58rem;
-    letter-spacing: 0.03em;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
   }
 
   .film-page .film-shop .shop-panel h2 {
-    font-size: 1.7rem;
+    font-size: 1.85rem;
+    margin-bottom: 0.7rem;
   }
 
-  .film-page .film-shop .shop-lead,
   .film-page .film-shop .ship-note {
-    margin-top: 0.2rem;
-    margin-bottom: 0.45rem;
-    font-size: 0.88rem;
+    display: none;
   }
 
-  .film-page .film-shop .ship-note,
   .film-page .film-shop .shop-offer {
-    display: none;
+    display: block;
+    margin: 0;
+    font-size: 0.78rem;
   }
 
   .film-page .film-shop .shop-card,
@@ -410,36 +480,40 @@ html.film-page body {
     text-align: left;
   }
 
-  .film-page .film-shop .shop-card .btn {
-    min-height: 2.75rem;
-    padding: 0.4rem 0.8rem;
+  .film-page .film-shop .shop-format,
+  .film-page .film-shop .shop-price {
+    margin-bottom: 0.15rem;
   }
 
-  .film-page .film-shop {
-    padding-top: calc(var(--header-offset) + 0.25rem);
-    padding-bottom: max(0.25rem, env(safe-area-inset-bottom, 0px));
+  .film-page .film-shop .shop-card .btn {
+    min-height: 2.75rem;
+    padding: 0.4rem 0.9rem;
+    margin-top: 0.35rem;
+    width: 100%;
   }
 
   .film-page .film-shop .shop-grid {
-    gap: 0.45rem;
-  }
-
-  .film-page .film-shop .shop-card {
-    margin: 0;
+    gap: 0.65rem;
   }
 
   .film-page .film-shop .shop-card img {
+    grid-column: 1;
     grid-row: 1 / span 5;
-    width: 4.6rem;
-    height: 4.6rem;
-    aspect-ratio: 1;
+    width: 6.7rem;
+    height: 8.95rem;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    object-position: center center;
+    background: #efe6d6;
     margin: 0;
+    align-self: center;
   }
 
   .film-page .film-shop .shop-card h3,
   .film-page .film-shop .shop-card p,
   .film-page .film-shop .shop-card .btn,
   .film-page .film-shop .shop-card .card-title-row {
+    grid-column: 2;
     margin-left: 0;
     margin-right: 0;
   }
@@ -553,12 +627,48 @@ html.film-page.reduced-motion .film-shop-static {
 }
 
 .film-page .film-shop .shop-grid.shop-one {
-  grid-template-columns: minmax(16rem, 28rem);
-  justify-content: center;
+  grid-template-columns: minmax(16rem, 26rem);
+  justify-content: start;
 }
 
 .film-page .film-shop .shop-grid.shop-two {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 821px) and (orientation: landscape) {
+  .film-page .film-shop .shop-grid.shop-one {
+    grid-template-columns: minmax(28rem, 40rem);
+  }
+
+  .film-page .film-shop .shop-grid.shop-two {
+    grid-template-columns: 1fr;
+    max-width: 42rem;
+  }
+
+  .film-page .film-shop .shop-two .shop-card {
+    display: grid;
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    column-gap: 1.35rem;
+    align-items: center;
+    padding: 0.95rem 1.15rem 1.05rem;
+  }
+
+  .film-page .film-shop .shop-two .shop-card img {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    width: 13.5rem;
+    max-height: 18rem;
+    margin: 0;
+  }
+
+  .film-page .film-shop .shop-two .shop-card h3,
+  .film-page .film-shop .shop-two .shop-card p,
+  .film-page .film-shop .shop-two .shop-card .btn,
+  .film-page .film-shop .shop-two .shop-card .card-title-row {
+    grid-column: 2;
+    margin-left: 0;
+    margin-right: 0;
+  }
 }
 
 .shop-cross {
@@ -597,10 +707,28 @@ html.film-page.reduced-motion .film-shop-static {
   .film-page .film-shop .shop-grid.shop-one,
   .film-page .film-shop .shop-grid.shop-two {
     grid-template-columns: 1fr;
+    max-width: none;
+  }
+
+  .film-page .film-shop .shop-two .shop-card {
+    display: grid;
+    grid-template-columns: 6.7rem minmax(0, 1fr);
+    padding: 0.85rem 0.85rem 0.9rem;
+  }
+
+  .film-page .film-shop .shop-two .shop-card img {
+    width: 6.7rem;
+    height: 8.95rem;
+    max-height: none;
   }
 
   .film-page .film-shop .shop-cross {
-    margin-top: 0.45rem;
-    font-size: 0.82rem;
+    margin-top: 0.7rem;
+    font-size: 0.88rem;
+  }
+
+  .film-page .film-shop .shop-grid.shop-one {
+    grid-template-columns: 1fr;
+    justify-content: stretch;
   }
 }

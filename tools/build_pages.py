@@ -287,7 +287,6 @@ def assert_clean(html: str, label: str) -> None:
         "€28",
         "€19",
         "€69",
-        "−45%",
         "2027-01-15",
         "hero-trio-tavola.jpg",
         "hero-mobile.jpg",
@@ -313,7 +312,7 @@ def main() -> None:
         "from the tree",
         "from the ground",
         "synthetic pesticides",
-        "one parcel",
+        "family parcel",
         "chemical treatments",
     ):
         if phrase not in english.lower():
@@ -380,19 +379,19 @@ def main() -> None:
         raise SystemExit("index.html missing Learn more links to the landing pages")
     if 'href="selezione/"' not in english or 'data-i18n="exploreRiserva"' not in english:
         raise SystemExit("index.html missing the Riserva story link")
-    if "Learn more" not in english or "Explore the Riserva story" not in english:
+    if "Learn more" not in english:
         raise SystemExit("index.html missing English landing-page link copy")
     if 'href="riserva/"' not in italian or 'href="selezione/"' not in italian:
         raise SystemExit("it/index.html missing landing-page links")
-    if "Scopri di più" not in italian or "Scopri la Riserva" not in italian:
+    if "Scopri di più" not in italian:
         raise SystemExit("it/index.html missing Italian landing-page link copy")
     if "Bag-in-Box 5 L" not in english or "Pre-order 5 L box" not in english:
         raise SystemExit("index.html missing the 5 L Bag-in-Box")
     if "Bag-in-Box 5 L" not in italian or "Prenota il Bag-in-Box" not in italian:
         raise SystemExit("it/index.html missing the 5 L Bag-in-Box")
-    if "−45% · until 15 Jan" not in english or "Launch offer until 15 January 2027" not in english or "€13.80/L" not in english:
+    if "Launch offer" not in english or "Until 15 January 2027" not in english or "€13.80/L" not in english:
         raise SystemExit("index.html missing the Bag-in-Box launch offer")
-    if "−45% · fino al 15 gennaio" not in italian or "Offerta di lancio fino al 15 gennaio 2027" not in italian or "€13,80/L" not in italian:
+    if "Offerta di lancio" not in italian or "Fino al 15 gennaio 2027" not in italian or "€13,80/L" not in italian:
         raise SystemExit("it/index.html missing the Bag-in-Box launch offer")
     if '"price": "69"' not in english or '"priceValidUntil": "2027-01-15"' not in english:
         raise SystemExit("index.html missing the Bag-in-Box offer price")

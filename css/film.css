@@ -15,8 +15,8 @@ html.film-page body {
 
 .film-page .site-header.is-solid,
 .film-page .site-header.is-paper {
-  background: rgba(250, 247, 241, 0.92);
-  backdrop-filter: blur(16px);
+  background: var(--paper);
+  backdrop-filter: none;
   box-shadow: 0 1px 0 rgba(27, 24, 20, 0.08);
 }
 
@@ -158,17 +158,6 @@ html.film-page body {
   text-shadow: 0 1px 10px rgba(250, 247, 241, 0.9);
 }
 
-.scene-small {
-  margin: 0.45rem 0 0;
-  font-size: 0.92rem;
-  color: var(--ink);
-  text-shadow: 0 1px 12px rgba(250, 247, 241, 0.94);
-}
-
-.film-copy .scene-small {
-  color: #1b1814;
-}
-
 .scene .btn {
   margin-top: 1.15rem;
 }
@@ -270,6 +259,7 @@ html.film-page body {
     margin-top: 0.55rem;
     width: auto;
     min-width: 10.5rem;
+    justify-self: start;
   }
 
   .film-page .film-shop .shop-one .shop-card img {

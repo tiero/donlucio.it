@@ -389,8 +389,10 @@ def main() -> None:
         raise SystemExit("it/index.html missing Italian landing-page link copy")
     if "Bag-in-Box 5 L" not in english or "Pre-order 5 L box" not in english:
         raise SystemExit("index.html missing the 5 L Bag-in-Box")
-    if "Bag-in-Box 5 L" not in italian or "Prenota il Bag-in-Box" not in italian:
+    if "Bag-in-Box 5 L" not in italian or "Pre-ordina Bag-in-Box" not in italian:
         raise SystemExit("it/index.html missing the 5 L Bag-in-Box")
+    if "shop-regular" not in english or "€79" not in english or "shop-regular" not in italian:
+        raise SystemExit("home Bag-in-Box card missing the struck-through regular price")
     if "Launch offer" not in english or "Until 15 January 2027" not in english or "€13.80/L" not in english:
         raise SystemExit("index.html missing the Bag-in-Box launch offer")
     if "Offerta di lancio" not in italian or "Fino al 15 gennaio 2027" not in italian or "€13,80/L" not in italian:

@@ -49,7 +49,17 @@ html.film-page body {
 .film-page .header-order {
   min-height: 2.75rem;
   padding: 0.55rem 0.95rem;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
+  background: rgba(250, 247, 241, 0.88);
+  color: var(--ink);
+  border-color: rgba(27, 24, 20, 0.38);
+}
+
+.film-page .header-order:hover,
+.film-page .header-order:focus-visible {
+  background: rgba(198, 160, 74, 0.18);
+  color: var(--ink);
+  border-color: var(--gold);
 }
 
 .film-page .nav .nav-order {
@@ -130,7 +140,7 @@ html.film-page body {
 .scene-kicker {
   margin: 0 0 0.55rem;
   font-family: "Cinzel", serif;
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--olive);
@@ -142,7 +152,7 @@ html.film-page body {
   margin: 0;
   font-family: "Cormorant Garamond", serif;
   font-weight: 500;
-  font-size: clamp(3.1rem, 7vw, 5.6rem);
+  font-size: var(--fs-display);
   line-height: 0.92;
   letter-spacing: -0.03em;
   color: var(--ink);
@@ -152,7 +162,7 @@ html.film-page body {
 .scene-line {
   margin: 0.85rem 0 0;
   max-width: 18rem;
-  font-size: 1.08rem;
+  font-size: var(--fs-md);
   line-height: 1.4;
   color: var(--ink);
   text-shadow: 0 1px 10px rgba(250, 247, 241, 0.9);
@@ -187,7 +197,7 @@ html.film-page body {
   margin: 0;
   font-family: "Cormorant Garamond", serif;
   font-weight: 500;
-  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-size: var(--fs-h2);
   line-height: 1;
 }
 
@@ -240,7 +250,7 @@ html.film-page body {
   }
 
   .film-page .film-shop .shop-card h3 {
-    font-size: 1.55rem;
+    font-size: var(--fs-lg);
     line-height: 1.15;
   }
 
@@ -381,8 +391,8 @@ html.film-page body {
   }
 
   .scene {
-    left: 1.15rem;
-    right: 1.15rem;
+    left: 1rem;
+    right: 1rem;
     top: calc(var(--header-offset) + 0.7rem);
     width: auto;
     transform: none;
@@ -395,7 +405,7 @@ html.film-page body {
 
   .scene-line {
     max-width: 18rem;
-    font-size: 1rem;
+    font-size: var(--fs-body);
   }
 
   .film-page .film-shop .shop-grid {
@@ -440,17 +450,17 @@ html.film-page body {
   }
 
   .film-page .film-shop .shop-card h3 {
-    font-size: 1.22rem;
+    font-size: var(--fs-md);
     line-height: 1.15;
   }
 
   .film-page .film-shop .badge {
-    font-size: 0.62rem;
+    font-size: var(--fs-xs);
     letter-spacing: 0.04em;
   }
 
   .film-page .film-shop .shop-panel h2 {
-    font-size: 1.85rem;
+    font-size: var(--fs-lg);
     margin-bottom: 0.7rem;
   }
 
@@ -461,7 +471,7 @@ html.film-page body {
   .film-page .film-shop .shop-offer {
     display: block;
     margin: 0;
-    font-size: 0.78rem;
+    font-size: var(--fs-xs);
   }
 
   .film-page .film-shop .shop-card,
@@ -544,7 +554,7 @@ html.film-page.reduced-motion .stills {
 .still-scene {
   display: grid;
   gap: 1.2rem;
-  padding: calc(var(--header-offset) + 1.4rem) 1.15rem 2rem;
+  padding: calc(var(--header-offset) + 1.4rem) 1rem 2rem;
   background: var(--paper);
 }
 
@@ -663,7 +673,7 @@ html.film-page.reduced-motion .film-shop-static {
 
 .shop-cross {
   margin: 0.9rem 0 0;
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   color: var(--ink-soft);
 }
 
@@ -678,18 +688,18 @@ html.film-page.reduced-motion .film-shop-static {
 .shop-more {
   display: inline-block;
   margin: 0.7rem 1.15rem 0;
-  font-size: 0.92rem;
+  font-size: var(--fs-sm);
 }
 
 .story-more {
   display: inline-block;
   margin-top: 1rem;
-  font-size: 1rem;
+  font-size: var(--fs-body);
 }
 
 .shop-regular {
   color: var(--ink-soft);
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   text-decoration: line-through;
 }
 
@@ -714,7 +724,7 @@ html.film-page.reduced-motion .film-shop-static {
 
   .film-page .film-shop .shop-cross {
     margin-top: 0.7rem;
-    font-size: 0.88rem;
+    font-size: var(--fs-sm);
   }
 
   .film-page .film-shop .shop-grid.shop-one {

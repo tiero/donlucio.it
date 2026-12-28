@@ -118,6 +118,12 @@ def apply_copy(html: str, lang: str) -> str:
         flags=re.S,
     )
     html = re.sub(
+        r'(<meta property="og:image:alt" content=")(.*?)(")',
+        rf"\1{strings['ogImageAlt']}\3",
+        html,
+        count=1,
+    )
+    html = re.sub(
         r'(<meta name="twitter:title" content=")(.*?)(")',
         rf"\1{strings['ogTitle']}\3",
         html,
@@ -402,6 +408,12 @@ def main() -> None:
             raise SystemExit(f"{label} missing Facebook or Instagram")
         if "https://x.com/tenutadonlucio" not in html or 'name="twitter:site" content="@tenutadonlucio"' not in html:
             raise SystemExit(f"{label} missing the official X profile")
+        if 'property="og:image" content="https://donlucio.it/assets/og-donlucio.jpg"' not in html:
+            raise SystemExit(f"{label} missing the Open Graph image")
+        if 'name="twitter:image" content="https://donlucio.it/assets/og-donlucio.jpg"' not in html:
+            raise SystemExit(f"{label} missing the Twitter image")
+        if 'property="og:image:width" content="1200"' not in html or 'property="og:image:height" content="630"' not in html:
+            raise SystemExit(f"{label} Open Graph image size is not 1200x630")
     if '"price": "69"' not in english or '"priceValidUntil": "2027-01-15"' not in english:
         raise SystemExit("index.html missing the Bag-in-Box offer price")
     if '"price": "69"' not in italian or '"priceValidUntil": "2027-01-15"' not in italian:

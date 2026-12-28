@@ -397,6 +397,11 @@ def main() -> None:
         raise SystemExit("index.html missing the Bag-in-Box launch offer")
     if "Offerta di lancio" not in italian or "Fino al 15 gennaio 2027" not in italian or "€13,80/L" not in italian:
         raise SystemExit("it/index.html missing the Bag-in-Box launch offer")
+    for label, html in (("index.html", english), ("it/index.html", italian)):
+        if "https://www.facebook.com/tenutadonlucio" not in html or "https://www.instagram.com/tenutadonlucio/" not in html:
+            raise SystemExit(f"{label} missing Facebook or Instagram")
+        if "https://x.com/tenutadonlucio" not in html or 'name="twitter:site" content="@tenutadonlucio"' not in html:
+            raise SystemExit(f"{label} missing the official X profile")
     if '"price": "69"' not in english or '"priceValidUntil": "2027-01-15"' not in english:
         raise SystemExit("index.html missing the Bag-in-Box offer price")
     if '"price": "69"' not in italian or '"priceValidUntil": "2027-01-15"' not in italian:

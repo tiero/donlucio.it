@@ -65,6 +65,7 @@ The live contact block is in `index.html`, section `#contatti`. The footer keeps
 
 - Facebook: https://www.facebook.com/tenutadonlucio
 - Instagram: https://www.instagram.com/tenutadonlucio/
+- X: https://x.com/tenutadonlucio
 - Address: Contrada Pozzo Palombo 1/B, 72014 Cisternino (BR), Puglia
 - Maps: https://maps.app.goo.gl/V1RwNQotBxVMccs56?g_st=ic
 - Phone: +39 347 620 3127
